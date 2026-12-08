@@ -11,29 +11,43 @@
     culture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l9-2v10"/><circle cx="6.6" cy="17.4" r="2.4"/><circle cx="15.6" cy="15.4" r="2.4"/></svg>',
     science: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6L5.6 19a2 2 0 0 0 1.8 2h9.2a2 2 0 0 0 1.8-2L13.5 9V3"/><path d="M8 14.5h8"/></svg>',
     religion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 20V11a6.5 6.5 0 0 1 13 0v9"/><path d="M12 7V4.5"/><path d="M3 20h18"/></svg>',
+    politics: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 20h18"/></svg>',
+    economy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M7 19V10M12 19V5M17 19v-6"/></svg>',
+    accidents: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg>',
+    governorates: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 0 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+    sports: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg>',
+    education: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v16H5z"/><path d="M13 4h6v16h-6z"/><path d="M8 8h1M16 8h1"/></svg>',
+    health: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.6c0 5-7 9.4-7 9.4z"/></svg>',
+    cars: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M4 16h16"/><circle cx="7.5" cy="17.6" r="1.7"/><circle cx="16.5" cy="17.6" r="1.7"/></svg>',
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+    photos: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 3 3-2.5L20 17"/></svg>',
+    opinion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
+    services: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6M9 10h6M9 14h4"/></svg>',
   };
 
   const LIVE = [
     { route: '/news', label: 'أخبار', key: 'أخبار', icon: 'news', intro: 'ما جرى في مصر اليوم. كل مادة مكتوبة بأسلوب المجلة، والمصدر مذكور ومفتوح لك في نهاية كل خبر.' },
-    { route: '/society', label: 'مجتمع', key: 'مجتمع', icon: 'society', intro: 'ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري: المدينة، والشوارع، والناس.' },
+    { route: '/politics', label: 'سياسة', key: 'سياسة', icon: 'politics', intro: 'البرلمان والحكومة والقرارات: ما يُقال تحت القبة، وما يترتب عليه خارجها.' },
+    { route: '/economy', label: 'اقتصاد', key: 'اقتصاد', icon: 'economy', intro: 'الجنيه والفائدة والتضخم والاحتياطي: الأرقام التي تصل إلى جيبك، مشروحة بلا تعقيد.' },
+    { route: '/accidents', label: 'حوادث', key: 'حوادث', icon: 'accidents', intro: 'حرائق وحوادث وتحقيقات: ما حدث، وما تقوله الجهات، وما لم يُقل بعد.' },
+    { route: '/governorates', label: 'محافظات', key: 'محافظات', icon: 'governorates', intro: 'مشروعات وخدمات وقرارات في المحافظات، لأن مصر ليست القاهرة وحدها.' },
+    { route: '/sports', label: 'رياضة', key: 'رياضة', icon: 'sports', intro: 'الدوري والمنتخبات والألعاب الأخرى: النتائج والمواعيد وما وراءها.' },
+    { route: '/education', label: 'تعليم', key: 'تعليم', icon: 'education', intro: 'جداول وقرارات ومدارس وجامعات: ما يخص الطالب وأسرته هذا الأسبوع.' },
+    { route: '/health', label: 'صحة وطب', key: 'صحة وطب', icon: 'health', intro: 'ما تقوله وزارة الصحة، وما يقوله العلم، وما يجب أن تعرفه قبل أن تشتري دواءً أو تطعيمًا.' },
+    { route: '/cars', label: 'سيارات', key: 'سيارات', icon: 'cars', intro: 'أسعار ومعارض وقرارات تخص السوق، من غير مبالغة ولا وعود بانخفاض قادم.' },
     { route: '/culture', label: 'ثقافة', key: 'ثقافة', icon: 'culture', intro: 'مسرح وموسيقى وكتب: ما يُعرض في مصر هذا الأسبوع، وما يستحق أن تسمعه.' },
+    { route: '/society', label: 'مجتمع', key: 'مجتمع', icon: 'society', intro: 'ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري: المدينة، والشوارع، والناس.' },
     { route: '/science', label: 'علوم', key: 'علوم', icon: 'science', intro: 'ما يقوله العلم المصري، وما لا تقوله البيانات، بلغة واضحة بلا تهويل.' },
     { route: '/religion', label: 'دين', key: 'دين', icon: 'religion', intro: 'خطاب ديني، وقرارات مؤسسات، ومسابقات وفتاوى: الأخبار التي تخصّ الدين كما تُدار في مصر.' },
+    { route: '/opinion', label: 'مقالات', key: 'مقالات', icon: 'opinion', intro: 'رأي هيئة التحرير في ما نشرناه: مقالات مكتوبة لنا، لا منقولة من أحد.' },
+    { route: '/services', label: 'خدمات', key: 'خدمات', icon: 'services', intro: 'دليل عملي: أوراق وبطاقات ومواعيد وإجراءات، بمصدر رسمي وخطوات تبدأ من مكانك.' },
+    { route: '/photos', label: 'ألبومات الصور', key: 'ألبومات الصور', icon: 'photos', intro: 'ألبومات من صور برخص مفتوحة، كل صورة باسم صاحبها وترخيصها.' },
   ];
 
+  const TILES = ['/news', '/politics', '/economy', '/sports', '/culture'];
+
   const SOON = [
-    { route: '/politics', label: 'سياسة' },
-    { route: '/economy', label: 'اقتصاد' },
-    { route: '/accidents', label: 'حوادث' },
-    { route: '/governorates', label: 'محافظات' },
-    { route: '/sports', label: 'رياضة' },
-    { route: '/education', label: 'تعليم' },
-    { route: '/health', label: 'صحة وطب' },
-    { route: '/cars', label: 'سيارات' },
-    { route: '/video', label: 'فيديو' },
-    { route: '/photos', label: 'ألبومات الصور' },
-    { route: '/opinion', label: 'مقالات' },
-    { route: '/services', label: 'خدمات' },
+    { route: '/video', label: 'فيديو', icon: 'video', intro: 'القسم ده جاهز في الهيكل، وناقصه مادة.', note: 'مفيش عندنا مادة فيديو مرخّصة لحد دلوقتي. مش هننشر فيديو من يوتيوب أو من صفحات تانية بدون إذن، ولا هنستخدم مقطعًا من غير ترخيص واضح. محتاجين إما تصوير خاص بالمجلة، أو مادة رسمية متاحة للنشر مع بيان جهتها.' },
   ];
 
   const FILES = [
@@ -71,7 +85,8 @@
   }
 
   function iconNav(route) {
-    return '<nav class="c-icons" aria-label="أقسام المجلة">' + LIVE.map((s) =>
+    const tiles = TILES.map((r) => LIVE.find((x) => x.route === r)).filter(Boolean);
+    return '<nav class="c-icons" aria-label="أقسام المجلة">' + tiles.map((s) =>
       '<a class="c-icon' + (route === s.route ? ' is-on' : '') + '" href="#' + s.route + '">' +
       '<span class="c-icon__tile">' + ICON[s.icon] + '</span><span class="c-icon__label">' + esc(s.label) + '</span></a>').join('') + '</nav>';
   }
@@ -84,8 +99,8 @@
       '<button class="c-close" id="closeBtn" aria-label="إغلاق">✕</button></div>' +
       '<nav class="c-drawer__nav">' + item('/', 'الرئيسية') + LIVE.map((s) => item(s.route, s.label)).join('') +
       item('/exclusive', 'حصري') + item('/files', 'ملفات') + item('/about', 'عن المجلة') + '</nav>' +
-      '<p class="c-drawer__cap">أقسام قيد الإعداد</p>' +
-      '<nav class="c-drawer__nav c-drawer__nav--soon">' + SOON.map((s) => item(s.route, s.label)).join('') + '</nav>' +
+      (SOON.length ? '<p class="c-drawer__cap">أقسام قيد الإعداد</p>' +
+        '<nav class="c-drawer__nav c-drawer__nav--soon">' + SOON.map((s) => item(s.route, s.label)).join('') + '</nav>' : '') +
       '</div></div>';
   }
 
@@ -163,12 +178,23 @@
     const top = S.slice(0, 3);
     const rest = S.slice(3, 11);
     return '<div class="mag-stack">' + ticker() + hero(top) + rowList(rest) +
-      band('أخبار', S.filter((s) => s.section === 'أخبار'), '/news') +
-      band('مجتمع', S.filter((s) => s.section === 'مجتمع'), '/society') +
-      band('ثقافة', S.filter((s) => s.section === 'ثقافة'), '/culture') +
-      band('علوم', S.filter((s) => s.section === 'علوم'), '/science') +
-      band('دين', S.filter((s) => s.section === 'دين'), '/religion') +
-      filesBand() + '</div>';
+      band('أخبار', S.filter((s) => s.section === 'أخبار').slice(0, 3), '/news') +
+      band('مجتمع', S.filter((s) => s.section === 'مجتمع').slice(0, 3), '/society') +
+      band('ثقافة', S.filter((s) => s.section === 'ثقافة').slice(0, 3), '/culture') +
+      band('علوم', S.filter((s) => s.section === 'علوم').slice(0, 3), '/science') +
+      band('دين', S.filter((s) => s.section === 'دين').slice(0, 3), '/religion') +
+      filesBand() +
+      band('سياسة', S.filter((s) => s.section === 'سياسة').slice(0, 3), '/politics') +
+      band('اقتصاد', S.filter((s) => s.section === 'اقتصاد').slice(0, 3), '/economy') +
+      band('حوادث', S.filter((s) => s.section === 'حوادث').slice(0, 3), '/accidents') +
+      band('محافظات', S.filter((s) => s.section === 'محافظات').slice(0, 3), '/governorates') +
+      band('رياضة', S.filter((s) => s.section === 'رياضة').slice(0, 3), '/sports') +
+      band('تعليم', S.filter((s) => s.section === 'تعليم').slice(0, 3), '/education') +
+      band('صحة وطب', S.filter((s) => s.section === 'صحة وطب').slice(0, 3), '/health') +
+      band('سيارات', S.filter((s) => s.section === 'سيارات').slice(0, 3), '/cars') +
+      band('خدمات', S.filter((s) => s.section === 'خدمات').slice(0, 3), '/services') +
+      band('مقالات', S.filter((s) => s.section === 'مقالات').slice(0, 3), '/opinion') +
+      band('ألبومات الصور', S.filter((s) => s.section === 'ألبومات الصور').slice(0, 3), '/photos') + '</div>';
   }
 
   /* ---------- pages ---------- */
@@ -179,13 +205,22 @@
 
   function sectionPage(cfg) {
     const items = S.filter((s) => s.section === cfg.key);
-    return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) + rowList(items) + '</div>';
+    if (!items.length) return soonPage(cfg);
+    const lead = items[0];
+    const card = '<a class="c-card c-card--wide" href="#/story/' + esc(lead.id) + '">' +
+      (lead.photo ? '<img class="c-card__img" src="' + esc(lead.photo.src) + '" alt="' + esc(lead.photo.alt) + '" loading="lazy">' : '') +
+      '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
+      '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
+    return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
+      '<section class="c-band">' + card + '</section>' +
+      (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
   }
 
   function soonPage(cfg) {
-    return '<div class="mag-stack">' + pagehead(cfg.label, 'القسم ده من هيكل المجلة، ولسه منزلناش فيه مواد.') +
+    return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro || 'القسم ده من هيكل المجلة، ولسه منزلناش فيه مواد.') +
       '<div class="c-empty"><p class="c-empty__title">مفيش مواد منشورة في «' + esc(cfg.label) + '» لحد دلوقتي.</p>' +
       '<p>بنبني القسم زي باقي الأقسام، بس مش هنكتب خبر من غير مصدر ولا نلفّق مادة عشان الصفحة تبان مليانة. أول ما يبقى عندنا خبر موثّق في القسم ده، هننشره هنا بنفس الطريقة: عنوان، ملخص بثلاث سطور، واسم المصدر ولينكه.</p>' +
+      (cfg.note ? '<p>' + esc(cfg.note) + '</p>' : '') +
       '<p class="c-empty__hint">لو عندك مادة أو مصدر في القسم ده، ابعتلنا وهو ينزل هنا.</p></div></div>';
   }
 
@@ -223,8 +258,13 @@
       '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
       (s.photo ? '<figure class="c-story__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
       credit(s) +
-      '<p class="c-story__body">' + esc(s.summary) + '</p>' + foot(s) +
-      '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة. التفاصيل الكاملة عند المصدر في اللينك فوق.</p>' +
+      '<p class="c-story__body">' + esc(s.summary) + '</p>' +
+      (s.gallery ? '<div class="c-gallery">' + s.gallery.map((g) =>
+        '<figure class="c-gallery__fig"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy">' +
+        '<figcaption>' + esc(g.credit) + '</figcaption></figure>').join('') + '</div>' : '') +
+      (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
+      (s.own ? '<p class="c-own">بقلم هيئة تحرير ' + esc(site.name) + '</p>' : foot(s)) +
+      (s.own ? '' : '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة. التفاصيل الكاملة عند المصدر في اللينك فوق.</p>') +
       '</article>' + (related.length ? band(s.section, related) : '') + '</div>';
   }
 
