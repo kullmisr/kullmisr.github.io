@@ -1,8 +1,46 @@
 (function () {
   const D = window.MAG_DATA;
-  const S = D.stories, P = D.pieces, site = D.site, sections = D.sections;
+  const S = D.stories, P = D.pieces, site = D.site;
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const sep = '<span class="mag-sep">·</span>';
+  const byId = (id) => S.find((s) => s.id === id);
+
+  const ICON = {
+    news: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+    society: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><path d="M15.2 19c.4-2.1 1.9-3.4 3.6-3.4 1.3 0 2.5.7 3.2 1.9"/></svg>',
+    culture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l9-2v10"/><circle cx="6.6" cy="17.4" r="2.4"/><circle cx="15.6" cy="15.4" r="2.4"/></svg>',
+    science: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6L5.6 19a2 2 0 0 0 1.8 2h9.2a2 2 0 0 0 1.8-2L13.5 9V3"/><path d="M8 14.5h8"/></svg>',
+    religion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 20V11a6.5 6.5 0 0 1 13 0v9"/><path d="M12 7V4.5"/><path d="M3 20h18"/></svg>',
+  };
+
+  const LIVE = [
+    { route: '/news', label: 'أخبار', key: 'أخبار', icon: 'news', intro: 'ما جرى في مصر اليوم. كل مادة مكتوبة بأسلوب المجلة، والمصدر مذكور ومفتوح لك في نهاية كل خبر.' },
+    { route: '/society', label: 'مجتمع', key: 'مجتمع', icon: 'society', intro: 'ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري: المدينة، والشوارع، والناس.' },
+    { route: '/culture', label: 'ثقافة', key: 'ثقافة', icon: 'culture', intro: 'مسرح وموسيقى وكتب: ما يُعرض في مصر هذا الأسبوع، وما يستحق أن تسمعه.' },
+    { route: '/science', label: 'علوم', key: 'علوم', icon: 'science', intro: 'ما يقوله العلم المصري، وما لا تقوله البيانات، بلغة واضحة بلا تهويل.' },
+    { route: '/religion', label: 'دين', key: 'دين', icon: 'religion', intro: 'خطاب ديني، وقرارات مؤسسات، ومسابقات وفتاوى: الأخبار التي تخصّ الدين كما تُدار في مصر.' },
+  ];
+
+  const SOON = [
+    { route: '/politics', label: 'سياسة' },
+    { route: '/economy', label: 'اقتصاد' },
+    { route: '/accidents', label: 'حوادث' },
+    { route: '/governorates', label: 'محافظات' },
+    { route: '/sports', label: 'رياضة' },
+    { route: '/education', label: 'تعليم' },
+    { route: '/health', label: 'صحة وطب' },
+    { route: '/cars', label: 'سيارات' },
+    { route: '/video', label: 'فيديو' },
+    { route: '/photos', label: 'ألبومات الصور' },
+    { route: '/opinion', label: 'مقالات' },
+    { route: '/services', label: 'خدمات' },
+  ];
+
+  const FILES = [
+    { id: 'wages', title: 'ملف الحد الأدنى للأجور', standfirst: 'الغرامة والحد الأدنى والقانون: ما يعنيه قرار الأجور لمن يقبض راتبًا في مصر.', piece: 'x-wages', stories: ['wages'] },
+    { id: 'genome', title: 'ملف الجينوم المصري', standfirst: '17 مليون متغيّر جيني جديد: ماذا يعني أن يكون عندنا مرجع جيني مصري، وماذا ينقصه.', piece: 'x-genome', stories: ['genome'] },
+    { id: 'gaza', title: 'ملف الإيواء في غزة', standfirst: 'الخيام والسواتر والمنخفض الجوي: كيف تُدار الإغاثة قبل أن يضرب الطقس.', piece: 'x-gaza', stories: ['gaza'] },
+  ];
 
   function stamp(s) {
     const today = s.source.date.indexOf('8 ديسمبر') === 0;
@@ -18,59 +56,48 @@
     return '<div class="mag-foot"><span class="mag-source">' + esc(s.source.name) + sep + esc(s.source.date) +
       '</span><a href="' + esc(s.source.url) + '" target="_blank" rel="noopener">المصدر</a></div>';
   }
-  function lead(s) {
-    return '<article class="mag-lead">' +
-      (s.photo ? '<figure class="mag-lead__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
-      credit(s) +
-      '<p class="mag-kicker">أخبار مصر' + sep + esc(s.kicker) + sep + stamp(s) + '</p>' +
-      '<h2 class="mag-lead__title">' + esc(s.title) + '</h2>' +
-      '<p class="mag-lead__summary">' + esc(s.summary) + '</p>' + foot(s) + '</article>';
+
+  /* ---------- header ---------- */
+  function header() {
+    return '<header class="c-head">' +
+      '<p class="c-topbar">' + esc(site.edition) + sep + esc(site.place) + sep + esc(site.updated) + '</p>' +
+      '<div class="c-bar">' +
+      '<button class="c-iconbtn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      '<a class="c-logo" href="#/"><span class="c-logo__name">' + esc(site.name) + '</span>' +
+      '<span class="c-logo__tag">' + esc(site.tagline) + '</span></a>' +
+      '<button class="c-iconbtn c-iconbtn--search" id="searchBtn" aria-label="بحث">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>' +
+      '</div></header>';
   }
-  function card(s) {
-    const media = s.photo
-      ? '<figure class="mag-card__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy"></figure>'
-      : '<div class="mag-card__band" aria-hidden="true"><span class="mag-card__band-section">' + esc(s.section) + '</span><span class="mag-card__band-line"></span></div>';
-    return '<article class="mag-card' + (s.photo ? '' : ' mag-card--type') + '">' + media +
-      '<div class="mag-card__body">' + credit(s) + '<p class="mag-kicker">' + esc(s.kicker) + '</p>' +
-      '<h3 class="mag-card__title">' + esc(s.title) + '</h3>' +
-      '<p class="mag-card__summary">' + esc(s.summary) + '</p>' + foot(s) + '</div></article>';
+
+  function iconNav(route) {
+    return '<nav class="c-icons" aria-label="أقسام المجلة">' + LIVE.map((s) =>
+      '<a class="c-icon' + (route === s.route ? ' is-on' : '') + '" href="#' + s.route + '">' +
+      '<span class="c-icon__tile">' + ICON[s.icon] + '</span><span class="c-icon__label">' + esc(s.label) + '</span></a>').join('') + '</nav>';
   }
-  function briefList(items) {
-    return '<ul class="mag-brief">' + items.map((s) =>
-      '<li class="mag-brief__item">' +
-      (s.photo ? '<img class="mag-brief__thumb" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '') +
-      '<div class="mag-brief__text"><p class="mag-kicker">' + esc(s.kicker) + '</p>' +
-      '<h3 class="mag-brief__title">' + esc(s.title) + '</h3>' +
-      '<p class="mag-meta">' + stamp(s) + sep + esc(s.source.name) + '</p></div></li>').join('') + '</ul>';
+
+  function drawer(route) {
+    const item = (to, label) => '<a class="c-drawer__link" href="#' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
+      '<span class="c-drawer__dot" aria-hidden="true"></span>' + esc(label) + '</a>';
+    return '<div class="c-drawer" id="drawer" aria-hidden="true"><div class="c-drawer__panel" role="dialog" aria-label="القائمة">' +
+      '<div class="c-drawer__head"><span class="c-logo__name">' + esc(site.name) + '</span>' +
+      '<button class="c-close" id="closeBtn" aria-label="إغلاق">✕</button></div>' +
+      '<nav class="c-drawer__nav">' + item('/', 'الرئيسية') + LIVE.map((s) => item(s.route, s.label)).join('') +
+      item('/exclusive', 'حصري') + item('/files', 'ملفات') + item('/about', 'عن المجلة') + '</nav>' +
+      '<p class="c-drawer__cap">أقسام قيد الإعداد</p>' +
+      '<nav class="c-drawer__nav c-drawer__nav--soon">' + SOON.map((s) => item(s.route, s.label)).join('') + '</nav>' +
+      '</div></div>';
   }
-  function denseSection(name, items) {
-    const first = items[0], rest = items.slice(1);
-    return '<section class="mag-sec" data-sec="' + esc(name) + '">' +
-      '<div class="mag-sec__bar"><h2 class="mag-sec__name">' + esc(name) + '</h2><a class="mag-sec__more" href="#/sections">المزيد</a></div>' +
-      '<article class="mag-sec__lead">' +
-      (first.photo ? '<img class="mag-sec__thumb" src="' + esc(first.photo.src) + '" alt="' + esc(first.photo.alt) + '" loading="lazy">' : '') +
-      '<div class="mag-sec__leadtext"><h3 class="mag-sec__title">' + esc(first.title) + '</h3>' +
-      '<p class="mag-sec__summary">' + esc(first.summary) + '</p>' +
-      '<p class="mag-meta">' + stamp(first) + sep + esc(first.source.name) + '</p></div></article>' +
-      '<ul class="mag-sec__list">' + rest.map((s) =>
-        '<li><h4 class="mag-sec__headline">' + esc(s.title) + '</h4>' +
-        '<p class="mag-meta">' + stamp(s) + sep + esc(s.source.name) + '</p></li>').join('') + '</ul></section>';
+
+  function searchPanel() {
+    return '<div class="c-search" id="search" aria-hidden="true"><div class="c-search__box" role="dialog" aria-label="بحث في المجلة">' +
+      '<div class="c-search__row"><input id="searchInput" type="search" placeholder="ابحث في عناوين المجلة" aria-label="ابحث في عناوين المجلة">' +
+      '<button class="c-close" id="searchClose" aria-label="إغلاق البحث">✕</button></div>' +
+      '<div class="c-search__out" id="searchOut"><p class="c-search__hint">اكتب كلمة من عنوان أو خبر.</p></div>' +
+      '</div></div>';
   }
-  function picks(items) {
-    return '<section class="mag-picks"><div class="mag-picks__head"><h2 class="mag-picks__title">مختارات المحرر</h2>' +
-      '<span class="mag-picks__note">من كل الأبواب</span></div><ol class="mag-picks__list">' +
-      items.map((s, i) => '<li><span class="mag-picks__num">' + (i + 1) + '</span><div class="mag-picks__body">' +
-        '<h3 class="mag-picks__headline">' + esc(s.title) + '</h3>' +
-        '<p class="mag-meta">' + esc(s.section) + sep + stamp(s) + sep + esc(s.source.name) + '</p></div></li>').join('') +
-      '</ol></section>';
-  }
-  function exclusiveBand() {
-    return '<section class="mag-band"><div class="mag-band__head"><span class="mag-chip">حصري</span>' +
-      '<h2 class="mag-band__title">كتابة المجلة</h2></div>' +
-      '<p class="mag-band__intro">ثلاثة مقالات كتبتها هيئة التحرير، لا ناقلًا عن أحد ولا ملخصًا لخبر. الرأي هنا لنا، والوقائع من المصادر المذكورة في كل مادة.</p>' +
-      '<ul class="mag-band__list">' + P.map((p) => '<li><h3>' + esc(p.title) + '</h3><p>' + esc(p.standfirst) + '</p></li>').join('') + '</ul>' +
-      '<a class="file-button is-compact mag-band__cta" href="#/exclusive">اقرأ المقالات الثلاثة</a></section>';
-  }
+
+  /* ---------- homepage pieces ---------- */
   function ticker() {
     const items = S.slice(0, 5).map((s) => '<li>' + sep + esc(s.title) + '</li>').join('');
     return '<div class="mag-ticker" role="region" aria-label="أهم العناوين">' +
@@ -79,42 +106,89 @@
       '<ul class="mag-ticker__list">' + items + '</ul><ul class="mag-ticker__list" aria-hidden="true">' + items + '</ul>' +
       '</div></div></div>';
   }
-  function masthead() {
-    return '<header class="mag-masthead"><div class="mag-masthead__row"><div>' +
-      '<p class="mag-brand">' + esc(site.name) + '</p><p class="mag-tagline">' + esc(site.tagline) + '</p></div>' +
-      '<span class="mag-badge">العدد الأول</span></div><div class="mag-masthead__rule"></div>' +
-      '<div class="mag-masthead__meta"><span>' + esc(site.edition) + '</span>' + sep +
-      '<span>' + esc(site.place) + '</span>' + sep + '<span>' + esc(site.updated) + '</span></div></header>';
+
+  function hero(items) {
+    const slides = items.map((s, i) =>
+      '<a class="c-hero__slide' + (i === 0 ? ' is-active' : '') + '" href="#/story/' + esc(s.id) + '" data-slide="' + i + '">' +
+      '<span class="c-hero__media">' +
+      (s.photo ? '<img class="c-hero__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"' + (i ? ' loading="lazy"' : '') + '>' : '') +
+      '<span class="c-tag c-hero__tag">' + esc(s.section) + '</span></span>' +
+      '<h2 class="c-hero__title">' + esc(s.title) + '</h2></a>').join('');
+    const dots = items.map((s, i) => '<button class="c-dot' + (i === 0 ? ' is-on' : '') + '" data-goto="' + i + '" aria-label="الخبر ' + (i + 1) + '"></button>').join('');
+    return '<section class="c-hero" data-hero>' +
+      '<div class="c-hero__stage">' +
+      '<button class="c-arrow c-arrow--next" data-hero-next aria-label="التالي">‹</button>' +
+      slides +
+      '<button class="c-arrow c-arrow--prev" data-hero-prev aria-label="السابق">›</button>' +
+      '</div><div class="c-dots">' + dots + '</div></section>';
   }
-  const TABS = [['/', 'الرئيسية'], ['/news', 'أخبار'], ['/sections', 'أبواب'], ['/exclusive', 'حصري'], ['/about', 'عن المجلة']];
-  function tabs(route) {
-    return '<nav class="mag-tabs" aria-label="أقسام المجلة">' + TABS.map(([to, label]) =>
-      '<a href="#' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') + '</nav>';
+
+  function rowItem(s) {
+    return '<li class="c-item"><a class="c-item__link" href="#/story/' + esc(s.id) + '">' +
+      (s.photo ? '<img class="c-item__thumb" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true">' + esc(s.section) + '</span>') +
+      '<div class="c-item__body"><h3 class="c-item__title">' + esc(s.title) + '</h3>' +
+      '<p class="c-item__meta"><span class="c-tag">' + esc(s.section) + '</span><time class="c-item__time">' + esc(stamp(s)) + '</time></p></div></a></li>';
   }
-  function pagehead(title, intro) {
-    return '<div class="mag-pagehead"><h2 class="mag-pagehead__title">' + esc(title) + '</h2>' +
-      '<p class="mag-pagehead__intro">' + esc(intro) + '</p></div>';
+  function rowList(items) {
+    return '<ul class="c-list">' + items.map(rowItem).join('') + '</ul>';
   }
+
+  function band(name, items, route) {
+    if (!items.length) return '';
+    const first = items[0], rest = items.slice(1);
+    const card = (s) => '<a class="c-card" href="#/story/' + esc(s.id) + '">' +
+      (s.photo ? '<img class="c-card__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-card__img c-card__img--blank">' + esc(s.section) + '</span>') +
+      '<span class="c-card__title">' + esc(s.title) + '</span>' +
+      '<time class="c-card__time">' + esc(stamp(s)) + '</time></a>';
+    return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
+      (route ? '<a class="c-band__more" href="#' + route + '">المزيد</a>' : '') + '</div>' +
+      '<a class="c-card c-card--wide" href="#/story/' + esc(first.id) + '">' +
+      (first.photo ? '<img class="c-card__img" src="' + esc(first.photo.src) + '" alt="' + esc(first.photo.alt) + '" loading="lazy">' : '') +
+      '<span class="c-card__title c-card__title--lg">' + esc(first.title) + '</span>' +
+      '<time class="c-card__time">' + esc(stamp(first)) + '</time></a>' +
+      (rest.length ? '<div class="c-band__grid">' + rest.map(card).join('') + '</div>' : '') +
+      '</section>';
+  }
+
+  function filesBand() {
+    return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">ملفات</h2>' +
+      '<a class="c-band__more" href="#/files">كل الملفات</a></div>' +
+      '<div class="c-files">' + FILES.map((f) =>
+        '<a class="c-file" href="#/files"><span class="c-file__kicker">ملف</span>' +
+        '<span class="c-file__title">' + esc(f.title) + '</span>' +
+        '<span class="c-file__sub">' + esc(f.standfirst) + '</span></a>').join('') + '</div></section>';
+  }
+
   function home() {
-    const pickIds = ['fuel', 'festival', 'bacteria', 'pyramid', 'sign'];
-    const picksItems = pickIds.map((id) => S.find((s) => s.id === id)).filter(Boolean);
-    return '<div class="mag-stack">' + ticker() + lead(S[0]) +
-      '<section class="mag-block"><div class="mag-block__head"><h2 class="mag-block__title">أهم الأخبار</h2>' +
-      '<a class="mag-more" href="#/news">كل الأخبار</a></div>' +
-      briefList(S.filter((s) => s.section === 'أخبار').slice(1)) + '</section>' +
-      denseSection('مجتمع', S.filter((s) => s.section === 'مجتمع')) + exclusiveBand() +
-      denseSection('ثقافة', S.filter((s) => s.section === 'ثقافة')) + picks(picksItems) +
-      denseSection('علوم', S.filter((s) => s.section === 'علوم')) +
-      denseSection('دين', S.filter((s) => s.section === 'دين')) + '</div>';
+    const top = S.slice(0, 3);
+    const rest = S.slice(3, 11);
+    return '<div class="mag-stack">' + ticker() + hero(top) + rowList(rest) +
+      band('أخبار', S.filter((s) => s.section === 'أخبار'), '/news') +
+      band('مجتمع', S.filter((s) => s.section === 'مجتمع'), '/society') +
+      band('ثقافة', S.filter((s) => s.section === 'ثقافة'), '/culture') +
+      band('علوم', S.filter((s) => s.section === 'علوم'), '/science') +
+      band('دين', S.filter((s) => s.section === 'دين'), '/religion') +
+      filesBand() + '</div>';
   }
-  function news() {
-    return '<div class="mag-stack">' + pagehead('أخبار مصر والأحداث', 'ما جرى في مصر اليوم. كل مادة مكتوبة بأسلوب المجلة، والمصدر مذكور ومفتوح لك في نهاية كل خبر.') +
-      '<div class="mag-grid">' + S.filter((s) => s.section === 'أخبار').map(card).join('') + '</div></div>';
+
+  /* ---------- pages ---------- */
+  function pagehead(title, intro) {
+    return '<div class="c-pagehead"><h1 class="c-pagehead__title">' + esc(title) + '</h1>' +
+      '<p class="c-pagehead__intro">' + esc(intro) + '</p></div>';
   }
-  function sectionsPage() {
-    return '<div class="mag-stack">' + pagehead('أبواب المجلة', 'مجتمع وثقافة وعلوم ودين: ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري.') +
-      sections.filter((s) => s !== 'أخبار').map((name) => denseSection(name, S.filter((s) => s.section === name))).join('') + '</div>';
+
+  function sectionPage(cfg) {
+    const items = S.filter((s) => s.section === cfg.key);
+    return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) + rowList(items) + '</div>';
   }
+
+  function soonPage(cfg) {
+    return '<div class="mag-stack">' + pagehead(cfg.label, 'القسم ده من هيكل المجلة، ولسه منزلناش فيه مواد.') +
+      '<div class="c-empty"><p class="c-empty__title">مفيش مواد منشورة في «' + esc(cfg.label) + '» لحد دلوقتي.</p>' +
+      '<p>بنبني القسم زي باقي الأقسام، بس مش هنكتب خبر من غير مصدر ولا نلفّق مادة عشان الصفحة تبان مليانة. أول ما يبقى عندنا خبر موثّق في القسم ده، هننشره هنا بنفس الطريقة: عنوان، ملخص بثلاث سطور، واسم المصدر ولينكه.</p>' +
+      '<p class="c-empty__hint">لو عندك مادة أو مصدر في القسم ده، ابعتلنا وهو ينزل هنا.</p></div></div>';
+  }
+
   function exclusivePage() {
     return '<div class="mag-stack">' + pagehead('حصري', 'كتابة أصلية للمجلة. لا نعيد نشر مقال غيرنا كاملًا، ولا نبدّل كلمات مقال ونسمّيه لنا.') +
       P.map((p) => '<article class="mag-piece"><span class="mag-chip">حصري</span>' +
@@ -123,10 +197,41 @@
         '<p class="mag-byline">بقلم هيئة تحرير ' + esc(site.name) + '</p>' +
         '<div class="mag-piece__body">' + p.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div></article>').join('') + '</div>';
   }
+
+  function filesPage() {
+    return '<div class="mag-stack">' + pagehead('ملفات', 'كل ملف بيجمع المقال الأصلي اللي كتبناه مع الأخبار المرتبطة بيه، عشان تقرا الموضوع كامل من أوله.') +
+      FILES.map((f) => {
+        const piece = P.find((p) => p.id === f.piece);
+        const stories = f.stories.map(byId).filter(Boolean);
+        return '<section class="c-dossier"><div class="c-dossier__head"><span class="c-tag">ملف</span>' +
+          '<h2 class="c-dossier__title">' + esc(f.title) + '</h2>' +
+          '<p class="c-dossier__sub">' + esc(f.standfirst) + '</p></div>' +
+          (piece ? '<a class="c-dossier__piece" href="#/exclusive"><strong>' + esc(piece.title) + '</strong>' +
+            '<span>' + esc(piece.standfirst) + '</span><em>اقرأ المقال</em></a>' : '') +
+          (stories.length ? '<ul class="c-dossier__list">' + stories.map((s) =>
+            '<li><a href="#/story/' + esc(s.id) + '">' + esc(s.title) + '</a><time>' + esc(stamp(s)) + '</time></li>').join('') + '</ul>' : '') +
+          '</section>';
+      }).join('') + '</div>';
+  }
+
+  function storyPage(id) {
+    const s = byId(id);
+    if (!s) return '<div class="mag-stack">' + pagehead('المادة غير موجودة', 'اللينك ده مش بيروح لمادة منشورة.') + '</div>';
+    const related = S.filter((x) => x.section === s.section && x.id !== s.id).slice(0, 4);
+    return '<div class="mag-stack"><article class="c-story">' +
+      '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
+      '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
+      (s.photo ? '<figure class="c-story__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
+      credit(s) +
+      '<p class="c-story__body">' + esc(s.summary) + '</p>' + foot(s) +
+      '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة. التفاصيل الكاملة عند المصدر في اللينك فوق.</p>' +
+      '</article>' + (related.length ? band(s.section, related) : '') + '</div>';
+  }
+
   function aboutPage() {
     const photos = S.filter((s) => s.photo).length;
     return '<div class="mag-stack">' +
-      pagehead('عن ' + site.name, 'مجلة عربية للأخبار والأحداث في مصر، وجنبها أبواب مجتمع وثقافة وعلوم ودين. المشربية اسم المجلة: الشبك الخشبي القديم الذي يطل على الشارع، ونحن نريد أن نكون نافذة على مصر لا حائطًا أمامها. هذه نسخة أولى تعمل، لا تصميم على ورق.') +
+      pagehead('عن ' + site.name, 'مجلة عربية للأخبار والأحداث في مصر، وجنبها أبواب مجتمع وثقافة وعلوم ودين. المشربية اسم المجلة: الشبك الخشبي القديم الذي يطل على الشارع، ونحن نريد أن نكون نافذة على مصر لا حائطًا أمامها.') +
       '<div class="mag-about"><div class="mag-facts">' +
       '<div><span>مواد اليوم</span><strong>' + S.length + '</strong></div>' +
       '<div><span>مقالات حصرية</span><strong>' + P.length + '</strong></div>' +
@@ -134,10 +239,12 @@
       '<div><span>صور منشورة</span><strong>' + photos + '</strong></div></div>' +
       '<h3 class="mag-about__head">كيف تُكتب المواد</h3>' +
       '<p>نقرأ الخبر في مصدره، ثم نكتبه بكلماتنا ونضيف ما يهم القارئ المصري: ماذا يعني، ومن يتأثر به، وما لم يقله البيان. لا ننشر مقالًا كاملًا لأحد، ولا نبدّل كلمات قليلة ونسمّي النص لنا. اسم المصدر وتاريخه ولينك المادة الأصلي في نهاية كل خبر.</p>' +
+      '<h3 class="mag-about__head">قاعدة العناوين</h3>' +
+      '<p>العنوان يبدأ بلقب صاحب القصة ثم اسمه، لا باسمه وحده: «الرئيس عبد الفتاح السيسي…»، «وزير التموين…»، «شيخ الأزهر…».</p>' +
       '<h3 class="mag-about__head">ما هو حي وما هو مؤقت</h3><ul class="mag-list">' +
       '<li>حي: ' + S.length + ' مادة من أخبار 1 إلى 8 ديسمبر 2026، وكل لينك مصدر يعمل.</li>' +
       '<li>حي: ' + photos + ' صورة برخص مفتوحة ومصدر مذكور تحت كل صورة، و' + P.length + ' مقالات حصرية مكتوبة للمجلة.</li>' +
-      '<li>مؤقت: البحث داخل المجلة، والإشعارات، وحفظ المواد للقراءة لاحقًا.</li>' +
+      '<li>مؤقت: الإشعارات، وحفظ المواد للقراءة لاحقًا.</li>' +
       '<li>مؤقت: التحديث اليومي التلقائي؛ هذه النسخة تُحدَّث يدويًا.</li></ul>' +
       '<h3 class="mag-about__head">المصادر</h3><ul class="mag-list mag-list--tight">' +
       D.sourceList.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>' +
@@ -146,23 +253,88 @@
       '<p class="mag-note">الصور المعلّمة بأنها أرشيفية ليست صورة الحدث نفسه، وتُستخدم للتوضيح مع ذكر المصدر. صور الوكالات الرسمية تُستخدم فقط حين تتيحها الجهة للنشر.</p>' +
       '</div></div>';
   }
+
   function footer() {
     return '<footer class="mag-footer"><div class="mag-footer__row"><span class="mag-brand mag-brand--sm">' + esc(site.name) +
       '</span><span>' + esc(site.edition) + '</span></div>' +
       '<p>أخبار مصر والأحداث، ومجتمع وثقافة وعلوم ودين. المواد مكتوبة بأسلوب المجلة والمصادر مذكورة، والمقالات الحصرية بقلم هيئة التحرير.</p>' +
-      '<p class="mag-note">العدد الأول للعرض، يُحدَّث يدويًا. لا شيء يُرسل من هذه الصفحة.</p></footer>';
+      '<p class="mag-note">جميع الحقوق محفوظة لـ' + esc(site.name) + '. لا شيء يُرسل من هذه الصفحة.</p></footer>';
   }
+
+  /* ---------- router ---------- */
   function route() {
     const h = (location.hash || '#/').replace(/^#/, '');
     return h === '' ? '/' : h;
   }
+
   function render() {
     const r = route();
-    const pages = { '/': home, '/news': news, '/sections': sectionsPage, '/exclusive': exclusivePage, '/about': aboutPage };
-    const view = (pages[r] || home)();
-    document.getElementById('app').innerHTML = masthead() + tabs(r) + view + footer();
-    document.title = (r === '/' ? 'المشربية — مجلة مصر' : TABS.filter((t) => t[0] === r).map((t) => t[1])[0] + ' — المشربية');
+    let view, title = 'الرئيسية';
+    if (r === '/') { view = home(); title = 'الرئيسية'; }
+    else if (r === '/exclusive') { view = exclusivePage(); title = 'حصري'; }
+    else if (r === '/files') { view = filesPage(); title = 'ملفات'; }
+    else if (r === '/about') { view = aboutPage(); title = 'عن المجلة'; }
+    else if (r.indexOf('/story/') === 0) { view = storyPage(r.slice(7)); title = 'خبر'; }
+    else {
+      const live = LIVE.find((s) => s.route === r);
+      const soon = SOON.find((s) => s.route === r);
+      if (live) { view = sectionPage(live); title = live.label; }
+      else if (soon) { view = soonPage(soon); title = soon.label; }
+      else { view = home(); title = 'الرئيسية'; }
+    }
+    document.getElementById('app').innerHTML = header() + iconNav(r) + view + footer() + drawer(r) + searchPanel();
+    document.title = title === 'الرئيسية' ? site.name + ' — مجلة مصر' : title + ' — ' + site.name;
+    wire(r);
   }
+
+  function wire(r) {
+    const drawerEl = document.getElementById('drawer');
+    const searchEl = document.getElementById('search');
+    const open = (el, btn) => { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); if (btn) btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('c-locked'); };
+    const close = (el, btn) => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); if (btn) btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('c-locked'); };
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => open(drawerEl, menuBtn));
+    document.getElementById('closeBtn').addEventListener('click', () => close(drawerEl, menuBtn));
+    drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) close(drawerEl, menuBtn); });
+    const searchBtn = document.getElementById('searchBtn');
+    searchBtn.addEventListener('click', () => { open(searchEl); document.getElementById('searchInput').focus(); });
+    document.getElementById('searchClose').addEventListener('click', () => close(searchEl));
+    searchEl.addEventListener('click', (e) => { if (e.target === searchEl) close(searchEl); });
+
+    const input = document.getElementById('searchInput');
+    const out = document.getElementById('searchOut');
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      if (q.length < 2) { out.innerHTML = '<p class="c-search__hint">اكتب كلمتين على الأقل.</p>'; return; }
+      const hits = S.filter((s) => (s.title + ' ' + s.summary).indexOf(q) > -1).slice(0, 12);
+      const ph = P.filter((p) => (p.title + ' ' + p.standfirst).indexOf(q) > -1);
+      if (!hits.length && !ph.length) { out.innerHTML = '<p class="c-search__hint">مفيش نتائج لـ«' + esc(q) + '».</p>'; return; }
+      out.innerHTML = '<ul class="c-search__list">' +
+        ph.map((p) => '<li><a href="#/exclusive"><span class="c-tag">حصري</span> ' + esc(p.title) + '</a></li>').join('') +
+        hits.map((s) => '<li><a href="#/story/' + esc(s.id) + '"><span class="c-tag">' + esc(s.section) + '</span> ' + esc(s.title) + '</a></li>').join('') +
+        '</ul>';
+    });
+
+    const heroEl = document.querySelector('[data-hero]');
+    if (heroEl) {
+      const slides = [].slice.call(heroEl.querySelectorAll('.c-hero__slide'));
+      const dots = [].slice.call(heroEl.querySelectorAll('.c-dot'));
+      let i = 0, timer = null;
+      const go = (n) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+        dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      };
+      const tick = () => { timer = setInterval(() => go(i + 1), 7000); };
+      dots.forEach((d) => d.addEventListener('click', (e) => { e.preventDefault(); go(+d.getAttribute('data-goto')); clearInterval(timer); tick(); }));
+      const next = heroEl.querySelector('[data-hero-next]');
+      const prev = heroEl.querySelector('[data-hero-prev]');
+      if (next) next.addEventListener('click', (e) => { e.preventDefault(); go(i + 1); clearInterval(timer); tick(); });
+      if (prev) prev.addEventListener('click', (e) => { e.preventDefault(); go(i - 1); clearInterval(timer); tick(); });
+      tick();
+    }
+  }
+
   window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
   render();
 })();
