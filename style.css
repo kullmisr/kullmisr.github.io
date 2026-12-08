@@ -383,3 +383,5 @@ body { background: #fff; }
 .c-refs__list { list-style: none; margin: 0; padding: 0; }
 .c-refs__list li { font-size: 12.5px; line-height: 1.9; color: var(--mag-ink-2); }
 .c-refs__list a { color: var(--mag-ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+.c-vid__own { display: inline-block; font-size: 11px; font-weight: 700; color: #8a6a37; border: 1px solid currentColor; border-radius: 2px; padding: 2px 8px; margin-bottom: 8px; }
