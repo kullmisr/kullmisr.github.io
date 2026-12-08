@@ -50,6 +50,7 @@
   const SOON = [];
 
   const FILES = [
+    { id: 'religa', title: 'ملف: القلب الذي عاش ثلاثين سنة', standfirst: 'مدرّس في الحادية والستين رفضته المستشفيات، ورسالة من ثلاث جمل، وجراح قرر أن يكسر قاعدة العمر: قصة عملية 1987 والصورة التي عرفها العالم.', piece: null, stories: ['religa'] },
     { id: 'wages', title: 'ملف الحد الأدنى للأجور', standfirst: 'الغرامة والحد الأدنى والقانون: ما يعنيه قرار الأجور لمن يقبض راتبًا في مصر.', piece: 'x-wages', stories: ['wages'] },
     { id: 'genome', title: 'ملف الجينوم المصري', standfirst: '17 مليون متغيّر جيني جديد: ماذا يعني أن يكون عندنا مرجع جيني مصري، وماذا ينقصه.', piece: 'x-genome', stories: ['genome'] },
     { id: 'gaza', title: 'ملف الإيواء في غزة', standfirst: 'الخيام والسواتر والمنخفض الجوي: كيف تُدار الإغاثة قبل أن يضرب الطقس.', piece: 'x-gaza', stories: ['gaza'] },
@@ -293,12 +294,16 @@
       (s.photo ? '<figure class="c-story__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
       credit(s) +
       '<p class="c-story__body">' + esc(s.summary) + '</p>' +
+      (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
       (s.gallery ? '<div class="c-gallery">' + s.gallery.map((g) =>
         '<figure class="c-gallery__fig"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy">' +
         '<figcaption>' + esc(g.credit) + '</figcaption></figure>').join('') + '</div>' : '') +
       (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
       (s.own ? '<p class="c-own">بقلم هيئة تحرير ' + esc(site.name) + '</p>' : foot(s)) +
       (s.own ? '' : '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة. التفاصيل الكاملة عند المصدر في اللينك فوق.</p>') +
+      (s.refs && s.refs.length ? '<div class="c-refs"><h3 class="c-refs__head">المصادر</h3><ul class="c-refs__list">' +
+        s.refs.map((r) => '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></li>').join('') +
+        '</ul></div>' : '') +
       '</article>' + (related.length ? band(s.section, related) : '') + '</div>';
   }
 
