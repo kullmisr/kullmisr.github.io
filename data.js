@@ -1144,6 +1144,22 @@ const sourceList = [
 
 const videos = [
   {
+    id: 'vid-ident',
+    opener: true,
+    title: 'افتتاحية المشربية: نافذة على مصر',
+    dek: 'نافذة مشربية بزجاج ملوّن في المتحف القبطي بالقاهرة، والكاميرا تتحرك عليها ببطء.',
+    src: 'video/v-ident.mp4',
+    poster: 'video/poster-ident.jpg',
+    dur: '7 ثوانٍ',
+    credit: 'Alessiaazari — ويكيميديا كومنز',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Mashrabiya_in_the_Coptic_Museum,_located_in_Cairo,_2025.jpg',
+    licence: 'CC BY 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mashrabiya_in_the_Coptic_Museum,_located_in_Cairo,_2025.jpg',
+    related: null,
+    note: 'صورة فوتوغرافية حقيقية لنافذة مشربية في المتحف القبطي بالقاهرة، تحرّكت الكاميرا عليها ببطء. مش تصوير فيديو لحدث، ومش مولّدة بالذكاء الاصطناعي. الصورة من ويكيميديا كومنز بترخيص CC BY 4.0 وباسم صاحبها.'
+  },
+  {
     id: 'vid-port',
     title: 'من فوق الميناء: سفن الحاويات ترسو وقاطرات صغيرة تدفعها إلى الرصيف',
     dek: 'لقطة جوية لميناء حاويات: سفينتان تحملان آلاف الحاويات، وقاطرتان توجّهان إحداهما إلى الرصيف.',
