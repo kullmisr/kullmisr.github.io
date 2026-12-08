@@ -1142,5 +1142,83 @@ const sourceList = [
     'القاهرة مباشر (cairomubasher.com)',
 ];
 
-window.MAG_DATA={site,sections,stories,pieces,photoCredits,sourceList};
+const videos = [
+  {
+    id: 'vid-port',
+    title: 'من فوق الميناء: سفن الحاويات ترسو وقاطرات صغيرة تدفعها إلى الرصيف',
+    dek: 'لقطة جوية لميناء حاويات: سفينتان تحملان آلاف الحاويات، وقاطرتان توجّهان إحداهما إلى الرصيف.',
+    src: 'video/v-port.mp4',
+    poster: 'video/poster-port.jpg',
+    dur: '12 ثانية',
+    credit: 'Tom Fisk',
+    creditUrl: 'https://www.pexels.com/@tomfisk/',
+    licence: 'Pexels License',
+    licenceUrl: 'https://www.pexels.com/license/',
+    sourceUrl: 'https://www.pexels.com/video/cargo-container-ships-in-port-3840442/',
+    related: 'sokhna',
+    note: 'لقطة توضيحية من مكتبة بكسيلز، مش تصوير للميناء اللي في الخبر.'
+  },
+  {
+    id: 'vid-nile',
+    title: 'النيل في القاهرة قبل الغروب: مركب على الماء وفنادق الكورنيش',
+    dek: 'صفحة الماء والمراكب والفنادق على ضفة النيل في القاهرة، والشمس نازلة.',
+    src: 'video/v-nile.mp4',
+    poster: 'video/poster-nile.jpg',
+    dur: '7 ثوانٍ',
+    credit: 'Nada Ashraf',
+    creditUrl: 'https://www.pexels.com/@nada-ashraf-2154696851/',
+    licence: 'Pexels License',
+    licenceUrl: 'https://www.pexels.com/license/',
+    sourceUrl: 'https://www.pexels.com/video/sunset-river-cruise-on-cairo-nile-35600486/',
+    related: null,
+    note: 'لقطة من القاهرة وقت الغروب، من مكتبة بكسيلز.'
+  },
+  {
+    id: 'vid-street',
+    title: 'شارع تجاري: سيارات ونقل صغير ومارّة على الرصيف',
+    dek: 'حركة مرور كثيفة في شارع مزدحم، بعربات نقل صغيرة ومحلات على الجانبين.',
+    src: 'video/v-street.mp4',
+    poster: 'video/poster-street.jpg',
+    dur: '6 ثوانٍ',
+    credit: 'Thahir Abu',
+    creditUrl: 'https://www.pexels.com/@thahir-abu-2157102109/',
+    licence: 'Pexels License',
+    licenceUrl: 'https://www.pexels.com/license/',
+    sourceUrl: 'https://www.pexels.com/video/busy-street-view-in-urban-middle-eastern-city-36506825/',
+    related: 'g-kafr-bridge',
+    note: 'لقطة توضيحية لشارع في مدينة عربية، مش الشارع اللي في الخبر.'
+  },
+  {
+    id: 'vid-stadium',
+    title: 'الملعب من الجو: مدرجات وأرضية عشب قبل المباراة',
+    dek: 'لقطة جوية لملعب كرة قدم، المدرجات فاضية والعشب جاهز.',
+    src: 'video/v-stadium.mp4',
+    poster: 'video/poster-stadium.jpg',
+    dur: '9 ثوانٍ',
+    credit: 'K',
+    creditUrl: 'https://www.pexels.com/@kelly/',
+    licence: 'Pexels License',
+    licenceUrl: 'https://www.pexels.com/license/',
+    sourceUrl: 'https://www.pexels.com/video/drone-footage-of-a-football-match-2657260/',
+    related: 's-round10',
+    note: 'لقطة توضيحية لملعب، مش الاستاد اللي في الخبر.'
+  },
+  {
+    id: 'vid-class',
+    title: 'فصل دراسي: طلبة على مقاعدهم وأوراق المراجعة',
+    dek: 'طلبة يكتبون في فصل دراسي، لقطة توضيحية لأجواء آخر الترم.',
+    src: 'video/v-class.mp4',
+    poster: 'video/poster-class.jpg',
+    dur: '12 ثانية',
+    credit: 'Pavel Danilyuk',
+    creditUrl: 'https://www.pexels.com/@pavel-danilyuk/',
+    licence: 'Pexels License',
+    licenceUrl: 'https://www.pexels.com/license/',
+    sourceUrl: 'https://www.pexels.com/video/students-inside-a-classroom-8342350/',
+    related: 'ed-eval',
+    note: 'لقطة توضيحية من مكتبة بكسيلز، مش من مدرسة مصرية.'
+  }
+];
+
+window.MAG_DATA={site,sections,stories,pieces,photoCredits,sourceList,videos};
 })();
