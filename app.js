@@ -42,13 +42,12 @@
     { route: '/opinion', label: 'مقالات', key: 'مقالات', icon: 'opinion', intro: 'رأي هيئة التحرير في ما نشرناه: مقالات مكتوبة لنا، لا منقولة من أحد.' },
     { route: '/services', label: 'خدمات', key: 'خدمات', icon: 'services', intro: 'دليل عملي: أوراق وبطاقات ومواعيد وإجراءات، بمصدر رسمي وخطوات تبدأ من مكانك.' },
     { route: '/photos', label: 'ألبومات الصور', key: 'ألبومات الصور', icon: 'photos', intro: 'ألبومات من صور برخص مفتوحة، كل صورة باسم صاحبها وترخيصها.' },
+    { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة من مكتبات مواد مرخّصة، باسم مصوّريها وترخيصها، للتوضيح فقط ولا تُقدَّم كتصوير للحدث.' },
   ];
 
   const TILES = ['/news', '/politics', '/economy', '/sports', '/culture'];
 
-  const SOON = [
-    { route: '/video', label: 'فيديو', icon: 'video', intro: 'القسم ده جاهز في الهيكل، وناقصه مادة.', note: 'مفيش عندنا مادة فيديو مرخّصة لحد دلوقتي. مش هننشر فيديو من يوتيوب أو من صفحات تانية بدون إذن، ولا هنستخدم مقطعًا من غير ترخيص واضح. محتاجين إما تصوير خاص بالمجلة، أو مادة رسمية متاحة للنشر مع بيان جهتها.' },
-  ];
+  const SOON = [];
 
   const FILES = [
     { id: 'wages', title: 'ملف الحد الأدنى للأجور', standfirst: 'الغرامة والحد الأدنى والقانون: ما يعنيه قرار الأجور لمن يقبض راتبًا في مصر.', piece: 'x-wages', stories: ['wages'] },
@@ -194,6 +193,7 @@
       band('سيارات', S.filter((s) => s.section === 'سيارات').slice(0, 3), '/cars') +
       band('خدمات', S.filter((s) => s.section === 'خدمات').slice(0, 3), '/services') +
       band('مقالات', S.filter((s) => s.section === 'مقالات').slice(0, 3), '/opinion') +
+      videoBand() +
       band('ألبومات الصور', S.filter((s) => s.section === 'ألبومات الصور').slice(0, 3), '/photos') + '</div>';
   }
 
@@ -214,6 +214,40 @@
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
       '<section class="c-band">' + card + '</section>' +
       (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
+  }
+
+  function videoCard(v) {
+    const rel = v.related ? byId(v.related) : null;
+    return '<article class="c-vid">' +
+      '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
+      '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
+      '<h2 class="c-vid__title">' + esc(v.title) + '</h2>' +
+      '<p class="c-vid__dek">' + esc(v.dek) + '</p>' +
+      '<p class="c-vid__meta">' + esc(v.dur) + sep + 'تصوير: <a href="' + esc(v.creditUrl) + '" target="_blank" rel="noopener">' + esc(v.credit) + '</a>' +
+      sep + 'ترخيص <a href="' + esc(v.licenceUrl) + '" target="_blank" rel="noopener">' + esc(v.licence) + '</a>' +
+      sep + '<a href="' + esc(v.sourceUrl) + '" target="_blank" rel="noopener">أصل المقطع</a></p>' +
+      (rel ? '<a class="c-vid__rel" href="#/story/' + esc(rel.id) + '">الخبر المرتبط: ' + esc(rel.title) + '</a>' : '') +
+      '<p class="c-vid__note">' + esc(v.note) + '</p></article>';
+  }
+
+  function videoPage(cfg) {
+    const V = D.videos || [];
+    if (!V.length) return soonPage(cfg);
+    return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
+      '<div class="c-vidlist">' + V.map(videoCard).join('') + '</div>' +
+      '<p class="mag-note">كل المقاطع هنا من مكتبة بكسيلز برخصة Pexels License، وتُستخدم للتوضيح مع ذكر اسم المصوّر ولينك المقطع الأصلي. أي مقطع مولّد بالذكاء الاصطناعي، لو نُشر، هيتم تعليمه بوضوح على إنه كذلك.</p></div>';
+  }
+
+  function videoBand() {
+    const V = (D.videos || []).slice(0, 3);
+    if (!V.length) return '';
+    return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">فيديو</h2>' +
+      '<a class="c-band__more" href="#/video">المزيد</a></div><div class="c-band__grid">' +
+      V.map((v) => '<a class="c-card c-card--vid" href="#/video"><span class="c-card__play">' +
+        '<img class="c-card__img" src="' + esc(v.poster) + '" alt="' + esc(v.title) + '" loading="lazy">' +
+        '<span class="c-play" aria-hidden="true">▶</span></span>' +
+        '<span class="c-card__title">' + esc(v.title) + '</span>' +
+        '<span class="c-card__time">فيديو · ' + esc(v.dur) + '</span></a>').join('') + '</div></section>';
   }
 
   function soonPage(cfg) {
@@ -276,7 +310,8 @@
       '<div><span>مواد اليوم</span><strong>' + S.length + '</strong></div>' +
       '<div><span>مقالات حصرية</span><strong>' + P.length + '</strong></div>' +
       '<div><span>مصادر</span><strong>' + D.sourceList.length + '</strong></div>' +
-      '<div><span>صور منشورة</span><strong>' + photos + '</strong></div></div>' +
+      '<div><span>صور منشورة</span><strong>' + photos + '</strong></div>' +
+      '<div><span>مقاطع فيديو</span><strong>' + (D.videos || []).length + '</strong></div></div>' +
       '<h3 class="mag-about__head">كيف تُكتب المواد</h3>' +
       '<p>نقرأ الخبر في مصدره، ثم نكتبه بكلماتنا ونضيف ما يهم القارئ المصري: ماذا يعني، ومن يتأثر به، وما لم يقله البيان. لا ننشر مقالًا كاملًا لأحد، ولا نبدّل كلمات قليلة ونسمّي النص لنا. اسم المصدر وتاريخه ولينك المادة الأصلي في نهاية كل خبر.</p>' +
       '<h3 class="mag-about__head">قاعدة العناوين</h3>' +
@@ -284,6 +319,7 @@
       '<h3 class="mag-about__head">ما هو حي وما هو مؤقت</h3><ul class="mag-list">' +
       '<li>حي: ' + S.length + ' مادة من أخبار 1 إلى 8 ديسمبر 2026، وكل لينك مصدر يعمل.</li>' +
       '<li>حي: ' + photos + ' صورة برخص مفتوحة ومصدر مذكور تحت كل صورة، و' + P.length + ' مقالات حصرية مكتوبة للمجلة.</li>' +
+      '<li>حي: ' + (D.videos || []).length + ' مقاطع فيديو قصيرة برخصة بكسيلز، باسم مصوّريها، موسومة على إنها توضيحية.</li>' +
       '<li>مؤقت: الإشعارات، وحفظ المواد للقراءة لاحقًا.</li>' +
       '<li>مؤقت: التحديث اليومي التلقائي؛ هذه النسخة تُحدَّث يدويًا.</li></ul>' +
       '<h3 class="mag-about__head">المصادر</h3><ul class="mag-list mag-list--tight">' +
@@ -318,7 +354,8 @@
     else {
       const live = LIVE.find((s) => s.route === r);
       const soon = SOON.find((s) => s.route === r);
-      if (live) { view = sectionPage(live); title = live.label; }
+      if (live && live.route === '/video') { view = videoPage(live); title = live.label; }
+      else if (live) { view = sectionPage(live); title = live.label; }
       else if (soon) { view = soonPage(soon); title = soon.label; }
       else { view = home(); title = 'الرئيسية'; }
     }
