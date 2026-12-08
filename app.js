@@ -42,7 +42,7 @@
     { route: '/opinion', label: 'مقالات', key: 'مقالات', icon: 'opinion', intro: 'رأي هيئة التحرير في ما نشرناه: مقالات مكتوبة لنا، لا منقولة من أحد.' },
     { route: '/services', label: 'خدمات', key: 'خدمات', icon: 'services', intro: 'دليل عملي: أوراق وبطاقات ومواعيد وإجراءات، بمصدر رسمي وخطوات تبدأ من مكانك.' },
     { route: '/photos', label: 'ألبومات الصور', key: 'ألبومات الصور', icon: 'photos', intro: 'ألبومات من صور برخص مفتوحة، كل صورة باسم صاحبها وترخيصها.' },
-    { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة من مكتبات مواد مرخّصة، باسم مصوّريها وترخيصها، للتوضيح فقط ولا تُقدَّم كتصوير للحدث.' },
+    { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة: إنتاج المشربية الخاص، ومقاطع من مكتبات مواد مرخّصة باسم مصوّريها وترخيصها. كل مقطع موسوم بوضوح: توضيحي، أو من إنتاجنا، أو غير ذلك.' },
   ];
 
   const TILES = ['/news', '/politics', '/economy', '/sports', '/culture'];
@@ -219,14 +219,16 @@
 
   function videoCard(v) {
     const rel = v.related ? byId(v.related) : null;
+    const lnk = (url, txt) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>' : esc(txt);
     return '<article class="c-vid">' +
+      (v.own ? '<span class="c-vid__own">إنتاج المشربية</span>' : '') +
       '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
       '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
       '<h2 class="c-vid__title">' + esc(v.title) + '</h2>' +
       '<p class="c-vid__dek">' + esc(v.dek) + '</p>' +
-      '<p class="c-vid__meta">' + esc(v.dur) + sep + 'تصوير: <a href="' + esc(v.creditUrl) + '" target="_blank" rel="noopener">' + esc(v.credit) + '</a>' +
-      sep + 'ترخيص <a href="' + esc(v.licenceUrl) + '" target="_blank" rel="noopener">' + esc(v.licence) + '</a>' +
-      sep + '<a href="' + esc(v.sourceUrl) + '" target="_blank" rel="noopener">أصل المقطع</a></p>' +
+      '<p class="c-vid__meta">' + esc(v.dur) + sep + (v.own ? 'إنتاج: ' : 'تصوير: ') + lnk(v.creditUrl, v.credit) +
+      sep + 'ترخيص ' + lnk(v.licenceUrl, v.licence) +
+      (v.sourceUrl ? sep + lnk(v.sourceUrl, 'أصل المقطع') : '') + '</p>' +
       (rel ? '<a class="c-vid__rel" href="#/story/' + esc(rel.id) + '">الخبر المرتبط: ' + esc(rel.title) + '</a>' : '') +
       '<p class="c-vid__note">' + esc(v.note) + '</p></article>';
   }
