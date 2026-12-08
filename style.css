@@ -375,3 +375,11 @@ body { background: #fff; }
 .c-card--vid { display: block; }
 .c-card__play { position: relative; display: block; }
 .c-play { position: absolute; inset: 0; margin: auto; width: 42px; height: 42px; border-radius: 50%; background: rgba(18,16,12,.62); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; padding-inline-start: 3px; }
+
+/* ===== v7: ملف ريليغا — اقتباس ومصادر ===== */
+.c-pull { margin: 18px 0 22px; padding: 16px 18px; border-inline-start: 3px solid var(--mag-gold); background: #fbf7ef; font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 22px; line-height: 1.7; color: var(--mag-ink); border-radius: 0 8px 8px 0; }
+.c-refs { margin-top: 22px; border-top: 1px solid var(--mag-rule); padding-top: 14px; }
+.c-refs__head { font-size: 14px; font-weight: 700; margin: 0 0 8px; color: var(--mag-ink); }
+.c-refs__list { list-style: none; margin: 0; padding: 0; }
+.c-refs__list li { font-size: 12.5px; line-height: 1.9; color: var(--mag-ink-2); }
+.c-refs__list a { color: var(--mag-ink-2); text-decoration: underline; text-underline-offset: 2px; }
