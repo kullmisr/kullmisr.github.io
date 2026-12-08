@@ -349,3 +349,13 @@ body { background: #fff; }
 .c-search__list li { border-bottom: 1px solid var(--mag-rule); }
 .c-search__list a { display: block; padding: 11px 0; font-size: 13.5px; line-height: 1.65; color: var(--mag-ink); text-decoration: none; }
 .c-search__list .c-tag { margin-inline-end: 4px; }
+
+/* ===== v4: أقسام كاملة، مقالات، ألبومات ===== */
+.c-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 18px; }
+.c-gallery__fig { margin: 0; }
+.c-gallery__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+.c-gallery__fig figcaption { font-size: 11px; color: var(--mag-ink-2); margin-top: 4px; line-height: 1.45; }
+.c-story__text p { font-size: 16.5px; line-height: 1.95; margin: 0 0 14px; color: var(--mag-ink); }
+.c-own { font-size: 13px; color: var(--mag-ink-2); border-top: 1px solid var(--mag-rule); padding-top: 10px; margin: 10px 0 0; }
+.c-gallery { direction: rtl; }
+.c-story__media img { aspect-ratio: 16 / 9; object-fit: cover; max-height: 420px; }
