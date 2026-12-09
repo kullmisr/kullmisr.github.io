@@ -25,7 +25,7 @@ function page(meta) {
 <meta name="theme-color" content="#17140f">
 <base href="/">
 <link rel="canonical" href="${u}">
-<meta property="og:site_name" content="المشربية">
+<meta property="og:site_name" content="${esc(D.site.name)}">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:type" content="${esc(meta.type)}">
 <meta property="og:title" content="${t}">
