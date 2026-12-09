@@ -207,8 +207,16 @@
       (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
   }
 
-  function videoBody(v, hideRel) {
-    const rel = !hideRel && v.related ? byId(v.related) : null;
+  function vidList(head, items) {
+    if (!items || !items.length) return '';
+    return '<section class="c-vid__credits"><h3 class="c-vid__creditsHead">' + esc(head) + '</h3><ul class="c-vid__creditsList">' +
+      items.map((c) => '<li>' + (c.tc ? '<span class="c-vid__tc">' + esc(c.tc) + '</span>' : '') +
+        (c.u ? '<a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.t) + '</a>' : esc(c.t)) + '</li>').join('') +
+      '</ul></section>';
+  }
+
+  function videoBody(v, full) {
+    const rel = !full && v.related ? byId(v.related) : null;
     const lnk = (url, txt) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>' : esc(txt);
     return (v.own ? '<span class="c-vid__own">إنتاج «كل مصر»</span>' : '') +
       '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
@@ -219,7 +227,8 @@
       sep + 'ترخيص ' + lnk(v.licenceUrl, v.licence) +
       (v.sourceUrl ? sep + lnk(v.sourceUrl, 'أصل المقطع') : '') + '</p>' +
       (rel ? '<a class="c-vid__rel" href="' + U('/story/' + rel.id) + '">الخبر المرتبط: ' + esc(rel.title) + '</a>' : '') +
-      '<p class="c-vid__note">' + esc(v.note) + '</p>';
+      '<p class="c-vid__note">' + esc(v.note) + '</p>' +
+      (full ? vidList(v.creditsTitle || 'اعتمادات الفيلم', v.credits) + vidList('المصادر', v.sources) : '');
   }
 
   function videoCard(v) {
@@ -233,7 +242,7 @@
     if (!V.length) return soonPage(cfg);
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
       '<div class="c-vidlist">' + V.map(videoCard).join('') + '</div>' +
-      '<p class="mag-note">كل المقاطع هنا من مكتبة بكسيلز برخصة Pexels License، وتُستخدم للتوضيح مع ذكر اسم المصوّر ولينك المقطع الأصلي. أي مقطع مولّد بالذكاء الاصطناعي، لو نُشر، هيتم تعليمه بوضوح على إنه كذلك.</p></div>';
+      '<p class="mag-note">المقاطع هنا إما من إنتاج «كل مصر» وإما من مكتبات مواد مرخّصة. كل مقطع مكتوب تحته مصدره وترخيصه، والمقاطع التوضيحية معلّمة على إنها كذلك. وأي مقطع مولّد بالذكاء الاصطناعي، لو نُشر، هيتم تعليمه بوضوح على إنه كذلك.</p></div>';
   }
 
   function videoBand() {
@@ -322,7 +331,7 @@
       '<h3 class="mag-about__head">ما هو حي وما هو مؤقت</h3><ul class="mag-list">' +
       '<li>حي: ' + S.length + ' مادة من أخبار 1 إلى 8 ديسمبر 2026، وكل لينك مصدر يعمل.</li>' +
       '<li>حي: ' + photos + ' صورة برخص مفتوحة ومصدر مذكور تحت كل صورة، و' + P.length + ' مقالات حصرية مكتوبة للمجلة.</li>' +
-      '<li>حي: ' + (D.videos || []).length + ' مقاطع فيديو قصيرة برخصة بكسيلز، باسم مصوّريها، موسومة على إنها توضيحية.</li>' +
+      '<li>حي: ' + (D.videos || []).length + ' مقاطع فيديو: من إنتاج «كل مصر» ومقاطع من مكتبات مرخّصة، باسم مصوّريها وترخيصها تحت كل مقطع، والمقاطع التوضيحية معلّمة على إنها كذلك.</li>' +
       '<li>مؤقت: الإشعارات، وحفظ المواد للقراءة لاحقًا.</li>' +
       '<li>مؤقت: التحديث اليومي التلقائي؛ هذه النسخة تُحدَّث يدويًا.</li></ul>' +
       '<h3 class="mag-about__head">المصادر</h3><ul class="mag-list mag-list--tight">' +

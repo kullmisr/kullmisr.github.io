@@ -1576,6 +1576,42 @@ const videos = [
     note: 'صورة فوتوغرافية حقيقية لنافذة مشربية في المتحف القبطي بالقاهرة، تحرّكت الكاميرا عليها ببطء. مش تصوير فيديو لحدث، ومش مولّدة بالذكاء الاصطناعي. الصورة من ويكيميديا كومنز بترخيص CC BY 4.0 وباسم صاحبها.'
   },
   {
+    id: 'vid-religa',
+    title: 'ليلة في زابجة',
+    dek: 'فيلم قصير عن الليلة التي صار فيها قلب رجل في صدر رجل آخر: مدرّس تاريخ في الحادية والستين رفضته المستشفيات بسبب عمره، وجرّاح في زابجة قرّر أن لا سقف للعمر. تعليق صوتي بالفصحى وترجمة مدمجة، والوقائع مكتوبة بكلماتنا من مصادر مذكورة تحت الفيلم.',
+    src: 'video/v-religa.mp4',
+    poster: 'video/poster-religa.jpg',
+    dur: 'دقيقة و45 ثانية',
+    own: true,
+    credit: 'كل مصر',
+    creditUrl: null,
+    licence: 'حقوق النشر لكل مصر',
+    licenceUrl: null,
+    sourceUrl: null,
+    related: 'religa',
+    note: 'إنتاج «كل مصر». الصورة الشهيرة التي التقطها جيمس ل. ستانفيلد لـ«ناشيونال جيوغرافيك» غير موجودة في الفيلم ولا في أي صورة من صوره. مشهد غرفة العمليات (00:56.5–01:04.7) رسم توضيحي مرسوم للفيلم ومعلَّم على الشاشة بإنه «رسم توضيحي»، مش صورة فوتوغرافية لعملية 1987. صور المريض مصدرها العميل، والمصوّر والناشر الأصلي غير محددين.',
+    creditsTitle: 'اعتمادات الفيلم',
+    credits: [
+      { tc: 'النسخة', t: '01:44.6 — 1920×1080 — 24 إطارًا في الثانية. النسخة العامة، ولا تحتوي أي نسخة من صورة جيمس ل. ستانفيلد / ناشيونال جيوغرافيك، لا بحجم كامل ولا داخل صورة أخرى.' },
+      { tc: '00:56.5–01:04.7', t: 'رسم توضيحي لغرفة العمليات: اللمبة والطرابيزة وأثر المونيتور وأيدٍ بالقفازات في الظل. مرسوم خصيصًا للفيلم، ومعلَّم على الشاشة بإنه «رسم توضيحي»، ومش صورة فوتوغرافية لعملية 1987.' },
+      { tc: '00:00.0–00:02.0', t: 'صورة المريض، مقصوصة على الوجه. مصدرها العميل، والمصوّر والناشر الأصلي غير محددين، فالفيلم يذكرها بإنها «صورة المريض» فقط.' },
+      { tc: '01:14.3–01:20.0', t: 'صورة المريض بعد العملية بسنوات، مقصوصة على الوجه، من نفس المصدر.' },
+      { tc: '00:42.8–00:56.5', t: 'بورتريه الجراح زبيغنيو رليغا — ويكيميديا كومنز، ترخيص CC BY-SA 3.0 pl', u: 'https://commons.wikimedia.org/wiki/File:Religa_3x4.jpg' },
+      { tc: '00:02.0–00:18.2', t: 'ممر مستشفى وشخص بقناع (المستشفيات التي رفضته) — Mixkit 4745، ترخيص Mixkit Stock Video Free', u: 'https://mixkit.co/free-stock-video/doctor-wearing-mask-and-gloves-for-protection-4745/' },
+      { tc: '00:18.2–00:42.8', t: 'خط على ورق: يد تكتب بالقلم — Mixkit 50695، ترخيص Free', u: 'https://mixkit.co/free-stock-video/calligraphy-artist-writes-the-alphabet-in-gothic-font-50695/' },
+      { tc: '01:04.7–01:14.3', t: 'ممر مستشفى فاضي بالليل وضوء أحمر — Mixkit 41752، ترخيص Free', u: 'https://mixkit.co/free-stock-video/couple-exploring-an-empty-hospital-at-night-41752/' },
+      { tc: '01:20.0–01:29.6', t: 'مطر على شباك — Mixkit 2846، ترخيص Free', u: 'https://mixkit.co/free-stock-video/window-on-a-rainy-day-2846/' },
+      { tc: '01:29.6–01:44.6', t: 'ممر المستشفى، قافلة الفيلم — Mixkit 4745، ترخيص Free', u: 'https://mixkit.co/free-stock-video/doctor-wearing-mask-and-gloves-for-protection-4745/' }
+    ],
+    sources: [
+      { t: 'National Geographic Polska — 40 عامًا على أول زراعة قلب ناجحة في بولندا', u: 'https://www.national-geographic.pl/nauka/40-lat-temu-zbigniew-religa-przeprowadzil-pierwszy-udany-przeszczep-serca-w-polsce-to-zdjecie-zna-caly-swiat/' },
+      { t: 'Wirtualna Polska — حوار مع تاديوش جيتكييفيتش (2013)', u: 'https://wiadomosci.wp.pl/tadeusz-zytkiewicz-napisal-do-zbigniewa-religi-mam-chore-serce-prosze-o-pomoc-6031367880270465a' },
+      { t: 'Gazeta Pomorska — «أعطاني حياة ثانية» (2014)', u: 'https://pomorska.pl/tadeusz-zytkiewicz-choc-profesor-religa-nie-jest-moim-biologicznym-ojcem-dal-mi-zycie-drugie-zycie/ar/6447140' },
+      { t: 'ويكيبيديا البولندية — زبيغنيو رليغا', u: 'https://pl.wikipedia.org/wiki/Zbigniew_Religa' },
+      { t: 'Rare Historical Photos — الصورة وقصتها', u: 'https://rarehistoricalphotos.com/zbigniew-religa-story-1987/' }
+    ]
+  },
+  {
     id: 'vid-wages',
     title: 'غرامة تصل إلى 200 ألف جنيه: ما يعنيه النص وما لا يعنيه',
     dek: 'موشن جرافيك من إنتاج «كل مصر» عن غرامة الحد الأدنى للأجور: الرقم، ومن يتحمله، وأين تتعثر الشكوى.',
