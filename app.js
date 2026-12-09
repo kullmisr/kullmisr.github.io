@@ -43,7 +43,8 @@
   ];
 
   function stamp(s) {
-    const today = s.source.date.indexOf('8 ديسمبر') === 0;
+    const edTag = (site.edition || '').replace(/\s*\d{4}\s*$/, '').split(/\s+/).slice(-2).join(' ');
+    const today = !!edTag && s.source.date.indexOf(edTag) === 0;
     if (today && s.time) return 'اليوم ' + s.time;
     const d = s.source.date.replace(' 2026', '');
     return s.time ? d + ' · ' + s.time : d;
