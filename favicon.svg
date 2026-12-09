@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="المشربية">
+<rect width="64" height="64" rx="12" fill="#17140f"/>
+<g stroke="#b08a4f" stroke-width="2.6" fill="none" stroke-linejoin="round">
+<rect x="9" y="9" width="46" height="46"/>
+<path d="M9 9 L55 55 M55 9 L9 55 M32 9 V55 M9 32 H55"/>
+</g>
+</svg>

@@ -1309,5 +1309,25 @@ const videos = [
   }
 ];
 
-window.MAG_DATA={site,sections,stories,pieces,photoCredits,sourceList,videos};
+const nav = [
+    { route: '/news', label: 'أخبار', key: 'أخبار', icon: 'news', intro: 'ما جرى في مصر اليوم. كل مادة مكتوبة بأسلوب المجلة، والمصدر مذكور ومفتوح لك في نهاية كل خبر.' },
+    { route: '/politics', label: 'سياسة', key: 'سياسة', icon: 'politics', intro: 'البرلمان والحكومة والقرارات: ما يُقال تحت القبة، وما يترتب عليه خارجها.' },
+    { route: '/economy', label: 'اقتصاد', key: 'اقتصاد', icon: 'economy', intro: 'الجنيه والفائدة والتضخم والاحتياطي: الأرقام التي تصل إلى جيبك، مشروحة بلا تعقيد.' },
+    { route: '/accidents', label: 'حوادث', key: 'حوادث', icon: 'accidents', intro: 'حرائق وحوادث وتحقيقات: ما حدث، وما تقوله الجهات، وما لم يُقل بعد.' },
+    { route: '/governorates', label: 'محافظات', key: 'محافظات', icon: 'governorates', intro: 'مشروعات وخدمات وقرارات في المحافظات، لأن مصر ليست القاهرة وحدها.' },
+    { route: '/sports', label: 'رياضة', key: 'رياضة', icon: 'sports', intro: 'الدوري والمنتخبات والألعاب الأخرى: النتائج والمواعيد وما وراءها.' },
+    { route: '/education', label: 'تعليم', key: 'تعليم', icon: 'education', intro: 'جداول وقرارات ومدارس وجامعات: ما يخص الطالب وأسرته هذا الأسبوع.' },
+    { route: '/health', label: 'صحة وطب', key: 'صحة وطب', icon: 'health', intro: 'ما تقوله وزارة الصحة، وما يقوله العلم، وما يجب أن تعرفه قبل أن تشتري دواءً أو تطعيمًا.' },
+    { route: '/cars', label: 'سيارات', key: 'سيارات', icon: 'cars', intro: 'أسعار ومعارض وقرارات تخص السوق، من غير مبالغة ولا وعود بانخفاض قادم.' },
+    { route: '/culture', label: 'ثقافة', key: 'ثقافة', icon: 'culture', intro: 'مسرح وموسيقى وكتب: ما يُعرض في مصر هذا الأسبوع، وما يستحق أن تسمعه.' },
+    { route: '/society', label: 'مجتمع', key: 'مجتمع', icon: 'society', intro: 'ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري: المدينة، والشوارع، والناس.' },
+    { route: '/science', label: 'علوم', key: 'علوم', icon: 'science', intro: 'ما يقوله العلم المصري، وما لا تقوله البيانات، بلغة واضحة بلا تهويل.' },
+    { route: '/religion', label: 'دين', key: 'دين', icon: 'religion', intro: 'خطاب ديني، وقرارات مؤسسات، ومسابقات وفتاوى: الأخبار التي تخصّ الدين كما تُدار في مصر.' },
+    { route: '/opinion', label: 'مقالات', key: 'مقالات', icon: 'opinion', intro: 'رأي هيئة التحرير في ما نشرناه: مقالات مكتوبة لنا، لا منقولة من أحد.' },
+    { route: '/services', label: 'خدمات', key: 'خدمات', icon: 'services', intro: 'دليل عملي: أوراق وبطاقات ومواعيد وإجراءات، بمصدر رسمي وخطوات تبدأ من مكانك.' },
+    { route: '/photos', label: 'ألبومات الصور', key: 'ألبومات الصور', icon: 'photos', intro: 'ألبومات من صور برخص مفتوحة، كل صورة باسم صاحبها وترخيصها.' },
+    { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة: إنتاج المشربية الخاص، ومقاطع من مكتبات مواد مرخّصة باسم مصوّريها وترخيصها. كل مقطع موسوم بوضوح: توضيحي، أو من إنتاجنا، أو غير ذلك.' },
+];
+
+window.MAG_DATA={site,sections,nav,stories,pieces,photoCredits,sourceList,videos};
 })();

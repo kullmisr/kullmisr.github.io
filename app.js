@@ -1,5 +1,7 @@
 (function () {
   const D = window.MAG_DATA;
+  const META = window.MAG_META;
+  const U = (r) => (r === '/' ? '/' : String(r).replace(/\/+$/, '') + '/');
   const S = D.stories, P = D.pieces, site = D.site;
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const sep = '<span class="mag-sep">·</span>';
@@ -25,25 +27,7 @@
     services: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6M9 10h6M9 14h4"/></svg>',
   };
 
-  const LIVE = [
-    { route: '/news', label: 'أخبار', key: 'أخبار', icon: 'news', intro: 'ما جرى في مصر اليوم. كل مادة مكتوبة بأسلوب المجلة، والمصدر مذكور ومفتوح لك في نهاية كل خبر.' },
-    { route: '/politics', label: 'سياسة', key: 'سياسة', icon: 'politics', intro: 'البرلمان والحكومة والقرارات: ما يُقال تحت القبة، وما يترتب عليه خارجها.' },
-    { route: '/economy', label: 'اقتصاد', key: 'اقتصاد', icon: 'economy', intro: 'الجنيه والفائدة والتضخم والاحتياطي: الأرقام التي تصل إلى جيبك، مشروحة بلا تعقيد.' },
-    { route: '/accidents', label: 'حوادث', key: 'حوادث', icon: 'accidents', intro: 'حرائق وحوادث وتحقيقات: ما حدث، وما تقوله الجهات، وما لم يُقل بعد.' },
-    { route: '/governorates', label: 'محافظات', key: 'محافظات', icon: 'governorates', intro: 'مشروعات وخدمات وقرارات في المحافظات، لأن مصر ليست القاهرة وحدها.' },
-    { route: '/sports', label: 'رياضة', key: 'رياضة', icon: 'sports', intro: 'الدوري والمنتخبات والألعاب الأخرى: النتائج والمواعيد وما وراءها.' },
-    { route: '/education', label: 'تعليم', key: 'تعليم', icon: 'education', intro: 'جداول وقرارات ومدارس وجامعات: ما يخص الطالب وأسرته هذا الأسبوع.' },
-    { route: '/health', label: 'صحة وطب', key: 'صحة وطب', icon: 'health', intro: 'ما تقوله وزارة الصحة، وما يقوله العلم، وما يجب أن تعرفه قبل أن تشتري دواءً أو تطعيمًا.' },
-    { route: '/cars', label: 'سيارات', key: 'سيارات', icon: 'cars', intro: 'أسعار ومعارض وقرارات تخص السوق، من غير مبالغة ولا وعود بانخفاض قادم.' },
-    { route: '/culture', label: 'ثقافة', key: 'ثقافة', icon: 'culture', intro: 'مسرح وموسيقى وكتب: ما يُعرض في مصر هذا الأسبوع، وما يستحق أن تسمعه.' },
-    { route: '/society', label: 'مجتمع', key: 'مجتمع', icon: 'society', intro: 'ما لا تدخله النشرة العاجلة، لكنه يشكّل اليوم المصري: المدينة، والشوارع، والناس.' },
-    { route: '/science', label: 'علوم', key: 'علوم', icon: 'science', intro: 'ما يقوله العلم المصري، وما لا تقوله البيانات، بلغة واضحة بلا تهويل.' },
-    { route: '/religion', label: 'دين', key: 'دين', icon: 'religion', intro: 'خطاب ديني، وقرارات مؤسسات، ومسابقات وفتاوى: الأخبار التي تخصّ الدين كما تُدار في مصر.' },
-    { route: '/opinion', label: 'مقالات', key: 'مقالات', icon: 'opinion', intro: 'رأي هيئة التحرير في ما نشرناه: مقالات مكتوبة لنا، لا منقولة من أحد.' },
-    { route: '/services', label: 'خدمات', key: 'خدمات', icon: 'services', intro: 'دليل عملي: أوراق وبطاقات ومواعيد وإجراءات، بمصدر رسمي وخطوات تبدأ من مكانك.' },
-    { route: '/photos', label: 'ألبومات الصور', key: 'ألبومات الصور', icon: 'photos', intro: 'ألبومات من صور برخص مفتوحة، كل صورة باسم صاحبها وترخيصها.' },
-    { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة: إنتاج المشربية الخاص، ومقاطع من مكتبات مواد مرخّصة باسم مصوّريها وترخيصها. كل مقطع موسوم بوضوح: توضيحي، أو من إنتاجنا، أو غير ذلك.' },
-  ];
+  const LIVE = D.nav;
 
   const TILES = ['/news', '/politics', '/economy', '/sports', '/culture'];
 
@@ -77,7 +61,7 @@
       '<p class="c-topbar">' + esc(site.edition) + sep + esc(site.place) + sep + esc(site.updated) + '</p>' +
       '<div class="c-bar">' +
       '<button class="c-iconbtn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>' +
-      '<a class="c-logo" href="#/"><span class="c-logo__name">' + esc(site.name) + '</span>' +
+      '<a class="c-logo" href="/"><span class="c-logo__name">' + esc(site.name) + '</span>' +
       '<span class="c-logo__tag">' + esc(site.tagline) + '</span></a>' +
       '<button class="c-iconbtn c-iconbtn--search" id="searchBtn" aria-label="بحث">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>' +
@@ -87,12 +71,12 @@
   function iconNav(route) {
     const tiles = TILES.map((r) => LIVE.find((x) => x.route === r)).filter(Boolean);
     return '<nav class="c-icons" aria-label="أقسام المجلة">' + tiles.map((s) =>
-      '<a class="c-icon' + (route === s.route ? ' is-on' : '') + '" href="#' + s.route + '">' +
+      '<a class="c-icon' + (route === s.route ? ' is-on' : '') + '" href="' + s.route + '">' +
       '<span class="c-icon__tile">' + ICON[s.icon] + '</span><span class="c-icon__label">' + esc(s.label) + '</span></a>').join('') + '</nav>';
   }
 
   function drawer(route) {
-    const item = (to, label) => '<a class="c-drawer__link" href="#' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
+    const item = (to, label) => '<a class="c-drawer__link" href="' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
       '<span class="c-drawer__dot" aria-hidden="true"></span>' + esc(label) + '</a>';
     return '<div class="c-drawer" id="drawer" aria-hidden="true"><div class="c-drawer__panel" role="dialog" aria-label="القائمة">' +
       '<div class="c-drawer__head"><span class="c-logo__name">' + esc(site.name) + '</span>' +
@@ -124,7 +108,7 @@
 
   function hero(items) {
     const slides = items.map((s, i) =>
-      '<a class="c-hero__slide' + (i === 0 ? ' is-active' : '') + '" href="#/story/' + esc(s.id) + '" data-slide="' + i + '">' +
+      '<a class="c-hero__slide' + (i === 0 ? ' is-active' : '') + '" href="/story/' + esc(s.id) + '" data-slide="' + i + '">' +
       '<span class="c-hero__media">' +
       (s.photo ? '<img class="c-hero__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"' + (i ? ' loading="lazy"' : '') + '>' : '') +
       '<span class="c-tag c-hero__tag">' + esc(s.section) + '</span></span>' +
@@ -139,7 +123,7 @@
   }
 
   function rowItem(s) {
-    return '<li class="c-item"><a class="c-item__link" href="#/story/' + esc(s.id) + '">' +
+    return '<li class="c-item"><a class="c-item__link" href="/story/' + esc(s.id) + '">' +
       (s.photo ? '<img class="c-item__thumb" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true">' + esc(s.section) + '</span>') +
       '<div class="c-item__body"><h3 class="c-item__title">' + esc(s.title) + '</h3>' +
       '<p class="c-item__meta"><span class="c-tag">' + esc(s.section) + '</span><time class="c-item__time">' + esc(stamp(s)) + '</time></p></div></a></li>';
@@ -151,13 +135,13 @@
   function band(name, items, route) {
     if (!items.length) return '';
     const first = items[0], rest = items.slice(1);
-    const card = (s) => '<a class="c-card" href="#/story/' + esc(s.id) + '">' +
+    const card = (s) => '<a class="c-card" href="/story/' + esc(s.id) + '">' +
       (s.photo ? '<img class="c-card__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-card__img c-card__img--blank">' + esc(s.section) + '</span>') +
       '<span class="c-card__title">' + esc(s.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(s)) + '</time></a>';
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
-      (route ? '<a class="c-band__more" href="#' + route + '">المزيد</a>' : '') + '</div>' +
-      '<a class="c-card c-card--wide" href="#/story/' + esc(first.id) + '">' +
+      (route ? '<a class="c-band__more" href="' + route + '">المزيد</a>' : '') + '</div>' +
+      '<a class="c-card c-card--wide" href="/story/' + esc(first.id) + '">' +
       (first.photo ? '<img class="c-card__img" src="' + esc(first.photo.src) + '" alt="' + esc(first.photo.alt) + '" loading="lazy">' : '') +
       '<span class="c-card__title c-card__title--lg">' + esc(first.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(first)) + '</time></a>' +
@@ -167,9 +151,9 @@
 
   function filesBand() {
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">ملفات</h2>' +
-      '<a class="c-band__more" href="#/files">كل الملفات</a></div>' +
+      '<a class="c-band__more" href="/files">كل الملفات</a></div>' +
       '<div class="c-files">' + FILES.map((f) =>
-        '<a class="c-file" href="#/files"><span class="c-file__kicker">ملف</span>' +
+        '<a class="c-file" href="/files"><span class="c-file__kicker">ملف</span>' +
         '<span class="c-file__title">' + esc(f.title) + '</span>' +
         '<span class="c-file__sub">' + esc(f.standfirst) + '</span></a>').join('') + '</div></section>';
   }
@@ -208,20 +192,20 @@
     const items = S.filter((s) => s.section === cfg.key);
     if (!items.length) return soonPage(cfg);
     const lead = items[0];
-    const card = '<a class="c-card c-card--wide" href="#/story/' + esc(lead.id) + '">' +
+    const card = '<a class="c-card c-card--wide" href="/story/' + esc(lead.id) + '">' +
       (lead.photo ? '<img class="c-card__img" src="' + esc(lead.photo.src) + '" alt="' + esc(lead.photo.alt) + '" loading="lazy">' : '') +
       '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
+      shareBar(cfg.route, cfg.label + ' — ' + site.name) +
       '<section class="c-band">' + card + '</section>' +
       (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
   }
 
-  function videoCard(v) {
-    const rel = v.related ? byId(v.related) : null;
+  function videoBody(v, hideRel) {
+    const rel = !hideRel && v.related ? byId(v.related) : null;
     const lnk = (url, txt) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>' : esc(txt);
-    return '<article class="c-vid">' +
-      (v.own ? '<span class="c-vid__own">إنتاج المشربية</span>' : '') +
+    return (v.own ? '<span class="c-vid__own">إنتاج المشربية</span>' : '') +
       '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
       '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
       '<h2 class="c-vid__title">' + esc(v.title) + '</h2>' +
@@ -229,8 +213,14 @@
       '<p class="c-vid__meta">' + esc(v.dur) + sep + (v.own ? 'إنتاج: ' : 'تصوير: ') + lnk(v.creditUrl, v.credit) +
       sep + 'ترخيص ' + lnk(v.licenceUrl, v.licence) +
       (v.sourceUrl ? sep + lnk(v.sourceUrl, 'أصل المقطع') : '') + '</p>' +
-      (rel ? '<a class="c-vid__rel" href="#/story/' + esc(rel.id) + '">الخبر المرتبط: ' + esc(rel.title) + '</a>' : '') +
-      '<p class="c-vid__note">' + esc(v.note) + '</p></article>';
+      (rel ? '<a class="c-vid__rel" href="' + U('/story/' + rel.id) + '">الخبر المرتبط: ' + esc(rel.title) + '</a>' : '') +
+      '<p class="c-vid__note">' + esc(v.note) + '</p>';
+  }
+
+  function videoCard(v) {
+    return '<article class="c-vid" id="' + esc(v.id) + '">' + videoBody(v) +
+      '<a class="c-vid__open" href="' + U('/video/' + v.id) + '">صفحة المقطع ومشاركته</a>' +
+      shareBar('/video/' + v.id, v.title, true) + '</article>';
   }
 
   function videoPage(cfg) {
@@ -245,8 +235,8 @@
     const V = (D.videos || []).slice(0, 3);
     if (!V.length) return '';
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">فيديو</h2>' +
-      '<a class="c-band__more" href="#/video">المزيد</a></div><div class="c-band__grid">' +
-      V.map((v) => '<a class="c-card c-card--vid" href="#/video"><span class="c-card__play">' +
+      '<a class="c-band__more" href="/video">المزيد</a></div><div class="c-band__grid">' +
+      V.map((v) => '<a class="c-card c-card--vid" href="/video"><span class="c-card__play">' +
         '<img class="c-card__img" src="' + esc(v.poster) + '" alt="' + esc(v.title) + '" loading="lazy">' +
         '<span class="c-play" aria-hidden="true">▶</span></span>' +
         '<span class="c-card__title">' + esc(v.title) + '</span>' +
@@ -278,10 +268,10 @@
         return '<section class="c-dossier"><div class="c-dossier__head"><span class="c-tag">ملف</span>' +
           '<h2 class="c-dossier__title">' + esc(f.title) + '</h2>' +
           '<p class="c-dossier__sub">' + esc(f.standfirst) + '</p></div>' +
-          (piece ? '<a class="c-dossier__piece" href="#/exclusive"><strong>' + esc(piece.title) + '</strong>' +
+          (piece ? '<a class="c-dossier__piece" href="/exclusive"><strong>' + esc(piece.title) + '</strong>' +
             '<span>' + esc(piece.standfirst) + '</span><em>اقرأ المقال</em></a>' : '') +
           (stories.length ? '<ul class="c-dossier__list">' + stories.map((s) =>
-            '<li><a href="#/story/' + esc(s.id) + '">' + esc(s.title) + '</a><time>' + esc(stamp(s)) + '</time></li>').join('') + '</ul>' : '') +
+            '<li><a href="/story/' + esc(s.id) + '">' + esc(s.title) + '</a><time>' + esc(stamp(s)) + '</time></li>').join('') + '</ul>' : '') +
           '</section>';
       }).join('') + '</div>';
   }
@@ -293,6 +283,7 @@
     return '<div class="mag-stack"><article class="c-story">' +
       '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
       '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
+      shareBar('/story/' + s.id, s.title) +
       (s.photo ? '<figure class="c-story__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
       credit(s) +
       '<p class="c-story__body">' + esc(s.summary) + '</p>' +
@@ -306,7 +297,7 @@
       (s.refs && s.refs.length ? '<div class="c-refs"><h3 class="c-refs__head">المصادر</h3><ul class="c-refs__list">' +
         s.refs.map((r) => '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></li>').join('') +
         '</ul></div>' : '') +
-      '</article>' + (related.length ? band(s.section, related) : '') + '</div>';
+      shareBar('/story/' + s.id, s.title) + '</article>' + (related.length ? band(s.section, related) : '') + '</div>';
   }
 
   function aboutPage() {
@@ -344,10 +335,125 @@
       '<p class="mag-note">جميع الحقوق محفوظة لـ' + esc(site.name) + '. لا شيء يُرسل من هذه الصفحة.</p></footer>';
   }
 
+  /* ---------- sharing ---------- */
+  const SVG = {
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 0-10z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>',
+  };
+
+  function shareBar(route, title, compact) {
+    const url = META.canon(route);
+    const q = encodeURIComponent;
+    const link = (cls, href, label, icon) =>
+      '<a class="c-share__btn ' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(label) + '">' +
+      icon + '<span>' + esc(label) + '</span></a>';
+    return '<div class="c-share' + (compact ? ' c-share--compact' : '') + '" role="group" aria-label="مشاركة المادة">' +
+      '<span class="c-share__label">مشاركة</span>' +
+      link('c-share__btn--fb', 'https://www.facebook.com/sharer/sharer.php?u=' + q(url), 'فيسبوك', SVG.fb) +
+      link('c-share__btn--wa', 'https://wa.me/?text=' + q(title + '\n' + url), 'واتساب', SVG.wa) +
+      link('c-share__btn--tg', 'https://t.me/share/url?url=' + q(url) + '&text=' + q(title), 'تيليجرام', SVG.tg) +
+      link('c-share__btn--x', 'https://x.com/intent/post?url=' + q(url) + '&text=' + q(title), 'إكس', SVG.x) +
+      '<button class="c-share__btn c-share__btn--copy" type="button" data-share-copy data-url="' + esc(url) + '" aria-label="نسخ اللينك">' +
+      SVG.link + '<span>نسخ اللينك</span></button>' +
+      '<button class="c-share__btn c-share__btn--native" type="button" data-share-native data-url="' + esc(url) + '" data-title="' + esc(title) + '" aria-label="مشاركة من التطبيقات" hidden>' +
+      SVG.share + '<span>مشاركة…</span></button>' +
+      '</div>';
+  }
+
+  function copyFallback(url) {
+    const t = document.createElement('textarea');
+    t.value = url;
+    t.setAttribute('readonly', '');
+    t.style.position = 'fixed';
+    t.style.top = '-1000px';
+    document.body.appendChild(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    return ok;
+  }
+
+  function doCopy(btn) {
+    const url = btn.getAttribute('data-url');
+    const label = btn.querySelector('span');
+    const flash = (text, cls) => {
+      btn.classList.add(cls);
+      btn.setAttribute('title', text);
+      btn.setAttribute('aria-label', text);
+      if (label) { label.textContent = text; }
+      setTimeout(() => {
+        btn.classList.remove(cls);
+        btn.removeAttribute('title');
+        btn.setAttribute('aria-label', 'نسخ اللينك');
+        if (label) { label.textContent = 'نسخ اللينك'; }
+      }, 2400);
+    };
+    const ok = () => flash('تم النسخ', 'is-done');
+    const bad = () => flash('انسخ من العنوان', 'is-fail');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, () => { if (copyFallback(url)) ok(); else bad(); });
+    } else if (copyFallback(url)) { ok(); } else { bad(); }
+  }
+
+  function doNativeShare(btn) {
+    if (!navigator.share) return;
+    navigator.share({ title: btn.getAttribute('data-title'), url: btn.getAttribute('data-url') }).catch(() => {});
+  }
+
+  function videoItemPage(id) {
+    const v = (D.videos || []).find((x) => x.id === id);
+    if (!v) return '<div class="mag-stack">' + pagehead('المقطع غير موجود', 'اللينك ده مش بيروح لمقطع منشور.') + '</div>';
+    const rel = v.related ? byId(v.related) : null;
+    return '<div class="mag-stack"><article class="c-vid c-vid--page">' + videoBody(v, true) + '</article>' +
+      shareBar('/video/' + v.id, v.title) +
+      (rel ? '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">الخبر المرتبط</h2></div>' +
+        '<a class="c-card c-card--wide" href="' + U('/story/' + rel.id) + '">' +
+        (rel.photo ? '<img class="c-card__img" src="' + esc(rel.photo.src) + '" alt="' + esc(rel.photo.alt) + '" loading="lazy">' : '') +
+        '<span class="c-card__title c-card__title--lg">' + esc(rel.title) + '</span>' +
+        '<time class="c-card__time">' + esc(stamp(rel)) + '</time></a></section>' : '') +
+      '<p class="mag-note"><a href="/video/">كل مقاطع الفيديو</a></p></div>';
+  }
+
   /* ---------- router ---------- */
   function route() {
-    const h = (location.hash || '#/').replace(/^#/, '');
-    return h === '' ? '/' : h;
+    let p = location.pathname || '/';
+    try { p = decodeURIComponent(p); } catch (e) { /* keep raw */ }
+    p = p.replace(/\/+$/, '');
+    return p || '/';
+  }
+
+  function go(to) {
+    history.pushState(null, '', U(to));
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function setMeta(attr, key, val) {
+    let el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute('content', val);
+  }
+
+  function updateHead(meta) {
+    document.title = meta.title;
+    let c = document.head.querySelector('link[rel="canonical"]');
+    if (!c) { c = document.createElement('link'); c.setAttribute('rel', 'canonical'); document.head.appendChild(c); }
+    c.setAttribute('href', meta.url);
+    setMeta('name', 'description', meta.desc);
+    setMeta('property', 'og:type', meta.type);
+    setMeta('property', 'og:title', meta.title);
+    setMeta('property', 'og:description', meta.desc);
+    setMeta('property', 'og:url', meta.url);
+    setMeta('property', 'og:image', meta.image);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', meta.title);
+    setMeta('name', 'twitter:description', meta.desc);
+    setMeta('name', 'twitter:image', meta.image);
   }
 
   function render() {
@@ -358,6 +464,7 @@
     else if (r === '/files') { view = filesPage(); title = 'ملفات'; }
     else if (r === '/about') { view = aboutPage(); title = 'عن المجلة'; }
     else if (r.indexOf('/story/') === 0) { view = storyPage(r.slice(7)); title = 'خبر'; }
+    else if (r.indexOf('/video/') === 0) { view = videoItemPage(r.slice(7)); title = 'فيديو'; }
     else {
       const live = LIVE.find((s) => s.route === r);
       const soon = SOON.find((s) => s.route === r);
@@ -367,11 +474,31 @@
       else { view = home(); title = 'الرئيسية'; }
     }
     document.getElementById('app').innerHTML = header() + iconNav(r) + view + footer() + drawer(r) + searchPanel();
-    document.title = title === 'الرئيسية' ? site.name + ' — مجلة مصر' : title + ' — ' + site.name;
+    updateHead(META.pageMeta(r, D));
     wire(r);
   }
 
   function wire(r) {
+    const app = document.getElementById('app');
+    if (!app.dataset.wired) {
+      app.dataset.wired = '1';
+      app.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-share-copy]');
+        if (copyBtn) { e.preventDefault(); doCopy(copyBtn); return; }
+        const natBtn = e.target.closest('[data-share-native]');
+        if (natBtn) { e.preventDefault(); doNativeShare(natBtn); return; }
+        const a = e.target.closest('a');
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = a.getAttribute('href') || '';
+        if (href.charAt(0) !== '/' || href.charAt(1) === '/') return;
+        e.preventDefault();
+        go(href);
+      });
+    }
+    if (navigator.share) {
+      [].slice.call(app.querySelectorAll('[data-share-native]')).forEach((b) => { b.hidden = false; });
+    }
     const drawerEl = document.getElementById('drawer');
     const searchEl = document.getElementById('search');
     const open = (el, btn) => { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); if (btn) btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('c-locked'); };
@@ -394,8 +521,8 @@
       const ph = P.filter((p) => (p.title + ' ' + p.standfirst).indexOf(q) > -1);
       if (!hits.length && !ph.length) { out.innerHTML = '<p class="c-search__hint">مفيش نتائج لـ«' + esc(q) + '».</p>'; return; }
       out.innerHTML = '<ul class="c-search__list">' +
-        ph.map((p) => '<li><a href="#/exclusive"><span class="c-tag">حصري</span> ' + esc(p.title) + '</a></li>').join('') +
-        hits.map((s) => '<li><a href="#/story/' + esc(s.id) + '"><span class="c-tag">' + esc(s.section) + '</span> ' + esc(s.title) + '</a></li>').join('') +
+        ph.map((p) => '<li><a href="/exclusive"><span class="c-tag">حصري</span> ' + esc(p.title) + '</a></li>').join('') +
+        hits.map((s) => '<li><a href="/story/' + esc(s.id) + '"><span class="c-tag">' + esc(s.section) + '</span> ' + esc(s.title) + '</a></li>').join('') +
         '</ul>';
     });
 
@@ -419,6 +546,9 @@
     }
   }
 
-  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+  window.addEventListener('popstate', () => { render(); window.scrollTo(0, 0); });
+  if (/^#\//.test(location.hash)) {
+    history.replaceState(null, '', location.hash.slice(1));
+  }
   render();
 })();
