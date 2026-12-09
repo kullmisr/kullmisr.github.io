@@ -11,9 +11,19 @@ require(path.join(dir, 'data.js'));
 const D = global.window.MAG_DATA;
 const M = require(path.join(dir, 'meta.js'));
 
+const CSS = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'style.css'), 'utf8');
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function page(meta) {
+const IMG_W = [320, 480, 640, 960];
+const imgBase = (src) => String(src).replace(/^\.?\//, '').replace(/\.(jpe?g|png)$/i, '');
+const imgSet = (src) => IMG_W.map((w) => `/w/${imgBase(src)}-${w}.webp ${w}w`).join(', ');
+function heroPreload(src) {
+  if (!src) return '';
+  return `<link rel="preload" as="image" href="/w/${imgBase(src)}-960.webp" imagesrcset="${imgSet(src)}" imagesizes="(max-width: 780px) 100vw, 760px" fetchpriority="high">
+`;
+}
+
+function page(meta, pre) {
   const t = esc(meta.title), d = esc(meta.desc), u = esc(meta.url), img = esc(meta.image);
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -41,15 +51,17 @@ function page(meta) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/f-amiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+${heroPreload(pre)}
+<link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>${CSS}</style>
 </head>
 <body>
 <div id="app" class="mag-page"></div>
 <noscript><div style="padding:20px;font-family:system-ui,sans-serif;direction:rtl"><p>هذه الصفحة تحتاج جافاسكريبت لعرضها. المحتوى متاح أيضًا في <a href="/">الصفحة الرئيسية</a>.</p></div></noscript>
-<script src="/data.js"></script>
-<script src="/meta.js"></script>
-<script src="/app.js"></script>
+<script defer src="/data.js"></script>
+<script defer src="/meta.js"></script>
+<script defer src="/app.js"></script>
 </body>
 </html>
 `;
@@ -65,8 +77,10 @@ for (const r of routes) {
   const meta = M.pageMeta(r, D);
   const rel = r === '/' ? 'index.html' : r.replace(/^\//, '') + '/index.html';
   const file = path.join(out, rel);
+  const pre = r === '/' ? (D.stories && D.stories[0] && D.stories[0].photo && D.stories[0].photo.src)
+    : (/^\/story\//.test(r) ? (() => { const st = (D.stories || []).find((x) => x.id === r.slice(7)); return st && st.photo && st.photo.src; })() : '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, page(meta));
+  fs.writeFileSync(file, page(meta, pre));
   n++;
 }
 console.log('wrote', n, 'pages to', out);

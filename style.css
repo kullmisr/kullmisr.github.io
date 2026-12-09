@@ -413,3 +413,6 @@ body { background: #fff; }
 .c-vid__tc { display: inline-block; font-size: 10.5px; color: #8a6a37; background: #fbf4e4; border-radius: 4px; padding: 1px 6px; margin-inline-end: 7px; font-variant-numeric: tabular-nums; }
 .c-story .c-share:first-of-type { margin-top: 6px; }
 @media (max-width: 380px) { .c-share { gap: 6px; } .c-share__btn { padding: 7px 10px; font-size: 11.5px; } }
+
+/* responsive images: width/height attributes give the ratio, the box comes from CSS */
+.c-hero__img, .c-card__img, .c-story__img, .c-gallery__img { height: auto; }

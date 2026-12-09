@@ -7,6 +7,28 @@
   const sep = '<span class="mag-sep">·</span>';
   const byId = (id) => S.find((s) => s.id === id);
 
+  /* ---------- responsive images ----------
+     Every photo is also published as a 16:9 WebP set in /w/ at the widths the
+     layout actually draws it (see README-perf). The original JPEG stays the
+     fallback and keeps serving og:image. If a variant is missing (a story
+     added without re-running the image step) onerror falls back to the JPEG. */
+  const IMG_W = [320, 480, 640, 960];
+  const imgBase = (src) => String(src).replace(/^\.?\//, '').replace(/\.(jpe?g|png)$/i, '');
+  const imgFile = (src) => '/' + String(src).replace(/^\.?\//, '');
+  const imgSet = (src, suffix, max) => {
+    const b = imgBase(src) + (suffix || '');
+    return IMG_W.filter((w) => !max || w <= max).map((w) => '/w/' + b + '-' + w + '.webp ' + w + 'w').join(', ');
+  };
+  function img(src, alt, cls, w, h, sizes, o) {
+    o = o || {};
+    const f = imgFile(src);
+    return '<img class="' + cls + '" src="' + esc(f) + '" srcset="' + imgSet(src, o.suffix, o.max) + '" sizes="' + sizes +
+      '" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '"' +
+      (o.eager ? ' fetchpriority="high"' : ' loading="lazy" fetchpriority="low"') +
+      ' decoding="async" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + esc(f) + '\'">';
+  }
+  const imgLq = (src) => '/w/' + imgBase(src) + '-lq.webp';
+
   const ICON = {
     delta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3z"/><path d="M12 3.5V20"/><path d="M7.5 15.5c1.6 0 1.6 1.6 3.2 1.6s1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6"/></svg>',
     president: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.2 3.6L17 11H6"/><path d="M3.5 21h6"/></svg>',
@@ -112,8 +134,8 @@
   function hero(items) {
     const slides = items.map((s, i) =>
       '<a class="c-hero__slide' + (i === 0 ? ' is-active' : '') + '" href="/story/' + esc(s.id) + '" data-slide="' + i + '">' +
-      '<span class="c-hero__media">' +
-      (s.photo ? '<img class="c-hero__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"' + (i ? ' loading="lazy"' : '') + '>' : '') +
+      '<span class="c-hero__media"' + (s.photo && !i ? ' style="background-image:url(\'' + imgLq(s.photo.src) + '\');background-size:cover;background-position:center"' : '') + '>' +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-hero__img', 960, 600, '(max-width: 780px) 100vw, 760px', { eager: !i }) : '') +
       '<span class="c-tag c-hero__tag">' + esc(s.section) + '</span></span>' +
       '<h2 class="c-hero__title">' + esc(s.title) + '</h2></a>').join('');
     const dots = items.map((s, i) => '<button class="c-dot' + (i === 0 ? ' is-on' : '') + '" data-goto="' + i + '" aria-label="الخبر ' + (i + 1) + '"></button>').join('');
@@ -127,7 +149,7 @@
 
   function rowItem(s) {
     return '<li class="c-item"><a class="c-item__link" href="/story/' + esc(s.id) + '">' +
-      (s.photo ? '<img class="c-item__thumb" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true">' + esc(s.section) + '</span>') +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-item__thumb', 96, 76, '96px') : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true">' + esc(s.section) + '</span>') +
       '<div class="c-item__body"><h3 class="c-item__title">' + esc(s.title) + '</h3>' +
       '<p class="c-item__meta"><span class="c-tag">' + esc(s.section) + '</span><time class="c-item__time">' + esc(stamp(s)) + '</time></p></div></a></li>';
   }
@@ -139,13 +161,13 @@
     if (!items.length) return '';
     const first = items[0], rest = items.slice(1);
     const card = (s) => '<a class="c-card" href="/story/' + esc(s.id) + '">' +
-      (s.photo ? '<img class="c-card__img" src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" loading="lazy">' : '<span class="c-card__img c-card__img--blank">' + esc(s.section) + '</span>') +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') : '<span class="c-card__img c-card__img--blank">' + esc(s.section) + '</span>') +
       '<span class="c-card__title">' + esc(s.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(s)) + '</time></a>';
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
       (route ? '<a class="c-band__more" href="' + route + '">المزيد</a>' : '') + '</div>' +
       '<a class="c-card c-card--wide" href="/story/' + esc(first.id) + '">' +
-      (first.photo ? '<img class="c-card__img" src="' + esc(first.photo.src) + '" alt="' + esc(first.photo.alt) + '" loading="lazy">' : '') +
+      (first.photo ? img(first.photo.src, first.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { max: 640 }) : '') +
       '<span class="c-card__title c-card__title--lg">' + esc(first.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(first)) + '</time></a>' +
       (rest.length ? '<div class="c-band__grid">' + rest.map(card).join('') + '</div>' : '') +
@@ -198,7 +220,7 @@
     if (!items.length) return soonPage(cfg);
     const lead = items[0];
     const card = '<a class="c-card c-card--wide" href="/story/' + esc(lead.id) + '">' +
-      (lead.photo ? '<img class="c-card__img" src="' + esc(lead.photo.src) + '" alt="' + esc(lead.photo.alt) + '" loading="lazy">' : '') +
+      (lead.photo ? img(lead.photo.src, lead.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { eager: true, max: 640 }) : '') +
       '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
@@ -251,7 +273,7 @@
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">فيديو</h2>' +
       '<a class="c-band__more" href="/video">المزيد</a></div><div class="c-band__grid">' +
       V.map((v) => '<a class="c-card c-card--vid" href="/video"><span class="c-card__play">' +
-        '<img class="c-card__img" src="' + esc(v.poster) + '" alt="' + esc(v.title) + '" loading="lazy">' +
+        img(v.poster, v.title, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') +
         '<span class="c-play" aria-hidden="true">▶</span></span>' +
         '<span class="c-card__title">' + esc(v.title) + '</span>' +
         '<span class="c-card__time">فيديو · ' + esc(v.dur) + '</span></a>').join('') + '</div></section>';
@@ -298,12 +320,12 @@
       '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
       '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
       shareBar('/story/' + s.id, s.title) +
-      (s.photo ? '<figure class="c-story__media"><img src="' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '"></figure>' : '') +
+      (s.photo ? '<figure class="c-story__media">' + img(s.photo.src, s.photo.alt, 'c-story__img', 960, 540, '(max-width: 780px) 100vw, 728px', { eager: true }) + '</figure>' : '') +
       credit(s) +
       '<p class="c-story__body">' + esc(s.summary) + '</p>' +
       (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
       (s.gallery ? '<div class="c-gallery">' + s.gallery.map((g) =>
-        '<figure class="c-gallery__fig"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy">' +
+        '<figure class="c-gallery__fig">' + img(g.src, g.alt, 'c-gallery__img', 640, 480, '(max-width: 780px) 92vw, 700px', { suffix: 'g', max: 640 }) +
         '<figcaption>' + esc(g.credit) + '</figcaption></figure>').join('') + '</div>' : '') +
       (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
       (s.own ? '<p class="c-own">بقلم هيئة تحرير ' + esc(site.name) + '</p>' : foot(s)) +
@@ -427,7 +449,7 @@
       shareBar('/video/' + v.id, v.title) +
       (rel ? '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">الخبر المرتبط</h2></div>' +
         '<a class="c-card c-card--wide" href="' + U('/story/' + rel.id) + '">' +
-        (rel.photo ? '<img class="c-card__img" src="' + esc(rel.photo.src) + '" alt="' + esc(rel.photo.alt) + '" loading="lazy">' : '') +
+        (rel.photo ? img(rel.photo.src, rel.photo.alt, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') : '') +
         '<span class="c-card__title c-card__title--lg">' + esc(rel.title) + '</span>' +
         '<time class="c-card__time">' + esc(stamp(rel)) + '</time></a></section>' : '') +
       '<p class="mag-note"><a href="/video/">كل مقاطع الفيديو</a></p></div>';
