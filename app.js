@@ -8,6 +8,7 @@
   const byId = (id) => S.find((s) => s.id === id);
 
   const ICON = {
+    delta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3z"/><path d="M12 3.5V20"/><path d="M7.5 15.5c1.6 0 1.6 1.6 3.2 1.6s1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6"/></svg>',
     news: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
     society: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><path d="M15.2 19c.4-2.1 1.9-3.4 3.6-3.4 1.3 0 2.5.7 3.2 1.9"/></svg>',
     culture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l9-2v10"/><circle cx="6.6" cy="17.4" r="2.4"/><circle cx="15.6" cy="15.4" r="2.4"/></svg>',
@@ -41,8 +42,7 @@
   ];
 
   function stamp(s) {
-    const edTag = (site.edition || '').replace(/\s*\d{4}\s*$/, '').split(/\s+/).slice(-2).join(' ');
-    const today = !!edTag && s.source.date.indexOf(edTag) === 0;
+    const today = s.source.date.indexOf('8 ديسمبر') === 0;
     if (today && s.time) return 'اليوم ' + s.time;
     const d = s.source.date.replace(' 2026', '');
     return s.time ? d + ' · ' + s.time : d;
@@ -164,6 +164,7 @@
     const rest = S.slice(3, 11);
     return '<div class="mag-stack">' + ticker() + hero(top) + rowList(rest) +
       band('أخبار', S.filter((s) => s.section === 'أخبار').slice(0, 3), '/news') +
+      band('أخبار المنوفية', S.filter((s) => s.section === 'المنوفية').slice(0, 3), '/menoufia') +
       band('مجتمع', S.filter((s) => s.section === 'مجتمع').slice(0, 3), '/society') +
       band('ثقافة', S.filter((s) => s.section === 'ثقافة').slice(0, 3), '/culture') +
       band('علوم', S.filter((s) => s.section === 'علوم').slice(0, 3), '/science') +
@@ -206,7 +207,7 @@
   function videoBody(v, hideRel) {
     const rel = !hideRel && v.related ? byId(v.related) : null;
     const lnk = (url, txt) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>' : esc(txt);
-    return (v.own ? '<span class="c-vid__own">إنتاج المشربية</span>' : '') +
+    return (v.own ? '<span class="c-vid__own">إنتاج «كل مصر»</span>' : '') +
       '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
       '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
       '<h2 class="c-vid__title">' + esc(v.title) + '</h2>' +
@@ -304,7 +305,7 @@
   function aboutPage() {
     const photos = S.filter((s) => s.photo).length;
     return '<div class="mag-stack">' +
-      pagehead('عن ' + site.name, 'مجلة عربية للأخبار والأحداث في مصر، وجنبها أبواب مجتمع وثقافة وعلوم ودين. المشربية اسم المجلة: الشبك الخشبي القديم الذي يطل على الشارع، ونحن نريد أن نكون نافذة على مصر لا حائطًا أمامها.') +
+      pagehead('عن ' + site.name, 'مجلة عربية للأخبار والأحداث في مصر، وجنبها أبواب مجتمع وثقافة وعلوم ودين، وقسم خاص بأخبار المنوفية. «كل مصر» اسم المجلة: نافذة على مصر لا حائطًا أمامها.') +
       '<div class="mag-about"><div class="mag-facts">' +
       '<div><span>مواد اليوم</span><strong>' + S.length + '</strong></div>' +
       '<div><span>مقالات حصرية</span><strong>' + P.length + '</strong></div>' +
