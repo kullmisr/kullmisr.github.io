@@ -9,6 +9,7 @@
 
   const ICON = {
     delta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3z"/><path d="M12 3.5V20"/><path d="M7.5 15.5c1.6 0 1.6 1.6 3.2 1.6s1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6"/></svg>',
+    president: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.2 3.6L17 11H6"/><path d="M3.5 21h6"/></svg>',
     news: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
     society: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><path d="M15.2 19c.4-2.1 1.9-3.4 3.6-3.4 1.3 0 2.5.7 3.2 1.9"/></svg>',
     culture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l9-2v10"/><circle cx="6.6" cy="17.4" r="2.4"/><circle cx="15.6" cy="15.4" r="2.4"/></svg>',
@@ -164,6 +165,7 @@
     const rest = S.slice(3, 11);
     return '<div class="mag-stack">' + ticker() + hero(top) + rowList(rest) +
       band('أخبار', S.filter((s) => s.section === 'أخبار').slice(0, 3), '/news') +
+      band('الرئيس', S.filter((s) => s.section === 'الرئيس').slice(0, 3), '/president') +
       band('أخبار المنوفية', S.filter((s) => s.section === 'المنوفية').slice(0, 3), '/menoufia') +
       band('مجتمع', S.filter((s) => s.section === 'مجتمع').slice(0, 3), '/society') +
       band('ثقافة', S.filter((s) => s.section === 'ثقافة').slice(0, 3), '/culture') +
@@ -315,7 +317,7 @@
       '<h3 class="mag-about__head">كيف تُكتب المواد</h3>' +
       '<p>نقرأ الخبر في مصدره، ثم نكتبه بكلماتنا ونضيف ما يهم القارئ المصري: ماذا يعني، ومن يتأثر به، وما لم يقله البيان. لا ننشر مقالًا كاملًا لأحد، ولا نبدّل كلمات قليلة ونسمّي النص لنا. اسم المصدر وتاريخه ولينك المادة الأصلي في نهاية كل خبر.</p>' +
       '<h3 class="mag-about__head">قاعدة العناوين</h3>' +
-      '<p>العنوان يبدأ بلقب صاحب القصة ثم اسمه، لا باسمه وحده: «الرئيس عبد الفتاح السيسي…»، «وزير التموين…»، «شيخ الأزهر…».</p>' +
+      '<p>العنوان يبدأ بلقب صاحب القصة ثم اسمه، لا باسمه وحده: «الرئيس السيسي…»، «وزير التموين…»، «شيخ الأزهر…».</p>' +
       '<h3 class="mag-about__head">ما هو حي وما هو مؤقت</h3><ul class="mag-list">' +
       '<li>حي: ' + S.length + ' مادة من أخبار 1 إلى 8 ديسمبر 2026، وكل لينك مصدر يعمل.</li>' +
       '<li>حي: ' + photos + ' صورة برخص مفتوحة ومصدر مذكور تحت كل صورة، و' + P.length + ' مقالات حصرية مكتوبة للمجلة.</li>' +
