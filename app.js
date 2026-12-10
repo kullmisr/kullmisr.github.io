@@ -49,11 +49,16 @@
     photos: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 3 3-2.5L20 17"/></svg>',
     opinion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
     services: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6M9 10h6M9 14h4"/></svg>',
+    live: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2"/><path d="M12 11v9M9 20h6"/><path d="M7.6 4.9a6.5 6.5 0 0 0 0 8.2M16.4 4.9a6.5 6.5 0 0 1 0 8.2"/></svg>',
+    quran: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v13H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 8.5h7M8 12h7"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9.5 21h5"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg>',
   };
 
   const LIVE = D.nav;
 
-  const TILES = ['/news', '/politics', '/economy', '/sports', '/culture'];
+  const TILES = ['/live', '/news', '/politics', '/economy', '/sports', '/culture'];
 
   const SOON = [];
 
@@ -455,6 +460,184 @@
       '<p class="mag-note"><a href="/video/">كل مقاطع الفيديو</a></p></div>';
   }
 
+  /* ---------- البث المباشر ----------
+     كل لينك هنا جه من المصدر الرسمي نفسه: موقع الإذاعة أو القناة، أو شبكة البثّ
+     اللي بتبث عليها. مفيش سيرفر وسيط ومفيش نسخة منقولة: الصفحة بتشغّل نفس اللينك. */
+  const RADIO = [
+    { id: 'quran', name: 'إذاعة القرآن الكريم', meta: 'القاهرة · بث رسمي من موقع الإذاعة', icon: 'quran', kind: 'hls',
+      src: 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8' },
+    { id: 'nogoum', name: 'نجوم إف إم', meta: '١٠٠.٦ · بث شبكة الإذاعة', icon: 'music', kind: 'file',
+      src: 'https://audio.nrpstream.com/listen/nogoumfm/radio.mp3' },
+    { id: 'nile', name: 'نايل إف إم', meta: '١٠٤.٢ · بث من موقع الإذاعة', icon: 'music', kind: 'file',
+      src: 'https://audio.nrpstream.com/listen/nile_fm/radio.mp3' },
+    { id: 'mega', name: 'ميجا إف إم', meta: '٩٢.٧ · بث من موقع الإذاعة', icon: 'music', kind: 'file',
+      src: 'https://megafm927.radioca.st/stream' },
+    { id: 'hits', name: 'راديو هيتس', meta: '٨٨.٢ · بث من موقع الإذاعة', icon: 'music', kind: 'file',
+      src: 'https://radiohits882.radioca.st/;' },
+    { id: 'r9090', name: 'راديو ٩٠٩٠', meta: 'بث الاستديو من موقع الإذاعة', icon: 'mic', kind: 'hls',
+      src: 'https://9090video.mobtada.com/hls/stream.m3u8' },
+  ];
+
+  const NEWS = [
+    { name: 'الجزيرة', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.aljazeera.net/video/live' },
+    { name: 'العربية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.alarabiya.net/live-stream' },
+    { name: 'الحدث', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.alhadath.net/live-stream' },
+    { name: 'سكاي نيوز عربية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.skynewsarabia.com/follow-us/livestream' },
+    { name: 'القاهرة الإخبارية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://alqaheranews.net/live' },
+    { name: 'النيل للأخبار', meta: 'بث مباشر · الهيئة الوطنية للإعلام', icon: 'tv', url: 'https://www.maspero.eg/stream/1' },
+  ];
+
+  let liveStop = null;
+
+  function livePage() {
+    const st = RADIO.map((r) =>
+      '<li class="lv-st" data-st="' + esc(r.id) + '">' +
+      '<span class="lv-st__tile" aria-hidden="true">' + (ICON[r.icon] || ICON.live) +
+      '<span class="lv-eq"><span></span><span></span><span></span></span></span>' +
+      '<div class="lv-st__body"><h3 class="lv-st__name">' + esc(r.name) + '</h3>' +
+      '<p class="lv-st__meta">' + esc(r.meta) + '</p>' +
+      '<p class="lv-st__err">البث مش شغال دلوقتي من المصدر الرسمي.</p></div>' +
+      '<button class="lv-st__btn" type="button" data-lv-play="' + esc(r.id) + '" aria-pressed="false" aria-label="تشغيل ' + esc(r.name) + '">' +
+      '<svg class="lv-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>' +
+      '<svg class="lv-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>' +
+      '</button></li>').join('');
+    const nw = NEWS.map((c) =>
+      '<li><a class="lv-news__link" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+      '<span class="lv-news__tile" aria-hidden="true">' + (ICON[c.icon] || ICON.tv) + '</span>' +
+      '<span class="lv-news__body"><span class="lv-news__name">' + esc(c.name) + '</span>' +
+      '<span class="lv-news__meta">' + esc(c.meta) + '</span></span>' +
+      '<span class="lv-news__go" aria-hidden="true">↗</span></a></li>').join('');
+    return '<div class="mag-stack">' +
+      pagehead('بث مباشر', 'إذاعات مصرية وقنوات إخبارية تشتغل لايف من مصادرها الرسمية. الإذاعات بتشتغل هنا جوه الصفحة، والقنوات بتفتح على البث الرسمي بتاعها في تاب جديد. مفيش بث منقول عندنا: اللينك بيوصل للمصدر نفسه.') +
+      '<section class="lv-sec"><div class="c-band__head"><h2 class="c-band__name">إذاعات</h2></div>' +
+      '<ul class="lv-grid">' + st + '</ul>' +
+      '<p class="lv-now" id="lvNow" role="status" aria-live="polite"></p>' +
+      '<video class="lv-media" id="lvMedia" playsinline preload="none" aria-hidden="true"></video>' +
+      '</section>' +
+      '<section class="lv-sec"><div class="c-band__head"><h2 class="c-band__name">قنوات إخبارية</h2></div>' +
+      '<ul class="lv-news">' + nw + '</ul></section>' +
+      '<p class="mag-note">البث ملك الجهة اللي بتبث. إحنا بنشغّل اللينك الرسمي بس، ولو إذاعة وقفت بثّها بتظهر هنا على إنها مش شغالة. لو عايز إذاعة أو قناة تتضاف، ابعتلنا اسمها ولينك موقعها الرسمي.</p>' +
+      '</div>';
+  }
+
+  function wireLive() {
+    const btns = [].slice.call(document.querySelectorAll('[data-lv-play]'));
+    if (!btns.length) return;
+    const media = document.getElementById('lvMedia');
+    const nowEl = document.getElementById('lvNow');
+    const card = (id) => document.querySelector('.lv-st[data-st="' + id + '"]');
+    const item = (id) => RADIO.filter((r) => r.id === id)[0];
+    let cur = null, hls = null, timer = null, hlsLoad = null;
+
+    const say = (t) => { if (nowEl) nowEl.textContent = t || ''; };
+    const clearTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    const dropHls = () => { if (hls) { try { hls.destroy(); } catch (e) { /* ignore */ } hls = null; } };
+    const setOn = (id) => {
+      [].slice.call(document.querySelectorAll('.lv-st')).forEach((el) => {
+        el.classList.toggle('is-on', el.getAttribute('data-st') === id);
+        if (el.getAttribute('data-st') === id) el.classList.remove('is-loading');
+      });
+      btns.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-lv-play') === id ? 'true' : 'false'));
+    };
+    const unload = () => {
+      dropHls(); clearTimer();
+      try { media.pause(); } catch (e) { /* ignore */ }
+      media.removeAttribute('src');
+      try { media.load(); } catch (e) { /* ignore */ }
+    };
+    const stop = (msg) => {
+      unload();
+      cur = null;
+      setOn(null);
+      [].slice.call(document.querySelectorAll('.lv-st')).forEach((el) => el.classList.remove('is-loading'));
+      say(msg || '');
+    };
+    const bad = (id) => {
+      unload();
+      const el = card(id);
+      if (el) { el.classList.remove('is-on', 'is-loading'); el.classList.add('is-error'); }
+      setOn(null);
+      cur = null;
+      const st = item(id);
+      say('«' + (st ? st.name : 'الإذاعة') + '» مش شغالة دلوقتي من المصدر الرسمي. جرّب تاني بعد شوية.');
+    };
+    const loadHls = () => {
+      if (window.Hls) return Promise.resolve(window.Hls);
+      if (hlsLoad) return hlsLoad;
+      hlsLoad = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+        s.onload = () => (window.Hls ? res(window.Hls) : rej(new Error('no Hls')));
+        s.onerror = () => rej(new Error('hls cdn'));
+        document.head.appendChild(s);
+      });
+      return hlsLoad;
+    };
+    const start = (st) => {
+      const el = card(st.id);
+      if (el) el.classList.remove('is-error');
+      unload();
+      cur = st.id;
+      setOn(null);
+      if (el) el.classList.add('is-loading');
+      say('بنجهّز «' + st.name + '»…');
+      timer = setTimeout(() => { if (cur === st.id) bad(st.id); }, 15000);
+      const play = () => {
+        const p = media.play();
+        if (p && p.catch) p.catch(() => {
+          if (cur !== st.id) return;
+          setOn(null);
+          say('دوس على زر التشغيل تاني عشان الصوت يشتغل.');
+        });
+      };
+      const native = !!media.canPlayType('application/vnd.apple.mpegurl');
+      if (st.kind === 'hls' && !native) {
+        loadHls().then((Hls) => {
+          if (cur !== st.id) return;
+          hls = new Hls({ enableWorker: true });
+          hls.on(Hls.Events.ERROR, (e, data) => { if (data && data.fatal && cur === st.id) bad(st.id); });
+          hls.on(Hls.Events.MANIFEST_PARSED, play);
+          hls.loadSource(st.src);
+          hls.attachMedia(media);
+        }).catch(() => bad(st.id));
+      } else {
+        media.src = st.src;
+        play();
+      }
+    };
+
+    media.addEventListener('playing', () => {
+      clearTimer();
+      const st = cur ? item(cur) : null;
+      const el = cur ? card(cur) : null;
+      if (el) { el.classList.remove('is-loading', 'is-error'); el.classList.add('is-on'); }
+      say(st ? 'بيشتغل دلوقتي: ' + st.name : '');
+    });
+    media.addEventListener('pause', () => {
+      const el = cur ? card(cur) : null;
+      if (el) el.classList.remove('is-on');
+    });
+    media.addEventListener('error', () => { if (cur) bad(cur); });
+
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-lv-play');
+      const st = item(id);
+      if (!st) return;
+      if (cur === id) {
+        if (media.paused) {
+          setOn(id);
+          say('بيشتغل دلوقتي: ' + st.name);
+          const p = media.play();
+          if (p && p.catch) p.catch(() => bad(id));
+        } else { media.pause(); setOn(null); say('وقفت «' + st.name + '».'); }
+        return;
+      }
+      start(st);
+    }));
+
+    liveStop = () => stop('');
+  }
+
   /* ---------- router ---------- */
   function route() {
     let p = location.pathname || '/';
@@ -494,11 +677,13 @@
 
   function render() {
     const r = route();
+    if (liveStop) { liveStop(); liveStop = null; }
     let view, title = 'الرئيسية';
     if (r === '/') { view = home(); title = 'الرئيسية'; }
     else if (r === '/exclusive') { view = exclusivePage(); title = 'حصري'; }
     else if (r === '/files') { view = filesPage(); title = 'ملفات'; }
     else if (r === '/about') { view = aboutPage(); title = 'عن المجلة'; }
+    else if (r === '/live') { view = livePage(); title = 'بث مباشر'; }
     else if (r.indexOf('/story/') === 0) { view = storyPage(r.slice(7)); title = 'خبر'; }
     else if (r.indexOf('/video/') === 0) { view = videoItemPage(r.slice(7)); title = 'فيديو'; }
     else {
@@ -580,6 +765,7 @@
       if (prev) prev.addEventListener('click', (e) => { e.preventDefault(); go(i - 1); clearInterval(timer); tick(); });
       tick();
     }
+    wireLive();
   }
 
   window.addEventListener('popstate', () => { render(); window.scrollTo(0, 0); });
