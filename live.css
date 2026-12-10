@@ -112,3 +112,19 @@
 
 /* مشغّل مخفي: الصوت بس، والأيقونة هي اللي بتتحكم */
 .lv-media { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- مشغّل الفيديو للقنوات الإخبارية ---------- */
+.lv-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--mag-rule);
+  background: #17140f;
+}
+.lv-frame[hidden] { display: none; }
+.lv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.lv-st__site { color: var(--mag-ink-3); text-decoration: underline; text-underline-offset: 2px; }
+.lv-st__site:active { color: var(--mag-gold); }
