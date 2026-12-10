@@ -23,7 +23,7 @@ function heroPreload(src) {
 `;
 }
 
-function page(meta, pre) {
+function page(meta, pre, route) {
   const t = esc(meta.title), d = esc(meta.desc), u = esc(meta.url), img = esc(meta.image);
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -55,7 +55,7 @@ function page(meta, pre) {
 ${heroPreload(pre)}
 <link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
-</head>
+${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}</head>
 <body>
 <div id="app" class="mag-page"></div>
 <noscript><div style="padding:20px;font-family:system-ui,sans-serif;direction:rtl"><p>هذه الصفحة تحتاج جافاسكريبت لعرضها. المحتوى متاح أيضًا في <a href="/">الصفحة الرئيسية</a>.</p></div></noscript>
@@ -80,7 +80,7 @@ for (const r of routes) {
   const pre = r === '/' ? (D.stories && D.stories[0] && D.stories[0].photo && D.stories[0].photo.src)
     : (/^\/story\//.test(r) ? (() => { const st = (D.stories || []).find((x) => x.id === r.slice(7)); return st && st.photo && st.photo.src; })() : '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, page(meta, pre));
+  fs.writeFileSync(file, page(meta, pre, r));
   n++;
 }
 console.log('wrote', n, 'pages to', out);
