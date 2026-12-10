@@ -7,6 +7,16 @@ const site = {
     updated: 'آخر تحديث: 9:20 صباحًا',
 };
 
+
+// نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتعديل السطر ده.
+const weather = {
+    label: 'نشرة الطقس',
+    title: 'توقعات غدًا الجمعة 11 ديسمبر لكل المحافظات',
+    date: 'الجمعة 11 ديسمبر 2026',
+    note: '27 محافظة',
+    src: '/video/weather-today.mp4',
+    poster: '/video/weather-today-poster.jpg',
+};
 const sections = ['أخبار', 'مجتمع', 'ثقافة', 'علوم', 'دين'];
 
 const stories = [
@@ -1971,5 +1981,5 @@ const nav = [
     { route: '/video', label: 'فيديو', key: 'فيديو', icon: 'video', intro: 'مقاطع قصيرة: إنتاج «كل مصر» الخاص، ومقاطع من مكتبات مواد مرخّصة باسم مصوّريها وترخيصها. كل مقطع موسوم بوضوح: توضيحي، أو من إنتاجنا، أو غير ذلك.' },
 ];
 
-window.MAG_DATA={site,sections,nav,stories,pieces,photoCredits,sourceList,videos};
+window.MAG_DATA={site,weather,sections,nav,stories,pieces,photoCredits,sourceList,videos};
 })();

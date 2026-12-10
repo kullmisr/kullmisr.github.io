@@ -59,6 +59,7 @@
   const LIVE = D.nav;
 
   const TILES = ['/live', '/news', '/politics', '/economy', '/sports', '/culture'];
+  const WICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.7M12 13.7v1.7M4.6 9h1.7M17.7 9h1.7M6.8 3.8l1.2 1.2M16 13l1.2 1.2M17.2 3.8 16 5M8 13l-1.2 1.2"/><path d="M8.4 20.6h7.4a2.9 2.9 0 0 0 .3-5.8 4 4 0 0 0-7.7-1.1 2.5 2.5 0 0 0 0 6.9z"/></svg>';
 
   const SOON = [];
 
@@ -188,10 +189,29 @@
         '<span class="c-file__sub">' + esc(f.standfirst) + '</span></a>').join('') + '</div></section>';
   }
 
+  function weatherBand() {
+    const w = D.weather;
+    if (!w || !w.src) return '';
+    const label = w.label || 'نشرة الطقس';
+    return '<section class="c-weather" aria-label="' + esc(label) + '" style="margin:0 0 18px;padding:12px;background:#f3ece0;border:1px solid #b08a4f;border-radius:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' +
+      '<div style="flex:1 1 200px;min-width:170px">' +
+        '<p style="display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-weight:700;color:#8a6a37">' +
+          '<span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;color:#b08a4f">' + WICON + '</span>' + esc(label) + '</p>' +
+        '<h2 style="margin:0 0 6px;font-family:\'Amiri\',serif;font-size:19px;line-height:1.5;color:#1b1714">' + esc(w.title) + '</h2>' +
+        '<p style="margin:0;font-size:12px;color:#57514c">' + esc(w.date) + (w.note ? ' · ' + esc(w.note) : '') + '</p>' +
+      '</div>' +
+      '<div style="flex:0 0 auto;width:min(100%,196px);margin-inline:auto">' +
+        '<video controls playsinline preload="none" poster="' + esc(w.poster) + '" aria-label="' + esc(w.title) + '" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#17140f">' +
+          '<source src="' + esc(w.src) + '" type="video/mp4">' +
+        '</video>' +
+      '</div>' +
+    '</section>';
+  }
+
   function home() {
     const top = S.slice(0, 3);
     const rest = S.slice(3, 11);
-    return '<div class="mag-stack">' + ticker() + hero(top) + rowList(rest) +
+    return '<div class="mag-stack">' + ticker() + weatherBand() + hero(top) + rowList(rest) +
       band('أخبار', S.filter((s) => s.section === 'أخبار').slice(0, 3), '/news') +
       band('الرئيس', S.filter((s) => s.section === 'الرئيس').slice(0, 3), '/president') +
       band('أخبار المنوفية', S.filter((s) => s.section === 'المنوفية').slice(0, 3), '/menoufia') +
