@@ -479,39 +479,59 @@
   ];
 
   const NEWS = [
-    { name: 'الجزيرة', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.aljazeera.net/video/live' },
-    { name: 'العربية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.alarabiya.net/live-stream' },
-    { name: 'الحدث', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.alhadath.net/live-stream' },
-    { name: 'سكاي نيوز عربية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://www.skynewsarabia.com/follow-us/livestream' },
-    { name: 'القاهرة الإخبارية', meta: 'بث مباشر · الموقع الرسمي', icon: 'tv', url: 'https://alqaheranews.net/live' },
-    { name: 'النيل للأخبار', meta: 'بث مباشر · الهيئة الوطنية للإعلام', icon: 'tv', url: 'https://www.maspero.eg/stream/1' },
+    { id: 'jazeera', name: 'الجزيرة', meta: 'بث مباشر · بثّ القناة الرسمي', icon: 'tv', kind: 'yt',
+      src: 'https://www.youtube.com/embed/FelGGahCbS8?autoplay=1&playsinline=1',
+      site: 'https://www.aljazeera.net/video/live' },
+    { id: 'arabiya', name: 'العربية', meta: 'بث مباشر · بثّ القناة الرسمي', icon: 'tv', kind: 'yt',
+      src: 'https://www.youtube.com/embed/live_stream?channel=UCahpxixMCwoANAftn6IxkTg&autoplay=1&playsinline=1',
+      site: 'https://www.alarabiya.net/live-stream' },
+    { id: 'hadath', name: 'الحدث', meta: 'بث مباشر · بثّ القناة الرسمي', icon: 'tv', kind: 'yt',
+      src: 'https://www.youtube.com/embed/live_stream?channel=UCrj5BGAhtWxDfqbza9T9hqA&autoplay=1&playsinline=1',
+      site: 'https://www.alhadath.net/live-stream' },
+    { id: 'sky', name: 'سكاي نيوز عربية', meta: 'بث مباشر · بثّ القناة الرسمي', icon: 'tv', kind: 'yt',
+      src: 'https://www.youtube.com/embed/live_stream?channel=UCIJXOvggjKtCagMfxvcCzAA&autoplay=1&playsinline=1',
+      site: 'https://www.skynewsarabia.com/follow-us/livestream' },
+    { id: 'qahera', name: 'القاهرة الإخبارية', meta: 'بث مباشر · بثّ القناة الرسمي', icon: 'tv', kind: 'yt',
+      src: 'https://www.youtube.com/embed/vHF0DJaLa_8?autoplay=1&playsinline=1',
+      site: 'https://alqaheranews.net/live' },
+    { id: 'nile', name: 'النيل للأخبار', meta: 'بث مباشر · الهيئة الوطنية للإعلام', icon: 'tv', kind: 'link',
+      site: 'https://www.maspero.eg/stream/1' },
   ];
 
   let liveStop = null;
 
-  function livePage() {
-    const st = RADIO.map((r) =>
-      '<li class="lv-st" data-st="' + esc(r.id) + '">' +
-      '<span class="lv-st__tile" aria-hidden="true">' + (ICON[r.icon] || ICON.live) +
+  function lvCard(it) {
+    return '<li class="lv-st" data-st="' + esc(it.id) + '">' +
+      '<span class="lv-st__tile" aria-hidden="true">' + (ICON[it.icon] || ICON.live) +
       '<span class="lv-eq"><span></span><span></span><span></span></span></span>' +
-      '<div class="lv-st__body"><h3 class="lv-st__name">' + esc(r.name) + '</h3>' +
-      '<p class="lv-st__meta">' + esc(r.meta) + '</p>' +
+      '<div class="lv-st__body"><h3 class="lv-st__name">' + esc(it.name) + '</h3>' +
+      '<p class="lv-st__meta">' + esc(it.meta) +
+      (it.site ? ' · <a class="lv-st__site" href="' + esc(it.site) + '" target="_blank" rel="noopener">الموقع الرسمي ↗</a>' : '') +
+      '</p>' +
       '<p class="lv-st__err">البث مش شغال دلوقتي من المصدر الرسمي.</p></div>' +
-      '<button class="lv-st__btn" type="button" data-lv-play="' + esc(r.id) + '" aria-pressed="false" aria-label="تشغيل ' + esc(r.name) + '">' +
+      '<button class="lv-st__btn" type="button" data-lv-play="' + esc(it.id) + '" aria-pressed="false" aria-label="تشغيل ' + esc(it.name) + '">' +
       '<svg class="lv-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>' +
       '<svg class="lv-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>' +
-      '</button></li>').join('');
-    const nw = NEWS.map((c) =>
-      '<li><a class="lv-news__link" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+      '</button></li>';
+  }
+
+  function lvLink(c) {
+    return '<li><a class="lv-news__link" href="' + esc(c.site) + '" target="_blank" rel="noopener">' +
       '<span class="lv-news__tile" aria-hidden="true">' + (ICON[c.icon] || ICON.tv) + '</span>' +
       '<span class="lv-news__body"><span class="lv-news__name">' + esc(c.name) + '</span>' +
       '<span class="lv-news__meta">' + esc(c.meta) + '</span></span>' +
-      '<span class="lv-news__go" aria-hidden="true">↗</span></a></li>').join('');
+      '<span class="lv-news__go" aria-hidden="true">↗</span></a></li>';
+  }
+
+  function livePage() {
+    const st = RADIO.map(lvCard).join('');
+    const nw = NEWS.map((c) => (c.kind === 'link' ? lvLink(c) : lvCard(c))).join('');
     return '<div class="mag-stack">' +
-      pagehead('بث مباشر', 'إذاعات مصرية وقنوات إخبارية تشتغل لايف من مصادرها الرسمية. الإذاعات بتشتغل هنا جوه الصفحة، والقنوات بتفتح على البث الرسمي بتاعها في تاب جديد. مفيش بث منقول عندنا: اللينك بيوصل للمصدر نفسه.') +
+      pagehead('بث مباشر', 'إذاعات مصرية وقنوات إخبارية تشتغل لايف من مصادرها الرسمية، كلها جوه الصفحة: الإذاعات صوت، والقنوات فيديو. مفيش بث منقول عندنا: كل واحد بيشتغل من بثّ الجهة اللي بتبثّه.') +
       '<section class="lv-sec"><div class="c-band__head"><h2 class="c-band__name">إذاعات</h2></div>' +
       '<ul class="lv-grid">' + st + '</ul>' +
       '<p class="lv-now" id="lvNow" role="status" aria-live="polite"></p>' +
+      '<div class="lv-frame" id="lvFrame" hidden></div>' +
       '<video class="lv-media" id="lvMedia" playsinline preload="none" aria-hidden="true"></video>' +
       '</section>' +
       '<section class="lv-sec"><div class="c-band__head"><h2 class="c-band__name">قنوات إخبارية</h2></div>' +
@@ -524,9 +544,10 @@
     const btns = [].slice.call(document.querySelectorAll('[data-lv-play]'));
     if (!btns.length) return;
     const media = document.getElementById('lvMedia');
+    const frameEl = document.getElementById('lvFrame');
     const nowEl = document.getElementById('lvNow');
     const card = (id) => document.querySelector('.lv-st[data-st="' + id + '"]');
-    const item = (id) => RADIO.filter((r) => r.id === id)[0];
+    const item = (id) => RADIO.concat(NEWS).filter((r) => r.id === id)[0];
     let cur = null, hls = null, timer = null, hlsLoad = null;
 
     const say = (t) => { if (nowEl) nowEl.textContent = t || ''; };
@@ -541,6 +562,7 @@
     };
     const unload = () => {
       dropHls(); clearTimer();
+      if (frameEl) { frameEl.hidden = true; frameEl.innerHTML = ''; }
       try { media.pause(); } catch (e) { /* ignore */ }
       media.removeAttribute('src');
       try { media.load(); } catch (e) { /* ignore */ }
@@ -581,6 +603,25 @@
       setOn(null);
       if (el) el.classList.add('is-loading');
       say('بنجهّز «' + st.name + '»…');
+      if (st.kind === 'yt') {
+        if (!frameEl) { bad(st.id); return; }
+        const f = document.createElement('iframe');
+        f.setAttribute('src', st.src);
+        f.setAttribute('title', st.name);
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        f.setAttribute('allowfullscreen', '');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        frameEl.appendChild(f);
+        frameEl.hidden = false;
+        timer = setTimeout(() => {
+          if (cur !== st.id) return;
+          const c2 = card(st.id);
+          if (c2) { c2.classList.remove('is-loading', 'is-error'); c2.classList.add('is-on'); }
+          setOn(st.id);
+          say('بيشتغل دلوقتي: ' + st.name);
+        }, 2500);
+        return;
+      }
       timer = setTimeout(() => { if (cur === st.id) bad(st.id); }, 15000);
       const play = () => {
         const p = media.play();
@@ -617,13 +658,14 @@
       const el = cur ? card(cur) : null;
       if (el) el.classList.remove('is-on');
     });
-    media.addEventListener('error', () => { if (cur) bad(cur); });
+    media.addEventListener('error', () => { const st = cur ? item(cur) : null; if (st && st.kind !== 'yt') bad(cur); });
 
     btns.forEach((b) => b.addEventListener('click', () => {
       const id = b.getAttribute('data-lv-play');
       const st = item(id);
       if (!st) return;
       if (cur === id) {
+        if (st.kind === 'yt') { stop('وقفت «' + st.name + '».'); return; }
         if (media.paused) {
           setOn(id);
           say('بيشتغل دلوقتي: ' + st.name);
