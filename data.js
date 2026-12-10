@@ -530,6 +530,7 @@ const stories = [
     },
     {
         id: 'fuel',
+        notice: { text: 'الأسعار اللي في الموضوع ده اتغيرت مع بداية الخميس 10 ديسمبر 2026.', href: '/story/fuel-dec10/', label: 'اقرأ أسعار الوقود الجديدة' },
         time: '2:11 ص',
         section: 'مجتمع',
         kicker: 'أسعار',

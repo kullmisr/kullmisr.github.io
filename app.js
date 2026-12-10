@@ -323,6 +323,10 @@
     const related = S.filter((x) => x.section === s.section && x.id !== s.id).slice(0, 4);
     return '<div class="mag-stack"><article class="c-story">' +
       '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
+      (s.notice ? '<aside class="c-notice" role="note" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 14px;padding:10px 12px;background:#f3ece0;border-inline-start:3px solid #b08a4f;border-radius:8px;font-size:13px;line-height:1.8;color:#1b1714">' +
+        '<strong style="font-weight:700">' + esc(s.notice.text) + '</strong>' +
+        '<a href="' + esc(s.notice.href) + '" style="color:#8a6a37;font-weight:600;text-decoration:underline;white-space:nowrap">' + esc(s.notice.label) + '</a>' +
+        '</aside>' : '') +
       '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
       shareBar('/story/' + s.id, s.title) +
       (s.photo ? '<figure class="c-story__media">' + img(s.photo.src, s.photo.alt, 'c-story__img', 960, 540, '(max-width: 780px) 100vw, 728px', { eager: true }) + '</figure>' : '') +
