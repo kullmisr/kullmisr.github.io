@@ -1,0 +1,114 @@
+/* «كل مصر» — البث المباشر: الإذاعات والقنوات.
+   ملف مستقل عشان الصفحة الجديدة متلمسش صفحات المجلة التانية. */
+
+.lv-sec { display: flex; flex-direction: column; gap: 12px; }
+.lv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.lv-news { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+@media (min-width: 560px) {
+  .lv-grid, .lv-news { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- الإذاعات ---------- */
+.lv-st {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid var(--mag-rule);
+  border-radius: 14px;
+  background: #fff;
+  transition: border-color .15s ease, background .15s ease;
+}
+.lv-st.is-on { border-color: var(--mag-gold); background: #fdf8ee; }
+.lv-st.is-error { border-color: #c0644f; }
+
+.lv-st__tile {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #efeae2;
+  color: var(--mag-ink);
+  transition: background .15s ease, color .15s ease;
+}
+.lv-st__tile svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lv-st.is-on .lv-st__tile { background: var(--mag-dark); color: var(--mag-cream); }
+
+.lv-st__body { min-width: 0; flex: 1 1 auto; }
+.lv-st__name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--mag-ink); }
+.lv-st__meta { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--mag-ink-3); }
+.lv-st__err { margin: 3px 0 0; font-size: 11.5px; line-height: 1.5; color: #a2452f; display: none; }
+.lv-st.is-error .lv-st__err { display: block; }
+.lv-st.is-error .lv-st__meta { display: none; }
+
+.lv-st__btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--mag-rule);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mag-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lv-st__btn:focus-visible { outline: 2px solid var(--mag-teal); outline-offset: 2px; }
+.lv-st__btn svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.lv-st__btn .lv-ico-pause { display: none; }
+.lv-st.is-on .lv-st__btn { background: var(--mag-gold); border-color: var(--mag-gold); color: #17140f; }
+.lv-st.is-on .lv-st__btn .lv-ico-play { display: none; }
+.lv-st.is-on .lv-st__btn .lv-ico-pause { display: block; }
+.lv-st.is-loading .lv-st__btn { opacity: .55; }
+
+/* مؤشر التشغيل جوه المربع */
+.lv-eq { display: none; gap: 2px; align-items: flex-end; height: 16px; }
+.lv-st.is-on .lv-eq { display: flex; }
+.lv-st.is-on .lv-st__tile > svg { display: none; }
+.lv-eq span { display: block; width: 3px; border-radius: 1px; background: currentColor; animation: lv-bar 1s ease-in-out infinite; }
+.lv-eq span:nth-child(1) { height: 8px; animation-delay: -.2s; }
+.lv-eq span:nth-child(2) { height: 14px; animation-delay: -.5s; }
+.lv-eq span:nth-child(3) { height: 6px; animation-delay: -.8s; }
+@keyframes lv-bar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .lv-eq span { animation: none; } }
+
+.lv-now { min-height: 18px; margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--mag-ink-2); }
+.lv-now:empty { display: none; }
+
+/* ---------- القنوات الإخبارية ---------- */
+.lv-news__link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 1px solid var(--mag-rule);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+}
+.lv-news__link:active { background: #f7f2e8; }
+.lv-news__tile {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #efeae2;
+  color: var(--mag-ink);
+}
+.lv-news__tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lv-news__body { min-width: 0; flex: 1 1 auto; }
+.lv-news__name { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.lv-news__meta { display: block; margin-top: 2px; font-size: 11.5px; color: var(--mag-ink-3); }
+.lv-news__go { flex: 0 0 auto; font-size: 13px; color: var(--mag-gold); }
+
+/* مشغّل مخفي: الصوت بس، والأيقونة هي اللي بتتحكم */
+.lv-media { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
