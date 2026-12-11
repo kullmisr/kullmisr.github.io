@@ -11,7 +11,7 @@ const site = {
 // نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتعديل السطر ده.
 const weather = {
     label: 'نشرة الطقس',
-    title: 'توقعات غدًا الجمعة 11 ديسمبر لكل المحافظات',
+    title: 'طقس اليوم الجمعة 11 ديسمبر لكل المحافظات',
     date: 'الجمعة 11 ديسمبر 2026',
     note: '27 محافظة',
     src: '/video/weather-today.mp4',
