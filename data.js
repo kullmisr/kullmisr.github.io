@@ -11,9 +11,9 @@ const site = {
 // نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتعديل السطر ده.
 const weather = {
     label: 'نشرة الطقس',
-    title: 'طقس اليوم السبت 12 ديسمبر لكل المحافظات',
-    date: 'السبت 12 ديسمبر 2026',
-    note: '27 محافظة',
+    title: 'طقس اليوم الأحد 13 ديسمبر لكل المحافظات',
+    date: 'الأحد 13 ديسمبر 2026',
+    note: 'الإسكندرية: مطر بنسبة 100% وهبات 56 كم/س · الصغرى 6° في الفيوم وبني سويف · أدفأ نهارًا أسوان 24° · 27 محافظة',
     src: '/video/weather-today.mp4',
     poster: '/video/weather-today-poster.jpg',
 };
