@@ -128,3 +128,9 @@
 
 .lv-st__site { color: var(--mag-ink-3); text-decoration: underline; text-underline-offset: 2px; }
 .lv-st__site:active { color: var(--mag-gold); }
+
+/* ---------- إذاعات مش شغالة حاليًا ---------- */
+.lv-st.is-off { background: #f7f4ef; border-style: dashed; }
+.lv-st.is-off .lv-st__tile { background: #ece7df; color: var(--mag-ink-3); }
+.lv-st.is-off .lv-st__name { color: var(--mag-ink-2); }
+.lv-off { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: #8a6a3a; background: #f6ecda; border: 1px solid #e6d3ad; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }

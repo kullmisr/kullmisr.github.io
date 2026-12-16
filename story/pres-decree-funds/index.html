@@ -185,13 +185,16 @@ body { background: var(--ds-page); }
 }
 
 /* Ticker */
-.mag-ticker { display: flex; align-items: stretch; margin-inline: calc(var(--mag-bleed) * -1); background: var(--mag-dark); color: var(--mag-cream); overflow: hidden; }
+.mag-ticker { display: flex; align-items: stretch; margin: 0; background: var(--mag-dark); color: var(--mag-cream); overflow: hidden; position: relative; z-index: 5; }
 .mag-ticker__label { display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; font-size: 12px; font-weight: 600; background: var(--mag-gold); color: #17140f; flex: 0 0 auto; }
 .mag-pulse { width: 6px; height: 6px; border-radius: 50%; background: #17140f; animation: mag-pulse 1.8s ease-in-out infinite; }
 .mag-ticker__window { overflow: hidden; flex: 1 1 auto; display: flex; align-items: center; }
-.mag-ticker__track { display: flex; width: max-content; animation: mag-crawl 52s linear infinite; }
-.mag-ticker__list { display: flex; align-items: center; gap: 26px; margin: 0; padding: 0 26px 0 0; list-style: none; white-space: nowrap; }
+.mag-ticker__track { display: flex; width: max-content; direction: ltr; animation: mag-crawl linear infinite; animation-duration: 48s; will-change: transform; }
+.mag-ticker__list { display: flex; align-items: center; gap: 26px; margin: 0; padding: 0 26px 0 0; list-style: none; white-space: nowrap; direction: rtl; }
 .mag-ticker__list li { display: inline-flex; align-items: center; padding: 11px 0; font-size: 12.5px; color: #e6ddce; }
+.mag-ticker__link { color: inherit; text-decoration: none; }
+.mag-ticker__link:hover, .mag-ticker__link:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.mag-ticker:hover .mag-ticker__track, .mag-ticker:focus-within .mag-ticker__track, .mag-ticker.is-paused .mag-ticker__track { animation-play-state: paused; }
 
 @keyframes mag-crawl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes mag-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
@@ -293,6 +296,9 @@ body { background: var(--ds-page); }
 
 @media (prefers-reduced-motion: reduce) {
     .mag-ticker__track, .mag-lead__media img, .mag-pulse { animation: none; }
+    .mag-ticker__window { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .mag-ticker__window::-webkit-scrollbar { display: none; }
+    .mag-ticker__list[aria-hidden='true'] { display: none; }
     .mag-card__media img { transition: none; }
 }
 
