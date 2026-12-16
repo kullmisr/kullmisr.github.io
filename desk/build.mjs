@@ -37,7 +37,7 @@ function heroPreload(src) {
 `;
 }
 
-function page(meta, pre, route) {
+function page(meta, pre, route, bodyHtml, jsonLd) {
   const t = esc(meta.title), d = esc(meta.desc), u = esc(meta.url), img = esc(meta.image);
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -69,9 +69,9 @@ function page(meta, pre, route) {
 ${heroPreload(pre)}
 <link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
-${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}</head>
+${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}${jsonLd ? '<script type="application/ld+json">' + jsonLd + '</script>\n' : ''}</head>
 <body>
-<div id="app" class="mag-page"></div>
+<div id="app" class="mag-page">${bodyHtml || ''}</div>
 <noscript><div style="padding:20px;font-family:system-ui,sans-serif;direction:rtl"><p>هذه الصفحة تحتاج جافاسكريبت لعرضها. المحتوى متاح أيضًا في <a href="/">الصفحة الرئيسية</a>.</p></div></noscript>
 <script defer src="/data.js"></script>
 <script defer src="/meta.js"></script>
@@ -81,20 +81,134 @@ ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : '
 `;
 }
 
+const ORIGIN = 'https://kullmisr.github.io';
+
+/* ---------- dates ---------- */
+const MONTHS = { 'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12 };
+function isoDate(s) {
+  const d = String((s.source && s.source.date) || '').trim().split(/\s+/);
+  const day = parseInt(d[0], 10), mon = MONTHS[d[1]], year = parseInt(d[2], 10);
+  if (!day || !mon || !year) return null;
+  let hh = 8, mm = 0;
+  const t = String(s.time || '').match(/(\d{1,2}):(\d{2})\s*(ص|م)?/);
+  if (t) {
+    hh = parseInt(t[1], 10); mm = parseInt(t[2], 10);
+    if (t[3] === 'م' && hh < 12) hh += 12;
+    if (t[3] === 'ص' && hh === 12) hh = 0;
+  }
+  const p = (x) => String(x).padStart(2, '0');
+  return `${year}-${p(mon)}-${p(day)}T${p(hh)}:${p(mm)}:00+02:00`;
+}
+
+/* ---------- prerendered content: crawlers get the story, not an empty div ---------- */
+function storyBody(s) {
+  const st = isoDate(s);
+  return '<article class="c-story">' +
+    '<p class="c-story__kicker">' + esc(s.section) + ' · ' + esc(s.kicker || '') + ' · ' + esc(s.source.date) + '</p>' +
+    '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
+    (s.photo ? '<figure class="c-story__media"><img src="/' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" width="960" height="540"></figure>' : '') +
+    '<p class="c-story__lead">' + esc(s.summary) + '</p>' +
+    (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
+    (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
+    '<p class="c-story__source">المصدر: <a href="' + esc(s.source.url) + '" rel="noopener">' + esc(s.source.name) + '</a> — ' + esc(s.source.date) + (st ? ' · ' + st : '') + '</p>' +
+    '</article>';
+}
+
+function listBody(title, intro, items) {
+  return '<div class="mag-stack"><div class="c-pagehead"><h1 class="c-pagehead__title">' + esc(title) + '</h1>' +
+    (intro ? '<p class="c-pagehead__intro">' + esc(intro) + '</p>' : '') + '</div><ul class="c-list">' +
+    items.map((s) => '<li class="c-item"><a class="c-item__link" href="/story/' + esc(s.id) + '"><div class="c-item__body">' +
+      '<h3 class="c-item__title">' + esc(s.title) + '</h3><p class="c-item__meta">' + esc(s.section) + ' · ' + esc(s.source.date) + '</p></div></a></li>').join('') +
+    '</ul></div>';
+}
+
+function jsonLdStory(s, meta) {
+  const st = isoDate(s);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: s.title,
+    description: meta.desc,
+    inLanguage: 'ar-EG',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': meta.url },
+    url: meta.url,
+    image: [meta.image],
+    articleSection: s.section,
+    author: { '@type': 'Organization', name: D.site.name, url: ORIGIN + '/' },
+    publisher: { '@type': 'Organization', name: D.site.name, url: ORIGIN + '/', logo: { '@type': 'ImageObject', url: ORIGIN + '/icon-512.png' } },
+  };
+  if (st) { data.datePublished = st; data.dateModified = st; }
+  if (s.source && s.source.name) data.creditText = s.source.name;
+  return JSON.stringify(data);
+}
+
+/* ---------- og:image, 1200x630, one per story ---------- */
+import { execFileSync } from 'child_process';
+const OG_DIR = path.join(out, 'og');
+fs.mkdirSync(OG_DIR, { recursive: true });
+function ogImage(id, src) {
+  const dest = path.join(OG_DIR, id + '.jpg');
+  if (fs.existsSync(dest)) return '/og/' + id + '.jpg';
+  try {
+    const srcPath = src ? path.join(dir, String(src).replace(/^\.?\//, '')) : null;
+    if (srcPath && fs.existsSync(srcPath)) {
+      execFileSync('magick', [srcPath, '-auto-orient', '-resize', '1200x630^', '-gravity', 'center', '-extent', '1200x630', '-quality', '82', '-strip', dest], { stdio: 'ignore' });
+      return '/og/' + id + '.jpg';
+    }
+  } catch (e) { /* fall through to the site card */ }
+  return '/og/site.jpg';
+}
+
 const routes = ['/', '/exclusive', '/files', '/about'];
 for (const n of D.nav || []) routes.push(n.route);
 for (const s of D.stories || []) routes.push('/story/' + s.id);
 for (const v of D.videos || []) routes.push('/video/' + v.id);
 
 let n = 0;
+const written = [];
 for (const r of routes) {
   const meta = M.pageMeta(r, D);
   const rel = r === '/' ? 'index.html' : r.replace(/^\//, '') + '/index.html';
   const file = path.join(out, rel);
-  const pre = r === '/' ? (D.stories && D.stories[0] && D.stories[0].photo && D.stories[0].photo.src)
-    : (/^\/story\//.test(r) ? (() => { const st = (D.stories || []).find((x) => x.id === r.slice(7)); return st && st.photo && st.photo.src; })() : '');
+  const isStory = /^\/story\//.test(r);
+  const story = isStory ? (D.stories || []).find((x) => x.id === r.slice(7)) : null;
+
+  let body = '';
+  let jsonLd = '';
+  if (story) {
+    const og = ogImage(story.id, story.photo && story.photo.src);
+    meta.image = ORIGIN + og;
+    body = storyBody(story);
+    jsonLd = jsonLdStory(story, meta);
+  } else if (r === '/') {
+    meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
+    body = listBody(D.site.name + ' — ' + D.site.edition, D.site.tagline, (D.stories || []).slice(0, 20));
+  } else {
+    const nav = (D.nav || []).find((x) => x.route === r);
+    if (nav) {
+      const items = (D.stories || []).filter((s) => s.section === nav.section || s.section === nav.label);
+      meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
+      body = listBody(nav.label, nav.intro, items.length ? items : (D.stories || []).slice(0, 12));
+    } else {
+      meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
+    }
+  }
+
+  const pre = isStory ? (story && story.photo && story.photo.src)
+    : (r === '/' ? (D.stories[0] && D.stories[0].photo && D.stories[0].photo.src) : '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, page(meta, pre, r));
+  fs.writeFileSync(file, page(meta, pre, r, body, jsonLd));
+  written.push({ route: r, lastmod: (story && isoDate(story)) || new Date().toISOString() });
   n++;
 }
-console.log('wrote', n, 'pages to', out);
+
+/* ---------- sitemap + robots ---------- */
+const sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+for (const w of written) {
+  const url = ORIGIN + (w.route === '/' ? '/' : w.route + '/');
+  sm.push('  <url><loc>' + url + '</loc><lastmod>' + w.lastmod.slice(0, 10) + '</lastmod></url>');
+}
+sm.push('</urlset>');
+fs.writeFileSync(path.join(out, 'sitemap.xml'), sm.join('\n') + '\n');
+fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + ORIGIN + '/sitemap.xml\n');
+console.log('wrote', n, 'pages, sitemap.xml and robots.txt to', out);
