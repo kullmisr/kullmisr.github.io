@@ -9,6 +9,20 @@ const require = createRequire(import.meta.url);
 global.window = {};
 require(path.join(dir, 'data.js'));
 const D = global.window.MAG_DATA;
+
+/* «آخر تحديث» is written by the build, never by hand: it is the time of the
+   newest story in the edition, so every edition and every batch refreshes it. */
+const newest = (D.stories || [])[0];
+if (newest && newest.time) {
+  const label = 'آخر تحديث: ' + newest.time;
+  if (D.site.updated !== label) {
+    D.site.updated = label;
+    const dataPath = path.join(dir, 'data.js');
+    const src = fs.readFileSync(dataPath, 'utf8');
+    const next = src.replace(/updated:\s*'[^']*'/, "updated: '" + label + "'");
+    if (next !== src) { fs.writeFileSync(dataPath, next); console.log('updated ->', label); }
+  }
+}
 const M = require(path.join(dir, 'meta.js'));
 
 const CSS = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'style.css'), 'utf8');

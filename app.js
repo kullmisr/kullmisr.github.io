@@ -160,7 +160,8 @@
     const slides = items.map((s, i) =>
       '<a class="c-hero__slide' + (i === 0 ? ' is-active' : '') + '" href="/story/' + esc(s.id) + '" data-slide="' + i + '">' +
       '<span class="c-hero__media"' + (s.photo && !i ? ' style="background-image:url(\'' + imgLq(s.photo.src) + '\');background-size:cover;background-position:center"' : '') + '>' +
-      (s.photo ? img(s.photo.src, s.photo.alt, 'c-hero__img', 960, 600, '(max-width: 780px) 100vw, 760px', { eager: !i }) : '') +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-hero__img', 960, 600, '(max-width: 780px) 100vw, 760px', { eager: !i })
+        : '<span class="c-blank c-hero__blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(s.section) + '</span></span>') +
       '<span class="c-tag c-hero__tag">' + esc(s.section) + '</span></span>' +
       '<h2 class="c-hero__title">' + esc(s.title) + '</h2></a>').join('');
     const dots = items.map((s, i) => '<button class="c-dot' + (i === 0 ? ' is-on' : '') + '" data-goto="' + i + '" aria-label="الخبر ' + (i + 1) + '"></button>').join('');
@@ -192,7 +193,8 @@
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
       (route ? '<a class="c-band__more" href="' + route + '">المزيد</a>' : '') + '</div>' +
       '<a class="c-card c-card--wide" href="/story/' + esc(first.id) + '">' +
-      (first.photo ? img(first.photo.src, first.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { max: 640 }) : '') +
+      (first.photo ? img(first.photo.src, first.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { max: 640 })
+        : '<span class="c-card__img c-blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(first.section) + '</span></span>') +
       '<span class="c-card__title c-card__title--lg">' + esc(first.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(first)) + '</time></a>' +
       (rest.length ? '<div class="c-band__grid">' + rest.map(card).join('') + '</div>' : '') +
@@ -212,15 +214,18 @@
     const w = D.weather;
     if (!w || !w.src) return '';
     const label = w.label || 'نشرة الطقس';
-    return '<section class="c-weather" aria-label="' + esc(label) + '" style="margin:0 0 18px;padding:12px;background:#f3ece0;border:1px solid #b08a4f;border-radius:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' +
-      '<div style="flex:1 1 200px;min-width:170px">' +
-        '<p style="display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-weight:700;color:#8a6a37">' +
-          '<span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;color:#b08a4f">' + WICON + '</span>' + esc(label) + '</p>' +
-        '<h2 style="margin:0 0 6px;font-family:\'Amiri\',serif;font-size:19px;line-height:1.5;color:#1b1714">' + esc(w.title) + '</h2>' +
-        '<p style="margin:0;font-size:12px;color:#57514c">' + esc(w.date) + (w.note ? ' · ' + esc(w.note) : '') + '</p>' +
+    const parts = (w.note || '').split('·').map((x) => x.trim()).filter(Boolean);
+    const half = Math.ceil(parts.length / 2);
+    const line = (arr) => (arr.length ? '<p class="c-weather__note">' + esc(arr.join(' · ')) + '</p>' : '');
+    return '<section class="c-weather" aria-label="' + esc(label) + '">' +
+      '<div class="c-weather__body">' +
+        '<p class="c-weather__label"><span aria-hidden="true">' + WICON + '</span>' + esc(label) + '</p>' +
+        '<h2 class="c-weather__title">' + esc(w.title) + '</h2>' +
+        '<p class="c-weather__date">' + esc(w.date) + '</p>' +
+        line(parts.slice(0, half)) + line(parts.slice(half)) +
       '</div>' +
-      '<div style="flex:0 0 auto;width:min(100%,196px);margin-inline:auto">' +
-        '<video controls playsinline preload="none" poster="' + esc(w.poster) + '" aria-label="' + esc(w.title) + '" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#17140f">' +
+      '<div class="c-weather__media">' +
+        '<video controls playsinline preload="none" poster="' + esc(w.poster) + '" aria-label="' + esc(w.title) + '">' +
           '<source src="' + esc(w.src) + '" type="video/mp4">' +
         '</video>' +
       '</div>' +
@@ -228,29 +233,41 @@
   }
 
   function home() {
-    const top = S.slice(0, 3);
-    const rest = S.slice(3, 11);
+    /* one story appears once on the front page: hero, first list and every band
+       draw from the same pool through take(), which remembers what already ran. */
+    const used = new Set();
+    const take = (pool, n) => {
+      const out = [];
+      for (let i = 0; i < pool.length && out.length < n; i++) {
+        const s = pool[i];
+        if (!s || used.has(s.id)) continue;
+        used.add(s.id); out.push(s);
+      }
+      return out;
+    };
+    const top = take(S, 3);
+    const rest = take(S.slice(3), 8);
     return '<div class="mag-stack">' + weatherBand() + hero(top) + rowList(rest) +
-      band('أخبار', S.filter((s) => s.section === 'أخبار').slice(0, 3), '/news') +
-      band('الرئيس', S.filter((s) => s.section === 'الرئيس').slice(0, 3), '/president') +
-      band('أخبار المنوفية', S.filter((s) => s.section === 'المنوفية').slice(0, 3), '/menoufia') +
-      band('مجتمع', S.filter((s) => s.section === 'مجتمع').slice(0, 3), '/society') +
-      band('ثقافة', S.filter((s) => s.section === 'ثقافة').slice(0, 3), '/culture') +
-      band('علوم', S.filter((s) => s.section === 'علوم').slice(0, 3), '/science') +
-      band('دين', S.filter((s) => s.section === 'دين').slice(0, 3), '/religion') +
+      band('أخبار', take(S.filter((s) => s.section === 'أخبار'), 3), '/news') +
+      band('الرئيس', take(S.filter((s) => s.section === 'الرئيس'), 3), '/president') +
+      band('أخبار المنوفية', take(S.filter((s) => s.section === 'المنوفية'), 3), '/menoufia') +
+      band('مجتمع', take(S.filter((s) => s.section === 'مجتمع'), 3), '/society') +
+      band('ثقافة', take(S.filter((s) => s.section === 'ثقافة'), 3), '/culture') +
+      band('علوم', take(S.filter((s) => s.section === 'علوم'), 3), '/science') +
+      band('دين', take(S.filter((s) => s.section === 'دين'), 3), '/religion') +
       filesBand() +
-      band('سياسة', S.filter((s) => s.section === 'سياسة').slice(0, 3), '/politics') +
-      band('اقتصاد', S.filter((s) => s.section === 'اقتصاد').slice(0, 3), '/economy') +
-      band('حوادث', S.filter((s) => s.section === 'حوادث').slice(0, 3), '/accidents') +
-      band('محافظات', S.filter((s) => s.section === 'محافظات').slice(0, 3), '/governorates') +
-      band('رياضة', S.filter((s) => s.section === 'رياضة').slice(0, 3), '/sports') +
-      band('تعليم', S.filter((s) => s.section === 'تعليم').slice(0, 3), '/education') +
-      band('صحة وطب', S.filter((s) => s.section === 'صحة وطب').slice(0, 3), '/health') +
-      band('سيارات', S.filter((s) => s.section === 'سيارات').slice(0, 3), '/cars') +
-      band('خدمات', S.filter((s) => s.section === 'خدمات').slice(0, 3), '/services') +
-      band('مقالات', S.filter((s) => s.section === 'مقالات').slice(0, 3), '/opinion') +
+      band('سياسة', take(S.filter((s) => s.section === 'سياسة'), 3), '/politics') +
+      band('اقتصاد', take(S.filter((s) => s.section === 'اقتصاد'), 3), '/economy') +
+      band('حوادث', take(S.filter((s) => s.section === 'حوادث'), 3), '/accidents') +
+      band('محافظات', take(S.filter((s) => s.section === 'محافظات'), 3), '/governorates') +
+      band('رياضة', take(S.filter((s) => s.section === 'رياضة'), 3), '/sports') +
+      band('تعليم', take(S.filter((s) => s.section === 'تعليم'), 3), '/education') +
+      band('صحة وطب', take(S.filter((s) => s.section === 'صحة وطب'), 3), '/health') +
+      band('سيارات', take(S.filter((s) => s.section === 'سيارات'), 3), '/cars') +
+      band('خدمات', take(S.filter((s) => s.section === 'خدمات'), 3), '/services') +
+      band('مقالات', take(S.filter((s) => s.section === 'مقالات'), 3), '/opinion') +
       videoBand() +
-      band('ألبومات الصور', S.filter((s) => s.section === 'ألبومات الصور').slice(0, 3), '/photos') + '</div>';
+      band('ألبومات الصور', take(S.filter((s) => s.section === 'ألبومات الصور'), 3), '/photos') + '</div>';
   }
 
   /* ---------- pages ---------- */
@@ -370,7 +387,7 @@
       shareBar('/story/' + s.id, s.title) +
       (s.photo ? '<figure class="c-story__media">' + img(s.photo.src, s.photo.alt, 'c-story__img', 960, 540, '(max-width: 780px) 100vw, 728px', { eager: true }) + '</figure>' : '') +
       credit(s) +
-      '<p class="c-story__body">' + esc(s.summary) + '</p>' +
+      '<p class="c-story__body c-story__lead">' + esc(s.summary) + '</p>' +
       (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
       (s.gallery ? '<div class="c-gallery">' + s.gallery.map((g) =>
         '<figure class="c-gallery__fig">' + img(g.src, g.alt, 'c-gallery__img', 640, 480, '(max-width: 780px) 92vw, 700px', { suffix: 'g', max: 640 }) +
@@ -386,10 +403,13 @@
 
   function aboutPage() {
     const photos = S.filter((s) => s.photo).length;
+    const ed = site.edition || '';
+    const todays = S.filter((s) => s.source && s.source.date && ed.indexOf(s.source.date) > -1).length;
     return '<div class="mag-stack">' +
       pagehead('عن ' + site.name, 'مجلة عربية للأخبار والأحداث في مصر، وجنبها أبواب مجتمع وثقافة وعلوم ودين، وقسم خاص بأخبار المنوفية. «كل مصر» اسم المجلة: نافذة على مصر لا حائطًا أمامها.') +
       '<div class="mag-about"><div class="mag-facts">' +
-      '<div><span>مواد اليوم</span><strong>' + S.length + '</strong></div>' +
+      '<div><span>مواد اليوم</span><strong>' + todays + '</strong></div>' +
+      '<div><span>إجمالي المواد</span><strong>' + S.length + '</strong></div>' +
       '<div><span>مقالات حصرية</span><strong>' + P.length + '</strong></div>' +
       '<div><span>مصادر</span><strong>' + D.sourceList.length + '</strong></div>' +
       '<div><span>صور منشورة</span><strong>' + photos + '</strong></div>' +
@@ -399,11 +419,17 @@
       '<h3 class="mag-about__head">قاعدة العناوين</h3>' +
       '<p>العنوان يبدأ بلقب صاحب القصة ثم اسمه، لا باسمه وحده: «الرئيس السيسي…»، «وزير التموين…»، «شيخ الأزهر…».</p>' +
       '<h3 class="mag-about__head">ما هو حي وما هو مؤقت</h3><ul class="mag-list">' +
-      '<li>حي: ' + S.length + ' مادة من أخبار 1 إلى 8 ديسمبر 2026، وكل لينك مصدر يعمل.</li>' +
+      '<li>حي: ' + S.length + ' مادة منشورة، منها ' + todays + ' مادة في عدد ' + esc(site.edition) + '، وكل لينك مصدر يعمل.</li>' +
       '<li>حي: ' + photos + ' صورة برخص مفتوحة ومصدر مذكور تحت كل صورة، و' + P.length + ' مقالات حصرية مكتوبة للمجلة.</li>' +
       '<li>حي: ' + (D.videos || []).length + ' مقاطع فيديو: من إنتاج «كل مصر» ومقاطع من مكتبات مرخّصة، باسم مصوّريها وترخيصها تحت كل مقطع، والمقاطع التوضيحية معلّمة على إنها كذلك.</li>' +
       '<li>مؤقت: الإشعارات، وحفظ المواد للقراءة لاحقًا.</li>' +
-      '<li>مؤقت: التحديث اليومي التلقائي؛ هذه النسخة تُحدَّث يدويًا.</li></ul>' +
+      '<li>حي: العدد بينزل كل يوم الصبح تلقائيًا، وسطر «آخر تحديث» بيتولّد وقت النشر من أحدث مادة، مش مكتوب بإيد.</li></ul>' +
+      '<h3 class="mag-about__head" id="policy">سياسة النشر</h3><ul class="mag-list">' +
+      '<li>كل خبر مكتوب بكلمات المجلة، واسم المصدر وتاريخه ولينكه في نهاية المادة. مش بننشر نص حد كامل ولا ننسبه لنفسنا.</li>' +
+      '<li>لو لقيت غلطًا في خبر، صحّحه عندنا بالأساس: التصحيح بيتم في نفس المادة مع الإشارة إلى ما تغيّر، من غير مسح.</li>' +
+      '<li>الصور برخص مفتوحة أو من مصادر تتيح النشر، والكريدت تحت كل صورة. صورة الأرشيف معلّمة إنها مش صورة الحدث.</li></ul>' +
+      '<h3 class="mag-about__head" id="contact">تواصل</h3>' +
+      '<p>للتصحيح أو ملاحظة على مادة أو طلب حقوق صورة، اكتب لنا على صفحة المجلة في جيت هاب: <a href="https://github.com/kullmisr/kullmisr.github.io/issues" target="_blank" rel="noopener">github.com/kullmisr/kullmisr.github.io/issues</a>. كل ملاحظة بتوصل لهيئة التحرير، وبنرد على التصحيحات في نفس اليوم.</p>' +
       '<h3 class="mag-about__head">المصادر</h3><ul class="mag-list mag-list--tight">' +
       D.sourceList.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>' +
       '<h3 class="mag-about__head">الصور</h3><ul class="mag-list mag-list--tight">' +
@@ -413,10 +439,15 @@
   }
 
   function footer() {
+    const links = [['/', 'الرئيسية'], ['/news', 'أخبار'], ['/president', 'الرئيس'], ['/menoufia', 'أخبار المنوفية'],
+      ['/economy', 'اقتصاد'], ['/sports', 'رياضة'], ['/photos', 'ألبومات الصور'],
+      ['/about', 'عن المجلة'], ['/about#policy', 'سياسة النشر'], ['/about#contact', 'تواصل']];
     return '<footer class="mag-footer"><div class="mag-footer__row"><span class="mag-brand mag-brand--sm">' + esc(site.name) +
       '</span><span>' + esc(site.edition) + '</span></div>' +
+      '<nav class="mag-footer__nav" aria-label="روابط الموقع">' + links.map((l) =>
+        '<a href="' + l[0] + '">' + esc(l[1]) + '</a>').join('') + '</nav>' +
       '<p>أخبار مصر والأحداث، ومجتمع وثقافة وعلوم ودين. المواد مكتوبة بأسلوب المجلة والمصادر مذكورة، والمقالات الحصرية بقلم هيئة التحرير.</p>' +
-      '<p class="mag-note">جميع الحقوق محفوظة لـ' + esc(site.name) + '. لا شيء يُرسل من هذه الصفحة.</p></footer>';
+      '<p class="mag-note">جميع الحقوق محفوظة لـ' + esc(site.name) + '.</p></footer>';
   }
 
   /* ---------- sharing ---------- */
