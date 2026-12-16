@@ -285,7 +285,6 @@
       '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
-      shareBar(cfg.route, cfg.label + ' — ' + site.name) +
       '<section class="c-band">' + card + '</section>' +
       (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
   }
@@ -377,7 +376,11 @@
     const s = byId(id);
     if (!s) return '<div class="mag-stack">' + pagehead('المادة غير موجودة', 'اللينك ده مش بيروح لمادة منشورة.') + '</div>';
     const related = S.filter((x) => x.section === s.section && x.id !== s.id).slice(0, 4);
+    const navItem = LIVE.find((x) => x.key === s.section || x.label === s.section);
     return '<div class="mag-stack"><article class="c-story">' +
+      '<nav class="c-crumb" aria-label="مسار التنقل"><a href="/">الرئيسية</a>' +
+      (navItem ? '<span class="c-crumb__sep" aria-hidden="true">›</span><a href="' + navItem.route + '">' + esc(navItem.label) + '</a>' : '') +
+      '<span class="c-crumb__sep" aria-hidden="true">›</span><span aria-current="page">' + esc(s.section) + '</span></nav>' +
       '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
       (s.notice ? '<aside class="c-notice" role="note" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 14px;padding:10px 12px;background:#f3ece0;border-inline-start:3px solid #b08a4f;border-radius:8px;font-size:13px;line-height:1.8;color:#1b1714">' +
         '<strong style="font-weight:700">' + esc(s.notice.text) + '</strong>' +
@@ -818,7 +821,8 @@
       else if (soon) { view = soonPage(soon); title = soon.label; }
       else { view = home(); title = 'الرئيسية'; }
     }
-    document.getElementById('app').innerHTML = ticker() + header() + iconNav(r) + view + footer() + drawer(r) + searchPanel();
+    document.getElementById('app').innerHTML = ticker() + header() + iconNav(r) + view + footer() + drawer(r) + searchPanel() +
+      '<button class="c-top" id="toTop" type="button" aria-label="لأعلى" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>';
     updateHead(META.pageMeta(r, D));
     wire(r);
   }
@@ -841,6 +845,14 @@
         go(href);
       });
     }
+    const top = document.getElementById('toTop');
+    if (top && !top.dataset.wired) {
+      top.dataset.wired = '1';
+      const onScroll = () => { top.hidden = window.scrollY < 700; };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      onScroll();
+    }
     if (navigator.share) {
       [].slice.call(app.querySelectorAll('[data-share-native]')).forEach((b) => { b.hidden = false; });
     }
@@ -862,7 +874,7 @@
     input.addEventListener('input', () => {
       const q = input.value.trim();
       if (q.length < 2) { out.innerHTML = '<p class="c-search__hint">اكتب كلمتين على الأقل.</p>'; return; }
-      const hits = S.filter((s) => (s.title + ' ' + s.summary).indexOf(q) > -1).slice(0, 12);
+      const hits = S.filter((s) => (s.title + ' ' + s.summary + ' ' + ((s.body || []).join(' '))).indexOf(q) > -1).slice(0, 12);
       const ph = P.filter((p) => (p.title + ' ' + p.standfirst).indexOf(q) > -1);
       if (!hits.length && !ph.length) { out.innerHTML = '<p class="c-search__hint">مفيش نتائج لـ«' + esc(q) + '».</p>'; return; }
       out.innerHTML = '<ul class="c-search__list">' +
