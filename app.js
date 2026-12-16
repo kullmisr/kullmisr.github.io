@@ -175,7 +175,7 @@
 
   function rowItem(s) {
     return '<li class="c-item"><a class="c-item__link" href="/story/' + esc(s.id) + '">' +
-      (s.photo ? img(s.photo.src, s.photo.alt, 'c-item__thumb', 96, 76, '96px') : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true">' + esc(s.section) + '</span>') +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-item__thumb', 96, 76, '96px') : '<span class="c-item__thumb c-item__thumb--blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(s.section) + '</span></span>') +
       '<div class="c-item__body"><h3 class="c-item__title">' + esc(s.title) + '</h3>' +
       '<p class="c-item__meta"><span class="c-tag">' + esc(s.section) + '</span><time class="c-item__time">' + esc(stamp(s)) + '</time></p></div></a></li>';
   }
@@ -187,7 +187,7 @@
     if (!items.length) return '';
     const first = items[0], rest = items.slice(1);
     const card = (s) => '<a class="c-card" href="/story/' + esc(s.id) + '">' +
-      (s.photo ? img(s.photo.src, s.photo.alt, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') : '<span class="c-card__img c-card__img--blank">' + esc(s.section) + '</span>') +
+      (s.photo ? img(s.photo.src, s.photo.alt, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') : '<span class="c-card__img c-card__img--blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(s.section) + '</span></span>') +
       '<span class="c-card__title">' + esc(s.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(s)) + '</time></a>';
     return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
