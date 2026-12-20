@@ -47,7 +47,7 @@ function page(meta, pre, route, bodyHtml, jsonLd) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t}</title>
 <meta name="description" content="${d}">
-<meta name="theme-color" content="#17140f">
+<meta name="theme-color" content="#0f1011">
 <base href="/">
 <link rel="canonical" href="${u}">
 <meta property="og:site_name" content="${esc(D.site.name)}">

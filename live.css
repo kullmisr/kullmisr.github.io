@@ -20,7 +20,7 @@
   background: #fff;
   transition: border-color .15s ease, background .15s ease;
 }
-.lv-st.is-on { border-color: var(--mag-gold); background: #fdf8ee; }
+.lv-st.is-on { border-color: var(--mag-gold); background: #f8f9fa; }
 .lv-st.is-error { border-color: #c0644f; }
 
 .lv-st__tile {
@@ -31,7 +31,7 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: #efeae2;
+  background: #f1f2f4;
   color: var(--mag-ink);
   transition: background .15s ease, color .15s ease;
 }
@@ -93,7 +93,7 @@
   text-decoration: none;
   color: inherit;
 }
-.lv-news__link:active { background: #f7f2e8; }
+.lv-news__link:active { background: #f8f9fa; }
 .lv-news__tile {
   flex: 0 0 auto;
   display: grid;
@@ -101,7 +101,7 @@
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: #efeae2;
+  background: #f1f2f4;
   color: var(--mag-ink);
 }
 .lv-news__tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -130,7 +130,7 @@
 .lv-st__site:active { color: var(--mag-gold); }
 
 /* ---------- إذاعات مش شغالة حاليًا ---------- */
-.lv-st.is-off { background: #f7f4ef; border-style: dashed; }
-.lv-st.is-off .lv-st__tile { background: #ece7df; color: var(--mag-ink-3); }
+.lv-st.is-off { background: #f6f7f8; border-style: dashed; }
+.lv-st.is-off .lv-st__tile { background: #e9ebee; color: var(--mag-ink-3); }
 .lv-st.is-off .lv-st__name { color: var(--mag-ink-2); }
-.lv-off { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: #8a6a3a; background: #f6ecda; border: 1px solid #e6d3ad; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.lv-off { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: #b3121b; background: #fbeaec; border: 1px solid #e9c9cb; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }

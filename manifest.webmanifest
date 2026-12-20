@@ -9,8 +9,8 @@
   "id": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3ece0",
-  "theme_color": "#17140f",
+  "background_color": "#ffffff",
+  "theme_color": "#0f1011",
   "categories": ["news", "magazines"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
