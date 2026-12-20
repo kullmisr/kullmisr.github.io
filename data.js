@@ -11,9 +11,9 @@ const site = {
 // نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتوليد video/weather-today-poster-320.webp منه (320px)، وتعديل السطر ده.
 const weather = {
     label: 'نشرة الطقس',
-    title: 'توقعات السبت 19 ديسمبر لكل المحافظات',
-    date: 'السبت 19 ديسمبر 2026',
-    note: 'أسوان: أدفأ نهار 25° وهبات 37 كم/س · الصغرى 7° في 3 محافظات · 27 محافظة',
+    title: 'توقعات الأحد 20 ديسمبر لكل المحافظات',
+    date: 'الأحد 20 ديسمبر 2026',
+    note: 'شمال سيناء: أبرد ليلة 5° · أسوان: أدفأ نهار 27° وهبات 35 كم/س · الإسكندرية أعلى هبات 36 كم/س · 27 محافظة',
     src: '/video/weather-today.mp4',
     poster: '/video/weather-today-poster-320.webp',
 };
