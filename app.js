@@ -30,35 +30,53 @@
   const imgLq = (src) => '/w/' + imgBase(src) + '-lq.webp';
 
   const ICON = {
-    delta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3z"/><path d="M12 3.5V20"/><path d="M7.5 15.5c1.6 0 1.6 1.6 3.2 1.6s1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6"/></svg>',
-    president: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.2 3.6L17 11H6"/><path d="M3.5 21h6"/></svg>',
-    news: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
-    society: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><path d="M15.2 19c.4-2.1 1.9-3.4 3.6-3.4 1.3 0 2.5.7 3.2 1.9"/></svg>',
-    culture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V7l9-2v10"/><circle cx="6.6" cy="17.4" r="2.4"/><circle cx="15.6" cy="15.4" r="2.4"/></svg>',
-    science: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6L5.6 19a2 2 0 0 0 1.8 2h9.2a2 2 0 0 0 1.8-2L13.5 9V3"/><path d="M8 14.5h8"/></svg>',
-    religion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 20V11a6.5 6.5 0 0 1 13 0v9"/><path d="M12 7V4.5"/><path d="M3 20h18"/></svg>',
-    politics: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 20h18"/></svg>',
-    economy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M7 19V10M12 19V5M17 19v-6"/></svg>',
-    accidents: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg>',
-    governorates: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 0 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
-    sports: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg>',
-    education: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v16H5z"/><path d="M13 4h6v16h-6z"/><path d="M8 8h1M16 8h1"/></svg>',
-    health: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.6c0 5-7 9.4-7 9.4z"/></svg>',
-    cars: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M4 16h16"/><circle cx="7.5" cy="17.6" r="1.7"/><circle cx="16.5" cy="17.6" r="1.7"/></svg>',
-    video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
-    photos: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 3 3-2.5L20 17"/></svg>',
-    opinion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
-    services: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6M9 10h6M9 14h4"/></svg>',
-    live: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="2"/><path d="M12 11v9M9 20h6"/><path d="M7.6 4.9a6.5 6.5 0 0 0 0 8.2M16.4 4.9a6.5 6.5 0 0 1 0 8.2"/></svg>',
-    quran: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v13H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M8 8.5h7M8 12h7"/></svg>',
-    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M9.5 21h5"/></svg>',
-    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',
-    tv: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg>',
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.4 12 3.4l8.6 7V20a1 1 0 0 1-1 1H4.4a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M3.2 10.5 12 3.4l8.8 7.1"/><path d="M9.2 21v-6.2h5.6V21"/></svg>',
+    news: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 7.6h5.6v4.2H5.8z" fill="currentColor" fill-opacity=".16" stroke="none"/><rect x="3.4" y="5.2" width="17.2" height="13.6" rx="2.4"/><path d="M5.8 7.6h5.6v4.2H5.8z"/><path d="M14.2 8.4h3.4M14.2 11.4h3.4"/><path d="M5.8 15.2h11.8"/></svg>',
+    president: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 4.2h10.4l-2.3 3.4 2.3 3.4H6.4z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M6.4 3.2v17.6"/><path d="M6.4 4.2h10.4l-2.3 3.4 2.3 3.4H6.4z"/><path d="M3.8 20.8h5.2"/></svg>',
+    delta: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 20 19.4H4z" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M12 4.2c.3 4.6-2 8.3-5 12.1"/><path d="M12 4.2c-.3 4.6 2 8.3 5 12.1"/><path d="M3.8 19.6h16.4"/></svg>',
+    politics: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.2 12 3.8l8.4 6.4z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M3.6 10.2 12 3.8l8.4 6.4"/><path d="M4.8 20.4h14.4"/><path d="M6.8 10.8v8M10.3 10.8v8M13.7 10.8v8M17.2 10.8v8"/></svg>',
+    economy: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 9.4h3.4v11h-3.4z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M3.6 20.4h16.8"/><path d="M7.4 20.4v-5.6"/><path d="M10.3 20.4V9.4h3.4v11"/><path d="M16.6 20.4v-8"/></svg>',
+    accidents: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4 20.9 19.6H3.1z" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M12 4.4 20.9 19.6H3.1z"/><path d="M12 9.6v4.2"/><path d="M12 16.8h.01"/></svg>',
+    governorates: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.8c3.9-3.9 6.2-7 6.2-10a6.2 6.2 0 0 0-12.4 0c0 3 2.3 6.1 6.2 10z" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M12 20.8c3.9-3.9 6.2-7 6.2-10a6.2 6.2 0 0 0-12.4 0c0 3 2.3 6.1 6.2 10z"/><circle cx="12" cy="10.6" r="2.3"/></svg>',
+    sports: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 4.2h9.2v4.6a4.6 4.6 0 0 1-9.2 0z" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M7.4 4.2h9.2v4.6a4.6 4.6 0 0 1-9.2 0z"/><path d="M7.4 5.4H4.8v1.4a3.4 3.4 0 0 0 3.1 3.4"/><path d="M16.6 5.4h2.6v1.4a3.4 3.4 0 0 1-3.1 3.4"/><path d="M12 13.4v3.2"/><path d="M8.6 20.4h6.8"/><path d="M9.8 20.4c0-1.9 1-3 2.2-3s2.2 1.1 2.2 3"/></svg>',
+    education: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 8.6 12 4.4l9.2 4.2L12 12.8z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M2.8 8.6 12 4.4l9.2 4.2L12 12.8z"/><path d="M6.6 10.6v3.6c0 1.5 2.4 2.7 5.4 2.7s5.4-1.2 5.4-2.7v-3.6"/><path d="M21.2 8.8v4.4"/></svg>',
+    health: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3s-7.2-4.6-7.2-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7.2 3.1c0 5-7.2 9.6-7.2 9.6z" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M12 20.3s-7.2-4.6-7.2-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7.2 3.1c0 5-7.2 9.6-7.2 9.6z"/><path d="M6.4 12.4h2.9l1.5-2.5 2 4.6 1.4-2.1h3.4"/></svg>',
+    cars: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 15.4v-2.7l2.1-4.1h11l2.1 4.1v2.7z" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M4.4 15.4v-2.7l2.1-4.1h11l2.1 4.1v2.7"/><path d="M4.4 12.7h15.2"/><path d="M4.4 15.4h15.2"/><circle cx="7.6" cy="16.9" r="1.6"/><circle cx="16.4" cy="16.9" r="1.6"/></svg>',
+    culture: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4c-1.6-1.1-3.9-1.5-6.8-1.3v12.4c2.9-.2 5.2.2 6.8 1.3 1.6-1.1 3.9-1.5 6.8-1.3V5.1c-2.9-.2-5.2.2-6.8 1.3z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M12 6.4c-1.6-1.1-3.9-1.5-6.8-1.3v12.4c2.9-.2 5.2.2 6.8 1.3 1.6-1.1 3.9-1.5 6.8-1.3V5.1c-2.9-.2-5.2.2-6.8 1.3z"/><path d="M12 6.4v12.4"/></svg>',
+    society: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 6.1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z" fill="currentColor" fill-opacity=".22" stroke="none"/><circle cx="9.2" cy="8.6" r="2.5"/><path d="M4 19.2c.5-3 2.4-4.7 5.2-4.7s4.7 1.7 5.2 4.7"/><circle cx="17.4" cy="9.6" r="1.9"/><path d="M15.5 13.9c2.1 0 3.5 1.4 4 3.8"/></svg>',
+    science: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.9a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z" fill="currentColor" fill-opacity=".3" stroke="none"/><circle cx="12" cy="12" r="2.1"/><ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(38 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.7" transform="rotate(-38 12 12)"/></svg>',
+    religion: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 12.6a4.6 4.6 0 0 1 9.2 0z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M7.4 12.6a4.6 4.6 0 0 1 9.2 0"/><path d="M7.4 12.6V19h9.2v-6.4"/><path d="M12 8V5.2"/><path d="M4.2 19V11.6"/><path d="M3 19h18"/></svg>',
+    opinion: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.9l1.1-4.3L16.4 4.9a2.1 2.1 0 0 1 3 3L8.7 18.8z" fill="currentColor" fill-opacity=".16" stroke="none"/><path d="M4.6 19.9l1.1-4.3L16.4 4.9a2.1 2.1 0 0 1 3 3L8.7 18.8z"/><path d="M15.1 6.2l2.9 2.9"/></svg>',
+    services: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.6h12v15.6H6z" fill="currentColor" fill-opacity=".12" stroke="none"/><rect x="6" y="4.6" width="12" height="15.6" rx="2"/><path d="M9.6 4.6V3.2h4.8v1.4"/><path d="M9.2 12.8l2 2 3.6-3.8"/></svg>',
+    photos: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.4h12.8v12.8H4z" fill="currentColor" fill-opacity=".14" stroke="none"/><rect x="4" y="7.4" width="12.8" height="12.8" rx="2"/><path d="M7.4 4.2h10.4a2 2 0 0 1 2 2v10.4"/><circle cx="8.4" cy="11.4" r="1.4"/><path d="M4.6 17.6l3.6-3.5 2.6 2.4 2.2-1.9 3.6 3.3"/></svg>',
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 9.4l4.9 2.6-4.9 2.6z" fill="currentColor" fill-opacity=".4" stroke="none"/><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2.6"/><path d="M10.6 9.4l4.9 2.6-4.9 2.6z"/></svg>',
+    live: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z" fill="currentColor" fill-opacity=".3" stroke="none"/><circle cx="12" cy="7.2" r="2.4"/><path d="M12 9.6V21"/><path d="M8.6 21h6.8"/><path d="M8.6 3.4a5.4 5.4 0 0 0 0 7.6"/><path d="M15.4 3.4a5.4 5.4 0 0 1 0 7.6"/></svg>',
+    quran: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v13.4H7A2.6 2.6 0 0 0 4.4 20z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M4.4 6.6A2.6 2.6 0 0 1 7 4h12v13.4H7A2.6 2.6 0 0 0 4.4 20z"/><path d="M8.6 8.4h6.8M8.6 12h6.8"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 6.2a2.8 2.8 0 0 1 5.6 0v4.4a2.8 2.8 0 0 1-5.6 0z" fill="currentColor" fill-opacity=".18" stroke="none"/><rect x="9.2" y="3" width="5.6" height="10.4" rx="2.8"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.4V21"/><path d="M9.4 21h5.2"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16.4V6.6l9.4-2v9.8"/><circle cx="6.6" cy="16.8" r="2.4"/><circle cx="16" cy="14.8" r="2.4"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8h17.2v11.4H3.4z" fill="currentColor" fill-opacity=".12" stroke="none"/><rect x="3.4" y="8" width="17.2" height="11.4" rx="2"/><path d="M8.2 3.6 12 7.6l3.8-4"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="2"/><rect x="13.4" y="3.6" width="7" height="7" rx="2"/><rect x="3.6" y="13.4" width="7" height="7" rx="2"/><rect x="13.4" y="13.4" width="7" height="7" rx="2"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>',
   };
 
   const LIVE = D.nav;
 
-  const TILES = ['/live', '/news', '/politics', '/economy', '/sports', '/culture'];
+  const TILES = ['/news', '/live', '/menoufia', '/sports', '/economy', '/video'];
+  /* labels that fit a 70px tile at 320px */
+  const SHORT = {
+    '/news': 'أخبار', '/live': 'بث مباشر', '/menoufia': 'المنوفية', '/president': 'الرئيس',
+    '/politics': 'سياسة', '/economy': 'اقتصاد', '/accidents': 'حوادث', '/governorates': 'محافظات',
+    '/sports': 'رياضة', '/education': 'تعليم', '/health': 'صحة', '/cars': 'سيارات',
+    '/culture': 'ثقافة', '/society': 'مجتمع', '/science': 'علوم', '/religion': 'دين',
+    '/opinion': 'مقالات', '/services': 'خدمات', '/photos': 'الصور', '/video': 'فيديو'
+  };
+  /* the five taps a reader uses most; everything else lives behind «الأقسام» */
+  const BOT = [
+    { route: '/', label: 'الرئيسية', icon: 'home' },
+    { route: '/news', label: 'أخبار', icon: 'news' },
+    { route: '/live', label: 'بث مباشر', icon: 'live' },
+    { route: '/video', label: 'فيديو', icon: 'video' }
+  ];
   const WICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.7M12 13.7v1.7M4.6 9h1.7M17.7 9h1.7M6.8 3.8l1.2 1.2M16 13l1.2 1.2M17.2 3.8 16 5M8 13l-1.2 1.2"/><path d="M8.4 20.6h7.4a2.9 2.9 0 0 0 .3-5.8 4 4 0 0 0-7.7-1.1 2.5 2.5 0 0 0 0 6.9z"/></svg>';
 
   const SOON = [];
@@ -99,21 +117,35 @@
       '</div></header>';
   }
 
-  function iconNav(route) {
+  function sectionGrid(route) {
     const tiles = TILES.map((r) => LIVE.find((x) => x.route === r)).filter(Boolean);
-    return '<nav class="c-icons" aria-label="أقسام المجلة">' + tiles.map((s) =>
-      '<a class="c-icon' + (route === s.route ? ' is-on' : '') + '" href="' + s.route + '">' +
-      '<span class="c-icon__tile">' + ICON[s.icon] + '</span><span class="c-icon__label">' + esc(s.label) + '</span></a>').join('') + '</nav>';
+    const on = (r) => (r === route ? ' is-on' : '');
+    return '<nav class="c-secs" aria-label="أقسام المجلة">' + tiles.map((s) =>
+      '<a class="c-sec' + on(s.route) + '" href="' + s.route + '"' + (on(s.route) ? ' aria-current="page"' : '') + '>' +
+      '<span class="c-sec__tile">' + (ICON[s.icon] || ICON.news) + '</span><span class="c-sec__label">' + esc(SHORT[s.route] || s.label) + '</span></a>').join('') +
+      '<button class="c-sec c-sec--more" type="button" data-open-drawer aria-label="كل الأقسام">' +
+      '<span class="c-sec__tile">' + ICON.more + '</span><span class="c-sec__label">كل الأقسام</span></button></nav>';
+  }
+
+  function bottomNav(route) {
+    const on = (r) => (r === route ? ' is-on' : '');
+    const item = (b) => '<a class="c-botnav__item' + on(b.route) + '" href="' + b.route + '"' +
+      (on(b.route) ? ' aria-current="page"' : '') + '>' + (ICON[b.icon] || ICON.news) + '<span>' + esc(b.label) + '</span></a>';
+    return '<nav class="c-botnav" aria-label="التنقل السريع">' + BOT.map(item).join('') +
+      '<button class="c-botnav__item" type="button" data-open-drawer aria-label="كل الأقسام">' +
+      ICON.more + '<span>الأقسام</span></button></nav>';
   }
 
   function drawer(route) {
     const item = (to, label) => '<a class="c-drawer__link" href="' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
       '<span class="c-drawer__dot" aria-hidden="true"></span>' + esc(label) + '</a>';
+    const tile = (to, label, icon) => '<a class="c-drawer__tile" href="' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
+      (ICON[icon] || ICON.news) + '<span>' + esc(label) + '</span></a>';
     return '<div class="c-drawer" id="drawer" aria-hidden="true"><div class="c-drawer__panel" role="dialog" aria-label="القائمة">' +
       '<div class="c-drawer__head"><span class="c-logo__name">' + esc(site.name) + '</span>' +
       '<button class="c-close" id="closeBtn" aria-label="إغلاق">✕</button></div>' +
-      '<nav class="c-drawer__nav">' + item('/', 'الرئيسية') + LIVE.map((s) => item(s.route, s.label)).join('') +
-      item('/exclusive', 'حصري') + item('/files', 'ملفات') + item('/about', 'عن المجلة') + '</nav>' +
+      '<div class="c-drawer__grid">' + tile('/', 'الرئيسية', 'home') + LIVE.map((s) => tile(s.route, s.label, s.icon)).join('') + '</div>' +
+      '<nav class="c-drawer__nav">' + item('/exclusive', 'حصري') + item('/files', 'ملفات') + item('/about', 'عن المجلة') + '</nav>' +
       (SOON.length ? '<p class="c-drawer__cap">أقسام قيد الإعداد</p>' +
         '<nav class="c-drawer__nav c-drawer__nav--soon">' + SOON.map((s) => item(s.route, s.label)).join('') + '</nav>' : '') +
       '</div></div>';
@@ -821,7 +853,11 @@
       else if (soon) { view = soonPage(soon); title = soon.label; }
       else { view = home(); title = 'الرئيسية'; }
     }
-    document.getElementById('app').innerHTML = ticker() + header() + iconNav(r) + view + footer() + drawer(r) + searchPanel() +
+    document.body.classList.add('has-botnav');
+    /* an article or a video page goes straight to the content: the grid is a
+       browsing surface, not something to scroll past on every story */
+    const grid = /^\/(story|video)\//.test(r) ? '' : sectionGrid(r);
+    document.getElementById('app').innerHTML = ticker() + header() + grid + view + footer() + bottomNav(r) + drawer(r) + searchPanel() +
       '<button class="c-top" id="toTop" type="button" aria-label="لأعلى" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>';
     updateHead(META.pageMeta(r, D));
     wire(r);
@@ -862,6 +898,9 @@
     const close = (el, btn) => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); if (btn) btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('c-locked'); };
     const menuBtn = document.getElementById('menuBtn');
     menuBtn.addEventListener('click', () => open(drawerEl, menuBtn));
+    [].slice.call(document.querySelectorAll('[data-open-drawer]')).forEach((b) => {
+      b.addEventListener('click', () => open(drawerEl, menuBtn));
+    });
     document.getElementById('closeBtn').addEventListener('click', () => close(drawerEl, menuBtn));
     drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) close(drawerEl, menuBtn); });
     const searchBtn = document.getElementById('searchBtn');

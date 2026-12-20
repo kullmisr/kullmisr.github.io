@@ -26,6 +26,10 @@ if (newest && newest.time) {
 const M = require(path.join(dir, 'meta.js'));
 
 const CSS = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'style.css'), 'utf8');
+/* one cacheable stylesheet for every page on the site, instead of the same
+   41 KB inlined into each of the 190 pages */
+fs.mkdirSync(path.join(out, 's'), { recursive: true });
+fs.writeFileSync(path.join(out, 's', 'app.css'), CSS);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const IMG_W = [320, 480, 640, 960];
@@ -61,14 +65,19 @@ function page(meta, pre, route, bodyHtml, jsonLd) {
 <meta name="twitter:title" content="${t}">
 <meta name="twitter:description" content="${d}">
 <meta name="twitter:image" content="${img}">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/f-amiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="${esc(D.site.name)}">
+<link rel="preload" href="/f-amiri-700-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
 ${heroPreload(pre)}
-<link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<style>${CSS}</style>
+<link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f-ibm-plex-sans-arabic-600-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/data.js" as="script">
+<link rel="stylesheet" href="/s/app.css">
 ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}${jsonLd ? '<script type="application/ld+json">' + jsonLd + '</script>\n' : ''}</head>
 <body>
 <div id="app" class="mag-page">${bodyHtml || ''}</div>
@@ -76,6 +85,7 @@ ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : '
 <script defer src="/data.js"></script>
 <script defer src="/meta.js"></script>
 <script defer src="/app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
 </body>
 </html>
 `;
@@ -106,7 +116,7 @@ function storyBody(s) {
   return '<article class="c-story">' +
     '<p class="c-story__kicker">' + esc(s.section) + ' · ' + esc(s.kicker || '') + ' · ' + esc(s.source.date) + '</p>' +
     '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
-    (s.photo ? '<figure class="c-story__media"><img src="/' + esc(s.photo.src) + '" alt="' + esc(s.photo.alt) + '" width="960" height="540"></figure>' : '') +
+    (s.photo ? '<figure class="c-story__media"><img src="/' + esc(s.photo.src) + '" srcset="' + imgSet(s.photo.src) + '" sizes="(max-width: 780px) 100vw, 760px" alt="' + esc(s.photo.alt) + '" width="960" height="540" fetchpriority="high" decoding="async"></figure>' : '') +
     '<p class="c-story__lead">' + esc(s.summary) + '</p>' +
     (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
     (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
