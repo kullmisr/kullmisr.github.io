@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kullmisr.github.io/sitemap.xml
+Sitemap: https://kullmisr.pages.dev/sitemap.xml

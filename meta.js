@@ -1,6 +1,6 @@
 /* Page metadata rules, shared by the browser and by the static page builder. */
 (function () {
-  var ORIGIN = 'https://kullmisr.github.io';
+  var ORIGIN = 'https://kullmisr.pages.dev';
   var SITE = 'كل مصر';
   var HOME_DESC = 'مجلة مصرية يومية: أخبار مصر والأحداث، ثم مجتمع وثقافة وعلوم ودين، ومقالات حصرية بقلم هيئة التحرير.';
 
