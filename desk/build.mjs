@@ -26,10 +26,7 @@ if (newest && newest.time) {
 const M = require(path.join(dir, 'meta.js'));
 
 const CSS = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8') + '\n' + fs.readFileSync(path.join(dir, 'style.css'), 'utf8');
-/* one cacheable stylesheet for every page on the site, instead of the same
-   41 KB inlined into each of the 190 pages */
-fs.mkdirSync(path.join(out, 's'), { recursive: true });
-fs.writeFileSync(path.join(out, 's', 'app.css'), CSS);
+
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const IMG_W = [320, 480, 640, 960];
@@ -77,7 +74,7 @@ ${heroPreload(pre)}
 <link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f-ibm-plex-sans-arabic-600-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/data.js" as="script">
-<link rel="stylesheet" href="/s/app.css">
+<style>${CSS}</style>
 ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}${jsonLd ? '<script type="application/ld+json">' + jsonLd + '</script>\n' : ''}</head>
 <body>
 <div id="app" class="mag-page">${bodyHtml || ''}</div>
