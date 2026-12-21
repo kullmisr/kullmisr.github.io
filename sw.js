@@ -1,7 +1,7 @@
 /* كل مصر — service worker.
    الشِل (CSS، JS، الخطوط، الأيقونات) بيتخزن على الجهاز، والأخبار (data.js)
    بتيجي من الشبكة الأول عشان ما تتأخرش؛ ولو النت قطع بتتقرأ من الكاش. */
-const V = 'km-2026-12-20c';
+const V = 'km-2026-12-21a';
 const SHELL_CACHE = V + '-shell';
 const PAGE_CACHE = V + '-pages';
 const SHELL = [
@@ -56,7 +56,9 @@ function freshFirst(req, ms) {
     }).catch(function () {
       return c.match(req, { ignoreSearch: true }).then(function (hit) {
         if (hit) return hit;
-        return caches.match('/data.js', { ignoreSearch: true });
+        return caches.match('/data.core.js', { ignoreSearch: true }).then(function (core) {
+          return core || caches.match('/data.js', { ignoreSearch: true });
+        });
       });
     });
   });
@@ -104,7 +106,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname === '/data.js') { e.respondWith(freshFirst(req, 4000)); return; }
+  if (url.pathname === '/data.core.js' || url.pathname === '/data.js') { e.respondWith(freshFirst(req, 4000)); return; }
   if (req.mode === 'navigate') { e.respondWith(pageFirst(req)); return; }
   if (/\.(css|js|woff2|png|svg|ico)$/.test(url.pathname)) { e.respondWith(cacheFirst(req, SHELL_CACHE, 60)); return; }
   if (url.pathname.indexOf('/w/') === 0 || /\.(webp|jpe?g|mp4)$/.test(url.pathname)) { e.respondWith(cacheFirst(req, PAGE_CACHE, MAX_IMAGES)); return; }
