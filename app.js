@@ -361,7 +361,7 @@
     const rel = !full && v.related ? byId(v.related) : null;
     const lnk = (url, txt) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(txt) + '</a>' : esc(txt);
     return (v.own ? '<span class="c-vid__own">إنتاج «كل مصر»</span>' : '') +
-      '<video class="c-vid__player" controls playsinline loop preload="metadata" poster="' + esc(v.poster) + '">' +
+      '<video class="c-vid__player" controls playsinline loop preload="' + esc(v.preload || 'metadata') + '"' + (v.style ? ' style="' + esc(v.style) + '"' : '') + ' poster="' + esc(v.poster) + '">' +
       '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
       '<h2 class="c-vid__title">' + esc(v.title) + '</h2>' +
       '<p class="c-vid__dek">' + esc(v.dek) + '</p>' +
