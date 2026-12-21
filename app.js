@@ -7,6 +7,34 @@
   const sep = '<span class="mag-sep">·</span>';
   const byId = (id) => S.find((s) => s.id === id);
 
+  /* ---------- article text on demand ----------
+     data.core.js carries every story's card fields only; the words of an
+     article live in its section's chunk under /data/ and are fetched the
+     moment that article is opened. Until then the card is all the page needs,
+     and a story page that ships from the build already shows its own text. */
+  const MORE = (window.MAG_MORE = window.MAG_MORE || {});
+  function mergeChunk(list) {
+    (list || []).forEach((full) => {
+      const i = S.findIndex((s) => s.id === full.id);
+      if (i > -1) S[i] = full; else S.push(full);
+    });
+  }
+  function chunkFor(r) {
+    if (r.indexOf('/story/') !== 0) return null;
+    return byId(r.slice(7)) ? r.slice(7) : null;
+  }
+  function loadChunk(id) {
+    return new Promise((resolve) => {
+      if (!id) { resolve(); return; }
+      if (MORE[id]) { mergeChunk(MORE[id]); resolve(); return; }
+      const el = document.createElement('script');
+      el.src = (D.storyBase || '/data/story/') + encodeURIComponent(id) + '.js';
+      el.onload = () => { mergeChunk(MORE[id]); resolve(); };
+      el.onerror = () => { resolve(); };
+      document.head.appendChild(el);
+    });
+  }
+
   /* ---------- responsive images ----------
      Every photo is also published as a 16:9 WebP set in /w/ at the widths the
      layout actually draws it (see README-perf). The original JPEG stays the
@@ -835,6 +863,15 @@
   }
 
   function render() {
+    const r = route();
+    loadChunk(chunkFor(r)).then(() => {
+      /* no words yet for this article: leave the page the build shipped */
+      if (r.indexOf('/story/') === 0) { const s = byId(r.slice(7)); if (!s || !s.body) return; }
+      renderNow();
+    });
+  }
+
+  function renderNow() {
     const r = route();
     if (liveStop) { liveStop(); liveStop = null; }
     let view, title = 'الرئيسية';

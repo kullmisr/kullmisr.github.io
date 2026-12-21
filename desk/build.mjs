@@ -73,13 +73,13 @@ function page(meta, pre, route, bodyHtml, jsonLd) {
 ${heroPreload(pre)}
 <link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/f-ibm-plex-sans-arabic-600-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/data.js" as="script">
+<link rel="preload" href="/data.core.js" as="script">
 <style>${CSS}</style>
 ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}${jsonLd ? '<script type="application/ld+json">' + jsonLd + '</script>\n' : ''}</head>
 <body>
 <div id="app" class="mag-page">${bodyHtml || ''}</div>
 <noscript><div style="padding:20px;font-family:system-ui,sans-serif;direction:rtl"><p>هذه الصفحة تحتاج جافاسكريبت لعرضها. المحتوى متاح أيضًا في <a href="/">الصفحة الرئيسية</a>.</p></div></noscript>
-<script defer src="/data.js"></script>
+<script defer src="/data.core.js"></script>
 <script defer src="/meta.js"></script>
 <script defer src="/app.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
@@ -219,3 +219,8 @@ sm.push('</urlset>');
 fs.writeFileSync(path.join(out, 'sitemap.xml'), sm.join('\n') + '\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + ORIGIN + '/sitemap.xml\n');
 console.log('wrote', n, 'pages, sitemap.xml and robots.txt to', out);
+
+/* The browser loads /data.core.js (cards only) and one small chunk per article
+   under /data/story/; both are derived from the same dataset the pages were
+   built from, so every build refreshes them (see desk/split-data.mjs). */
+execFileSync(process.execPath, [path.join(dir, 'desk', 'split-data.mjs'), dir, out], { stdio: 'inherit' });
