@@ -10,12 +10,12 @@ const site = {
 
 // نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتوليد video/weather-today-poster-320.webp منه (320px)، وتعديل السطر ده.
 const weather = {
-    label: 'نشرة الطقس',
-    title: 'توقعات الأربعاء 23 ديسمبر لكل المحافظات',
-    date: 'الأربعاء 23 ديسمبر 2026',
-    note: 'الشرقية والدقهلية: أبرد ليلة 9° · أسوان: أدفأ نهار 33° · أعلى هبات 34 كم/س · 27 محافظة',
-    src: '/video/weather-today.mp4',
-    poster: '/video/weather-today-poster-320.webp',
+ label: 'نشرة الطقس',
+ title: 'توقعات الخميس ٢٤ ديسمبر لكل المحافظات',
+ date: 'اليوم · الخميس ٢٤ ديسمبر ٢٠٢٦',
+ note: 'الصغرى ١١° في ٣ محافظات، وأدفأ نهار: أسوان ٣٤°. · أعلى هبات: جنوب سيناء ٥٤ كم/س، ثم أسوان ٤٨ كم/س.',
+ src: '/video/weather-today.mp4',
+ poster: '/video/weather-today-poster-320.webp',
 };
 const sections = ['أخبار', 'مجتمع', 'ثقافة', 'علوم', 'دين'];
 
