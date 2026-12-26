@@ -1,15 +1,14 @@
 /* كل مصر — service worker.
    الشِل (CSS، JS، الخطوط، الأيقونات) بيتخزن على الجهاز، والأخبار (data.js)
    بتيجي من الشبكة الأول عشان ما تتأخرش؛ ولو النت قطع بتتقرأ من الكاش. */
-const V = 'km-2026-12-26b';
+const V = 'km-2026-12-26c';
 const SHELL_CACHE = V + '-shell';
 const PAGE_CACHE = V + '-pages';
 const SHELL = [
-  '/', '/app.js', '/meta.js', '/manifest.webmanifest',
+  '/', '/app.js', '/meta.js', '/manifest.webmanifest', '/style.css',
   '/favicon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png',
-  '/f-amiri-700-arabic-v2.woff2', '/f-amiri-700-latin-v2.woff2',
-  '/f-ibm-plex-sans-arabic-400-arabic-v2.woff2', '/f-ibm-plex-sans-arabic-400-latin-v2.woff2',
-  '/f-ibm-plex-sans-arabic-600-arabic-v2.woff2', '/f-ibm-plex-sans-arabic-600-latin-v2.woff2'
+  '/logo-header.svg', '/logo-on-dark.svg', '/logo-menofia-dark.svg',
+  '/f-cairo-arabic-v3.woff2', '/f-cairo-latin-v3.woff2', '/f-montserrat-latin-v3.woff2'
 ];
 const MAX_PAGES = 40;
 const MAX_IMAGES = 80;
