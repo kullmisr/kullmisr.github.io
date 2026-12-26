@@ -334,7 +334,7 @@
       band('أخبار', take(S.filter((s) => s.section === 'أخبار'), 3), '/news') +
       band('أخبار العالم', take(worldStories(), 3), '/world') +
       band('الرئيس', take(S.filter((s) => s.section === 'الرئيس'), 3), '/president') +
-      band('المنوفية دوت كوم', take(S.filter((s) => s.section === 'المنوفية'), 3), '/menoufia', '/logo-menofia-mark.svg') +
+      band('المنوفية دوت كوم', take(S.filter((s) => s.section === 'المنوفية'), 3), '/menoufia', '/logo-menofia-mark.png') +
       band('مجتمع', take(S.filter((s) => s.section === 'مجتمع'), 3), '/society') +
       band('ثقافة', take(S.filter((s) => s.section === 'ثقافة'), 3), '/culture') +
       band('علوم', take(S.filter((s) => s.section === 'علوم'), 3), '/science') +
@@ -362,9 +362,9 @@
 
   function menofiaDoor() {
     return '<a class="c-branddoor" href="/menoufia">' +
-      '<img class="c-branddoor__logo" src="/logo-menofia-mark.svg" alt="" width="44" height="44">' +
+      '<img class="c-branddoor__logo" src="/logo-menofia.png" alt="" width="56" height="56">' +
       '<span class="c-branddoor__txt"><strong>المنوفية دوت كوم</strong>' +
-      '<span>أخبار شبين الكوم والسادات وقويسنا وتلا وأشمون ومنوف والباجور وبركة السبع</span></span>' +
+      '<span>الخبر من قلب الحدث</span></span>' +
       '<span class="c-branddoor__go" aria-hidden="true">‹</span></a>';
   }
 
