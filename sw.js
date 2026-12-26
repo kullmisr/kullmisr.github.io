@@ -1,7 +1,7 @@
 /* كل مصر — service worker.
    الشِل (CSS، JS، الخطوط، الأيقونات) بيتخزن على الجهاز، والأخبار (data.js)
    بتيجي من الشبكة الأول عشان ما تتأخرش؛ ولو النت قطع بتتقرأ من الكاش. */
-const V = 'km-2026-12-25b';
+const V = 'km-2026-12-26';
 const SHELL_CACHE = V + '-shell';
 const PAGE_CACHE = V + '-pages';
 const SHELL = [
