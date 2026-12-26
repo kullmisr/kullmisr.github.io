@@ -58,7 +58,7 @@
   const imgLq = (src) => '/w/' + imgBase(src) + '-lq.webp';
 
   /* header lockup: /logo-header.svg is 153×44, drawn at its natural size */
-  const LOGO_W = 159;
+  const LOGO_W = 161;
 
   const ICON = {
     home: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.4 12 3.4l8.6 7V20a1 1 0 0 1-1 1H4.4a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M3.2 10.5 12 3.4l8.8 7.1"/><path d="M9.2 21v-6.2h5.6V21"/></svg>',

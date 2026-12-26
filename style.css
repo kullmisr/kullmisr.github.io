@@ -198,6 +198,11 @@ p { margin: 0 0 12px; }
   color: #fff;
 }
 
+/* wide screens: the chips fit, so wrap them instead of hiding a slice off-screen */
+@media (min-width: 900px) {
+  .c-secs { flex-wrap: wrap; overflow-x: visible; }
+}
+
 .c-sec--more { color: var(--text-2); }
 
 /* ---------------------------------------------------------------- breaking ticker */
