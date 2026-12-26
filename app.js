@@ -57,9 +57,15 @@
   }
   const imgLq = (src) => '/w/' + imgBase(src) + '-lq.webp';
 
+  /* header lockup: /logo-header.svg is 153×44, drawn at its natural size */
+  const LOGO_W = 159;
+
   const ICON = {
     home: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.4 12 3.4l8.6 7V20a1 1 0 0 1-1 1H4.4a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M3.2 10.5 12 3.4l8.8 7.1"/><path d="M9.2 21v-6.2h5.6V21"/></svg>',
     news: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 7.6h5.6v4.2H5.8z" fill="currentColor" fill-opacity=".16" stroke="none"/><rect x="3.4" y="5.2" width="17.2" height="13.6" rx="2.4"/><path d="M5.8 7.6h5.6v4.2H5.8z"/><path d="M14.2 8.4h3.4M14.2 11.4h3.4"/><path d="M5.8 15.2h11.8"/></svg>',
+    breaking: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.4 13.4h5.1l-.9 7.8 7.9-10.7h-5.2z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M13.2 2.8 5.4 13.4h5.1l-.9 7.8 7.9-10.7h-5.2z"/></svg>',
+    world: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".12" stroke="none"/><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8"/><path d="M12 3.4c2.4 2.3 3.7 5.3 3.7 8.6s-1.3 6.3-3.7 8.6c-2.4-2.3-3.7-5.3-3.7-8.6s1.3-6.3 3.7-8.6z"/></svg>',
+    reports: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6" fill="currentColor" fill-opacity=".14" stroke="none"/><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6"/><path d="M10.4 9.2 15 12l-4.6 2.8z" fill="currentColor" stroke="none"/></svg>',
     president: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 4.2h10.4l-2.3 3.4 2.3 3.4H6.4z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M6.4 3.2v17.6"/><path d="M6.4 4.2h10.4l-2.3 3.4 2.3 3.4H6.4z"/><path d="M3.8 20.8h5.2"/></svg>',
     delta: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 20 19.4H4z" fill="currentColor" fill-opacity=".12" stroke="none"/><path d="M12 4.2c.3 4.6-2 8.3-5 12.1"/><path d="M12 4.2c-.3 4.6 2 8.3 5 12.1"/><path d="M3.8 19.6h16.4"/></svg>',
     politics: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.2 12 3.8l8.4 6.4z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M3.6 10.2 12 3.8l8.4 6.4"/><path d="M4.8 20.4h14.4"/><path d="M6.8 10.8v8M10.3 10.8v8M13.7 10.8v8M17.2 10.8v8"/></svg>',
@@ -89,7 +95,18 @@
 
   const LIVE = D.nav;
 
-  const TILES = ['/news', '/live', '/menoufia', '/sports', '/economy', '/video'];
+  const CHIPS = [
+    { route: '/', label: 'الرئيسية', icon: 'home' },
+    { route: '/news', label: 'أخبار عاجلة', icon: 'breaking' },
+    { route: '/world', label: 'أخبار العالم', icon: 'world' },
+    { route: '/governorates', label: 'المحافظات', icon: 'governorates' },
+    { route: '/video', label: 'فيديو وتقارير', icon: 'reports' },
+    { route: '/sports', label: 'رياضة', icon: 'sports' },
+    { route: '/economy', label: 'اقتصاد', icon: 'economy' },
+    { route: '/society', label: 'مجتمع ومنوعات', icon: 'society' },
+    { route: '/menoufia', label: 'المنوفية', icon: 'delta' },
+    { route: '/live', label: 'بث مباشر', icon: 'live' }
+  ];
   /* labels that fit a 70px tile at 320px */
   const SHORT = {
     '/news': 'أخبار', '/live': 'بث مباشر', '/menoufia': 'المنوفية', '/president': 'الرئيس',
@@ -99,12 +116,20 @@
     '/opinion': 'مقالات', '/services': 'خدمات', '/photos': 'الصور', '/video': 'فيديو'
   };
   /* the five taps a reader uses most; everything else lives behind «الأقسام» */
+  /* the seven taps of the app bar, in the order محمد asked for */
   const BOT = [
-    { route: '/', label: 'الرئيسية', icon: 'home' },
-    { route: '/news', label: 'أخبار', icon: 'news' },
-    { route: '/live', label: 'بث مباشر', icon: 'live' },
-    { route: '/video', label: 'فيديو', icon: 'video' }
+    { route: '/news', label: 'أخبار عاجلة', icon: 'breaking' },
+    { route: '/world', label: 'أخبار العالم', icon: 'world' },
+    { route: '/governorates', label: 'المحافظات', icon: 'governorates' },
+    { route: '/video', label: 'فيديو وتقارير', icon: 'reports' },
+    { route: '/sports', label: 'رياضة', icon: 'sports' },
+    { route: '/economy', label: 'اقتصاد', icon: 'economy' },
+    { route: '/society', label: 'مجتمع ومنوعات', icon: 'society' }
   ];
+
+  /* أخبار العالم: ما يجري خارج مصر وما يخصّها في الخارج، مجموعة من كل الأقسام */
+  const WORLD_RE = /(غزة|السودان|ليبيا|سوريا|لبنان|اليمن|فلسطين|إسرائيل|أمريكا|واشنطن|ترامب|أوروبا|الأوروبي|الصين|روسيا|إيران|تركيا|السعودية|الإمارات|قطر|الكويت|العراق|الأردن|الأمم المتحدة|مجلس الأمن|البحر الأحمر|الخارجية|قمة العشرين|دبلوماس|طهران|بريطانيا|فرنسا|ألمانيا|الهند|اليابان|أفريقيا|كوستا|دورال)/;
+  const worldStories = () => S.filter((s) => WORLD_RE.test(s.title));
   const WICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.7M12 13.7v1.7M4.6 9h1.7M17.7 9h1.7M6.8 3.8l1.2 1.2M16 13l1.2 1.2M17.2 3.8 16 5M8 13l-1.2 1.2"/><path d="M8.4 20.6h7.4a2.9 2.9 0 0 0 .3-5.8 4 4 0 0 0-7.7-1.1 2.5 2.5 0 0 0 0 6.9z"/></svg>';
 
   const SOON = [];
@@ -137,31 +162,27 @@
     return '<header class="c-head">' +
       '<p class="c-topbar">' + esc(site.edition) + sep + esc(site.place) + sep + esc(site.updated) + '</p>' +
       '<div class="c-bar">' +
+      '<a class="c-logo" href="/" aria-label="' + esc(site.name) + ' — الرئيسية">' +
+      '<img src="/logo-header.svg" alt="' + esc(site.name) + '" width="' + LOGO_W + '" height="48" decoding="async" fetchpriority="high"></a>' +
+      '<button class="c-iconbtn c-iconbtn--search" id="searchBtn" aria-label="بحث">' + ICON.search + '</button>' +
       '<button class="c-iconbtn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>' +
-      '<a class="c-logo" href="/"><span class="c-logo__name">' + esc(site.name) + '</span>' +
-      '<span class="c-logo__tag">' + esc(site.tagline) + '</span></a>' +
-      '<button class="c-iconbtn c-iconbtn--search" id="searchBtn" aria-label="بحث">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>' +
       '</div></header>';
   }
 
   function sectionGrid(route) {
-    const tiles = TILES.map((r) => LIVE.find((x) => x.route === r)).filter(Boolean);
     const on = (r) => (r === route ? ' is-on' : '');
-    return '<nav class="c-secs" aria-label="أقسام المجلة">' + tiles.map((s) =>
-      '<a class="c-sec' + on(s.route) + '" href="' + s.route + '"' + (on(s.route) ? ' aria-current="page"' : '') + '>' +
-      '<span class="c-sec__tile">' + (ICON[s.icon] || ICON.news) + '</span><span class="c-sec__label">' + esc(SHORT[s.route] || s.label) + '</span></a>').join('') +
+    return '<nav class="c-secs" aria-label="أقسام المجلة">' + CHIPS.map((c) =>
+      '<a class="c-sec' + on(c.route) + '" href="' + c.route + '"' + (on(c.route) ? ' aria-current="page"' : '') + '>' +
+      (ICON[c.icon] || ICON.news) + '<span class="c-sec__label">' + esc(c.label) + '</span></a>').join('') +
       '<button class="c-sec c-sec--more" type="button" data-open-drawer aria-label="كل الأقسام">' +
-      '<span class="c-sec__tile">' + ICON.more + '</span><span class="c-sec__label">كل الأقسام</span></button></nav>';
+      ICON.more + '<span class="c-sec__label">كل الأقسام</span></button></nav>';
   }
 
   function bottomNav(route) {
     const on = (r) => (r === route ? ' is-on' : '');
     const item = (b) => '<a class="c-botnav__item' + on(b.route) + '" href="' + b.route + '"' +
       (on(b.route) ? ' aria-current="page"' : '') + '>' + (ICON[b.icon] || ICON.news) + '<span>' + esc(b.label) + '</span></a>';
-    return '<nav class="c-botnav" aria-label="التنقل السريع">' + BOT.map(item).join('') +
-      '<button class="c-botnav__item" type="button" data-open-drawer aria-label="كل الأقسام">' +
-      ICON.more + '<span>الأقسام</span></button></nav>';
+    return '<nav class="c-botnav" aria-label="التنقل السريع">' + BOT.map(item).join('') + '</nav>';
   }
 
   function drawer(route) {
@@ -170,7 +191,7 @@
     const tile = (to, label, icon) => '<a class="c-drawer__tile" href="' + to + '"' + (route === to ? ' aria-current="page"' : '') + '>' +
       (ICON[icon] || ICON.news) + '<span>' + esc(label) + '</span></a>';
     return '<div class="c-drawer" id="drawer" aria-hidden="true"><div class="c-drawer__panel" role="dialog" aria-label="القائمة">' +
-      '<div class="c-drawer__head"><span class="c-logo__name">' + esc(site.name) + '</span>' +
+      '<div class="c-drawer__head"><a class="c-logo" href="/"><img src="/logo-header.svg" alt="' + esc(site.name) + '" width="' + LOGO_W + '" height="48"></a>' +
       '<button class="c-close" id="closeBtn" aria-label="إغلاق">✕</button></div>' +
       '<div class="c-drawer__grid">' + tile('/', 'الرئيسية', 'home') + LIVE.map((s) => tile(s.route, s.label, s.icon)).join('') + '</div>' +
       '<nav class="c-drawer__nav">' + item('/exclusive', 'حصري') + item('/files', 'ملفات') + item('/about', 'عن المجلة') + '</nav>' +
@@ -222,7 +243,7 @@
       '<span class="c-hero__media"' + (s.photo && !i ? ' style="background-image:url(\'' + imgLq(s.photo.src) + '\');background-size:cover;background-position:center"' : '') + '>' +
       (s.photo ? img(s.photo.src, s.photo.alt, 'c-hero__img', 960, 600, '(max-width: 780px) 100vw, 760px', { eager: !i })
         : '<span class="c-blank c-hero__blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(s.section) + '</span></span>') +
-      '<span class="c-tag c-hero__tag">' + esc(s.section) + '</span></span>' +
+      (function () { const hot = /عاجل/.test(s.kicker || ''); return '<span class="c-tag c-hero__tag' + (hot ? '' : ' c-hero__tag--sec') + '">' + esc(hot ? 'عاجل' : s.section) + '</span>'; })() + '</span>' +
       '<h2 class="c-hero__title">' + esc(s.title) + '</h2></a>').join('');
     const dots = items.map((s, i) => '<button class="c-dot' + (i === 0 ? ' is-on' : '') + '" data-goto="' + i + '" aria-label="الخبر ' + (i + 1) + '"></button>').join('');
     return '<section class="c-hero" data-hero>' +
@@ -243,14 +264,16 @@
     return '<ul class="c-list">' + items.map(rowItem).join('') + '</ul>';
   }
 
-  function band(name, items, route) {
+  function band(name, items, route, logo) {
     if (!items.length) return '';
     const first = items[0], rest = items.slice(1);
     const card = (s) => '<a class="c-card" href="/story/' + esc(s.id) + '">' +
       (s.photo ? img(s.photo.src, s.photo.alt, 'c-card__img', 640, 360, '(max-width: 780px) 46vw, 350px') : '<span class="c-card__img c-card__img--blank" aria-hidden="true"><span class="c-blank__mark">كل مصر</span><span class="c-blank__sec">' + esc(s.section) + '</span></span>') +
       '<span class="c-card__title">' + esc(s.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(s)) + '</time></a>';
-    return '<section class="c-band"><div class="c-band__head"><h2 class="c-band__name">' + esc(name) + '</h2>' +
+    return '<section class="c-band"><div class="c-band__head">' +
+      (logo ? '<a class="c-band__brand" href="' + (route || '/') + '"><img class="c-band__logo" src="' + logo + '" alt="" width="26" height="26"><span class="c-band__name">' + esc(name) + '</span></a>'
+            : '<h2 class="c-band__name">' + esc(name) + '</h2>') +
       (route ? '<a class="c-band__more" href="' + route + '">المزيد</a>' : '') + '</div>' +
       '<a class="c-card c-card--wide" href="/story/' + esc(first.id) + '">' +
       (first.photo ? img(first.photo.src, first.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { max: 640 })
@@ -284,10 +307,10 @@
         '<p class="c-weather__date">' + esc(w.date) + '</p>' +
         line(parts.slice(0, half)) + line(parts.slice(half)) +
       '</div>' +
-      '<div class="c-weather__media">' +
-        '<video controls playsinline preload="none" poster="' + esc(w.poster) + '" aria-label="' + esc(w.title) + '">' +
-          '<source src="' + esc(w.src) + '" type="video/mp4">' +
-        '</video>' +
+      '<div class="c-weather__media" data-weather>' +
+        '<img class="c-weather__poster" src="' + esc(w.poster) + '" alt="' + esc(w.title) + '" loading="lazy" decoding="async" width="270" height="480">' +
+        '<button class="c-weather__play" type="button" data-weather-play aria-label="شغّل ' + esc(label) + '">' +
+          '<span aria-hidden="true">▶</span><em>شغّل النشرة</em></button>' +
       '</div>' +
     '</section>';
   }
@@ -309,8 +332,9 @@
     const rest = take(S.slice(3), 8);
     return '<div class="mag-stack">' + weatherBand() + hero(top) + rowList(rest) +
       band('أخبار', take(S.filter((s) => s.section === 'أخبار'), 3), '/news') +
+      band('أخبار العالم', take(worldStories(), 3), '/world') +
       band('الرئيس', take(S.filter((s) => s.section === 'الرئيس'), 3), '/president') +
-      band('أخبار المنوفية', take(S.filter((s) => s.section === 'المنوفية'), 3), '/menoufia') +
+      band('المنوفية دوت كوم', take(S.filter((s) => s.section === 'المنوفية'), 3), '/menoufia', '/logo-menofia-mark.svg') +
       band('مجتمع', take(S.filter((s) => s.section === 'مجتمع'), 3), '/society') +
       band('ثقافة', take(S.filter((s) => s.section === 'ثقافة'), 3), '/culture') +
       band('علوم', take(S.filter((s) => s.section === 'علوم'), 3), '/science') +
@@ -336,6 +360,14 @@
       '<p class="c-pagehead__intro">' + esc(intro) + '</p></div>';
   }
 
+  function menofiaDoor() {
+    return '<a class="c-branddoor" href="/menoufia">' +
+      '<img class="c-branddoor__logo" src="/logo-menofia-mark.svg" alt="" width="44" height="44">' +
+      '<span class="c-branddoor__txt"><strong>المنوفية دوت كوم</strong>' +
+      '<span>أخبار شبين الكوم والسادات وقويسنا وتلا وأشمون ومنوف والباجور وبركة السبع</span></span>' +
+      '<span class="c-branddoor__go" aria-hidden="true">‹</span></a>';
+  }
+
   function sectionPage(cfg) {
     const items = S.filter((s) => s.section === cfg.key);
     if (!items.length) return soonPage(cfg);
@@ -345,6 +377,7 @@
       '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
       '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro) +
+      (cfg.route === '/governorates' ? menofiaDoor() : '') +
       '<section class="c-band">' + card + '</section>' +
       (items.length > 1 ? rowList(items.slice(1)) : '') + '</div>';
   }
@@ -399,6 +432,20 @@
         '<span class="c-card__time">فيديو · ' + esc(v.dur) + '</span></a>').join('') + '</div></section>';
   }
 
+  function worldPage(cfg) {
+    const items = worldStories();
+    if (!items.length) return soonPage(cfg);
+    const lead = items[0];
+    const card = '<a class="c-card c-card--wide" href="/story/' + esc(lead.id) + '">' +
+      (lead.photo ? img(lead.photo.src, lead.photo.alt, 'c-card__img', 960, 540, '(max-width: 780px) 92vw, 700px', { eager: true, max: 640 }) : '') +
+      '<span class="c-card__title c-card__title--lg">' + esc(lead.title) + '</span>' +
+      '<time class="c-card__time">' + esc(stamp(lead)) + '</time></a>';
+    return '<div class="mag-stack">' +
+      pagehead('أخبار العالم', 'ما يجري خارج مصر، وما تشارك فيه مصر في الخارج: القمم والمباحثات والملفات الإقليمية.') +
+      '<section class="c-band">' + card + '</section>' +
+      (items.length > 1 ? rowList(items.slice(1, 21)) : '') + '</div>';
+  }
+
   function soonPage(cfg) {
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro || 'القسم ده من هيكل المجلة، ولسه منزلناش فيه مواد.') +
       '<div class="c-empty"><p class="c-empty__title">مفيش مواد منشورة في «' + esc(cfg.label) + '» لحد دلوقتي.</p>' +
@@ -439,7 +486,7 @@
     const navItem = LIVE.find((x) => x.key === s.section || x.label === s.section);
     return '<div class="mag-stack"><article class="c-story">' +
       '<nav class="c-crumb" aria-label="مسار التنقل"><a href="/">الرئيسية</a>' +
-      (navItem ? '<span class="c-crumb__sep" aria-hidden="true">›</span><a href="' + navItem.route + '">' + esc(navItem.label) + '</a>' : '') +
+      (navItem && navItem.label !== s.section ? '<span class="c-crumb__sep" aria-hidden="true">›</span><a href="' + navItem.route + '">' + esc(navItem.label) + '</a>' : '') +
       '<span class="c-crumb__sep" aria-hidden="true">›</span><span aria-current="page">' + esc(s.section) + '</span></nav>' +
       '<p class="c-story__kicker"><span class="c-tag">' + esc(s.section) + '</span>' + sep + esc(s.kicker) + sep + esc(stamp(s)) + '</p>' +
       (s.notice ? '<aside class="c-notice" role="note" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 14px;padding:10px 12px;background:#f3ece0;border-inline-start:3px solid #b08a4f;border-radius:8px;font-size:13px;line-height:1.8;color:#1b1714">' +
@@ -505,8 +552,9 @@
     const links = [['/', 'الرئيسية'], ['/news', 'أخبار'], ['/president', 'الرئيس'], ['/menoufia', 'أخبار المنوفية'],
       ['/economy', 'اقتصاد'], ['/sports', 'رياضة'], ['/photos', 'ألبومات الصور'],
       ['/about', 'عن المجلة'], ['/about#policy', 'سياسة النشر'], ['/about#contact', 'تواصل']];
-    return '<footer class="mag-footer"><div class="mag-footer__row"><span class="mag-brand mag-brand--sm">' + esc(site.name) +
-      '</span><span>' + esc(site.edition) + '</span></div>' +
+    return '<footer class="mag-footer"><div class="mag-footer__row">' +
+      '<a href="/"><img src="/logo-on-dark.svg" alt="' + esc(site.name) + ' — KOL MASR" height="52"></a>' +
+      '<span>' + esc(site.edition) + sep + esc(site.place) + '</span></div>' +
       '<nav class="mag-footer__nav" aria-label="روابط الموقع">' + links.map((l) =>
         '<a href="' + l[0] + '">' + esc(l[1]) + '</a>').join('') + '</nav>' +
       '<p>أخبار مصر والأحداث، ومجتمع وثقافة وعلوم ودين. المواد مكتوبة بأسلوب المجلة والمصادر مذكورة، والمقالات الحصرية بقلم هيئة التحرير.</p>' +
@@ -536,7 +584,7 @@
       link('c-share__btn--tg', 'https://t.me/share/url?url=' + q(url) + '&text=' + q(title), 'تيليجرام', SVG.tg) +
       link('c-share__btn--x', 'https://x.com/intent/post?url=' + q(url) + '&text=' + q(title), 'إكس', SVG.x) +
       '<button class="c-share__btn c-share__btn--copy" type="button" data-share-copy data-url="' + esc(url) + '" aria-label="نسخ اللينك">' +
-      SVG.link + '<span>نسخ اللينك</span></button>' +
+      SVG.link + '<span>نسخ</span></button>' +
       '<button class="c-share__btn c-share__btn--native" type="button" data-share-native data-url="' + esc(url) + '" data-title="' + esc(title) + '" aria-label="مشاركة من التطبيقات" hidden>' +
       SVG.share + '<span>مشاركة…</span></button>' +
       '</div>';
@@ -879,6 +927,7 @@
     else if (r === '/exclusive') { view = exclusivePage(); title = 'حصري'; }
     else if (r === '/files') { view = filesPage(); title = 'ملفات'; }
     else if (r === '/about') { view = aboutPage(); title = 'عن المجلة'; }
+    else if (r === '/world') { view = worldPage({ label: 'أخبار العالم' }); title = 'أخبار العالم'; }
     else if (r === '/live') { view = livePage(); title = 'بث مباشر'; }
     else if (r.indexOf('/story/') === 0) { view = storyPage(r.slice(7)); title = 'خبر'; }
     else if (r.indexOf('/video/') === 0) { view = videoItemPage(r.slice(7)); title = 'فيديو'; }
@@ -894,7 +943,7 @@
     /* an article or a video page goes straight to the content: the grid is a
        browsing surface, not something to scroll past on every story */
     const grid = /^\/(story|video)\//.test(r) ? '' : sectionGrid(r);
-    document.getElementById('app').innerHTML = ticker() + header() + grid + view + footer() + bottomNav(r) + drawer(r) + searchPanel() +
+    document.getElementById('app').innerHTML = header() + ticker() + grid + view + footer() + bottomNav(r) + drawer(r) + searchPanel() +
       '<button class="c-top" id="toTop" type="button" aria-label="لأعلى" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>';
     updateHead(META.pageMeta(r, D));
     wire(r);
@@ -979,6 +1028,23 @@
     }
     wireLive();
     wireTicker();
+    wireWeather();
+  }
+
+  /* نشرة الطقس: الفيديو بيتحمّل لما القارئ يطلبها بس، عشان الرئيسية تفضل سريعة. */
+  function wireWeather() {
+    const box = document.querySelector('[data-weather]');
+    const btn = box && box.querySelector('[data-weather-play]');
+    if (!box || !btn) return;
+    btn.addEventListener('click', () => {
+      const w = D.weather;
+      if (!w || !w.src) return;
+      box.classList.add('is-playing');
+      box.innerHTML = '<video controls autoplay playsinline poster="' + esc(w.poster) + '" aria-label="' + esc(w.title || '') + '">' +
+        '<source src="' + esc(w.src) + '" type="video/mp4"></video>';
+      const v = box.querySelector('video');
+      if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    });
   }
 
   /* الشريط بيقف لما المستخدم يلمسه أو يحوم عليه، وبيكمّل لوحده بعد شوية. */

@@ -47,7 +47,7 @@ function page(meta, pre, route, bodyHtml, jsonLd) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t}</title>
 <meta name="description" content="${d}">
-<meta name="theme-color" content="#0f1011">
+<meta name="theme-color" content="#06122b">
 <base href="/">
 <link rel="canonical" href="${u}">
 <meta property="og:site_name" content="${esc(D.site.name)}">
@@ -69,10 +69,10 @@ function page(meta, pre, route, bodyHtml, jsonLd) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${esc(D.site.name)}">
-<link rel="preload" href="/f-amiri-700-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="/f-cairo-arabic-v3.woff2" as="font" type="font/woff2" crossorigin>
 ${heroPreload(pre)}
-<link rel="preload" href="/f-ibm-plex-sans-arabic-400-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/f-ibm-plex-sans-arabic-600-arabic-v2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f-cairo-latin-v3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/data.core.js" as="script">
 <style>${CSS}</style>
 ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : ''}${jsonLd ? '<script type="application/ld+json">' + jsonLd + '</script>\n' : ''}</head>
@@ -166,7 +166,7 @@ function ogImage(id, src) {
   return '/og/site.jpg';
 }
 
-const routes = ['/', '/exclusive', '/files', '/about'];
+const routes = ['/', '/exclusive', '/files', '/about', '/world'];
 for (const n of D.nav || []) routes.push(n.route);
 for (const s of D.stories || []) routes.push('/story/' + s.id);
 for (const v of D.videos || []) routes.push('/video/' + v.id);
@@ -190,6 +190,11 @@ for (const r of routes) {
   } else if (r === '/') {
     meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
     body = listBody(D.site.name + ' — ' + D.site.edition, D.site.tagline, (D.stories || []).slice(0, 20));
+  } else if (r === '/world') {
+    const WORLD_RE = /(غزة|السودان|ليبيا|سوريا|لبنان|اليمن|فلسطين|إسرائيل|أمريكا|واشنطن|ترامب|أوروبا|الأوروبي|الصين|روسيا|إيران|تركيا|السعودية|الإمارات|قطر|الكويت|العراق|الأردن|الأمم المتحدة|مجلس الأمن|البحر الأحمر|الخارجية|قمة العشرين|دبلوماس|طهران|بريطانيا|فرنسا|ألمانيا|الهند|اليابان|أفريقيا|كوستا|دورال)/;
+    const items = (D.stories || []).filter((s) => WORLD_RE.test(s.title));
+    meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
+    body = listBody('أخبار العالم', 'ما يجري خارج مصر، وما تشارك فيه مصر في الخارج: القمم والمباحثات والملفات الإقليمية.', items.slice(0, 24));
   } else {
     const nav = (D.nav || []).find((x) => x.route === r);
     if (nav) {

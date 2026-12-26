@@ -62,6 +62,7 @@
       return { title: sec.label + ' — ' + SITE, desc: clip(sec.intro, 190), image: img, url: canon(r), type: 'website' };
     }
 
+    if (r === '/world') return { title: 'أخبار العالم — ' + SITE, desc: 'ما يجري خارج مصر، وما يخصّ مصر في الخارج: سياستنا الخارجية والملفات الساخنة في المنطقة والعالم.', image: firstPhoto(S), url: canon('/world'), type: 'website' };
     if (r === '/exclusive') return { title: 'حصري — ' + SITE, desc: 'مقالات بقلم هيئة تحرير «كل مصر»: رأينا في ما نشرناه، لا نقلًا عن أحد.', image: firstPhoto(S), url: canon(r), type: 'website' };
     if (r === '/files') return { title: 'ملفات — ' + SITE, desc: 'ملفات «كل مصر»: القصة الواحدة في عدة مواد، مرتبة كملف واحد.', image: firstPhoto(S), url: canon(r), type: 'website' };
     if (r === '/about') return { title: 'عن ' + SITE, desc: '«كل مصر»: نافذة على مصر لا حائطًا أمامها. من نحن، وكيف تُكتب المواد، وما هو حي وما هو مؤقت.', image: firstPhoto(S), url: canon(r), type: 'website' };
