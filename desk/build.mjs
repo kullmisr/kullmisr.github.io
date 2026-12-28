@@ -82,7 +82,7 @@ ${/^\/live/.test(route || '') ? '<link rel="stylesheet" href="/live.css">\n' : '
 <script defer src="/data.core.js"></script>
 <script defer src="/meta.js"></script>
 <script defer src="/app.js"></script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update().catch(function(){});setInterval(function(){r.update().catch(function(){})},60000);}).catch(function(){});var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;done=true;location.reload();});})}</script>
 </body>
 </html>
 `;
