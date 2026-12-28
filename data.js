@@ -5666,9 +5666,9 @@ const stories = [
             "url": "https://www.almasryalyoum.com/news/details/4431784"
         },
         "photo": {
-    "src": "n-mnf-weather-day.jpg",
-    "alt": "المنوفية اليوم: من 11 إلى 17 درجة وأمطار خفيفة إلى متوسطة على بعض المن",
-    "credit": "الصورة: تفصيلة"
+    "src": "n-p-waraq-parliament.jpg",
+    "alt": "جلسة مجلس النواب",
+    "credit": "الصورة: المصري اليوم"
   }
     },
     {
