@@ -111,13 +111,13 @@ function isoDate(s) {
 function storyBody(s) {
   const st = isoDate(s);
   return '<article class="c-story">' +
-    '<p class="c-story__kicker">' + esc(s.section) + ' · ' + esc(s.kicker || '') + ' · ' + esc(s.source.date) + '</p>' +
+    '<p class="c-story__kicker">' + esc(s.section) + ' · ' + esc(s.kicker || '') + (s.source && s.source.date ? ' · ' + esc(s.source.date) : '') + '</p>' +
     '<h1 class="c-story__title">' + esc(s.title) + '</h1>' +
     (s.photo ? '<figure class="c-story__media"><img src="/' + esc(s.photo.src) + '" srcset="' + imgSet(s.photo.src) + '" sizes="(max-width: 780px) 100vw, 760px" alt="' + esc(s.photo.alt) + '" width="960" height="540" fetchpriority="high" decoding="async"></figure>' : '') +
     '<p class="c-story__lead">' + esc(s.summary) + '</p>' +
     (s.pull ? '<blockquote class="c-pull">' + esc(s.pull) + '</blockquote>' : '') +
     (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
-    '<p class="c-story__source">المصدر: <a href="' + esc(s.source.url) + '" rel="noopener">' + esc(s.source.name) + '</a> — ' + esc(s.source.date) + (st ? ' · ' + st : '') + '</p>' +
+    (s.source && s.source.name && s.source.url ? '<p class="c-story__source">المصدر: <a href="' + esc(s.source.url) + '" rel="noopener">' + esc(s.source.name) + '</a> — ' + esc(s.source.date) + (st ? ' · ' + st : '') + '</p>' : '') +
     '</article>';
 }
 

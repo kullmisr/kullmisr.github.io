@@ -150,9 +150,11 @@
   }
   function credit(s) {
     if (!s.photo) return '';
+    if (!s.photo.credit && !s.photo.archive) return '';
     return '<p class="mag-credit">' + esc(s.photo.credit) + (s.photo.archive ? ' · صورة أرشيفية' : '') + '</p>';
   }
   function foot(s) {
+    if (!s.source || !s.source.name || !s.source.url) return '';
     return '<div class="mag-foot"><span class="mag-source">' + esc(s.source.name) + sep + esc(s.source.date) +
       '</span><a href="' + esc(s.source.url) + '" target="_blank" rel="noopener">المصدر</a></div>';
   }
