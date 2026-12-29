@@ -2,7 +2,8 @@
 """كل مصر — social cards, infographics and og images.
 
 Usage:
-  python3 desk/social.py daily  <site-dir> <spec.json> [--story-dir DIR]
+  python3 desk/social.py daily  <site-dir> <spec.json>        # 01-<slug>.jpg … NN-summary.jpg
+                                                              # KM_STORIES=1 also writes 9:16 versions
   python3 desk/social.py og     <site-dir> <spec.json>
   python3 desk/social.py weekly <site-dir> <weekly-spec.json>
 
@@ -270,15 +271,21 @@ def main():
     date = spec['date']
     social = os.path.join(site, 'social', date)
     if mode == 'daily':
-        story_dir = os.environ.get('KM_STORY_DIR', '/downloads/social/'+date)
+        # fixed names so the Facebook agent can fetch them unattended:
+        # 01-<slug>.jpg, 02-<slug>.jpg … and the infographic last as NN-summary.jpg
+        n = 0
         for s in spec['stories']:
-            feed_card(site, s, os.path.join(social, s['id']+'.jpg'))
-            story_card(site, s, os.path.join(story_dir, 'story-'+s['id']+'.jpg'))
+            n += 1
+            feed_card(site, s, os.path.join(social, '%02d-%s.jpg' % (n, s['id'])))
         sm = spec['summary']
         rows_card(sm['title'], sm.get('sub', 'أهم أخبار اليوم في صورة واحدة'), sm['rows'],
-                  os.path.join(social, 'summary.jpg'))
-        rows_card(sm['title'], sm.get('sub', 'أهم أخبار اليوم في صورة واحدة'), sm['rows'],
-                  os.path.join(story_dir, 'story-summary.jpg'), 1080, 1920)
+                  os.path.join(social, '%02d-summary.jpg' % (n+1)))
+        if os.environ.get('KM_STORIES') == '1':   # 9:16 versions: only when asked
+            story_dir = os.environ.get('KM_STORY_DIR', '/downloads/social/'+date)
+            for i, s in enumerate(spec['stories'], 1):
+                story_card(site, s, os.path.join(story_dir, 'story-%s.jpg' % s['id']))
+            rows_card(sm['title'], sm.get('sub', 'أهم أخبار اليوم في صورة واحدة'), sm['rows'],
+                      os.path.join(story_dir, 'story-summary.jpg'), 1080, 1920)
     elif mode == 'og':
         for s in spec['stories']:
             og_card(site, s, os.path.join(site, 'og', s['id']+'.jpg'))
