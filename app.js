@@ -470,7 +470,7 @@
   function soonPage(cfg) {
     return '<div class="mag-stack">' + pagehead(cfg.label, cfg.intro || 'القسم ده من هيكل المجلة، ولسه منزلناش فيه مواد.') +
       '<div class="c-empty"><p class="c-empty__title">مفيش مواد منشورة في «' + esc(cfg.label) + '» لحد دلوقتي.</p>' +
-      '<p>بنبني القسم زي باقي الأقسام، بس مش هنكتب خبر من غير مصدر ولا نلفّق مادة عشان الصفحة تبان مليانة. أول ما يبقى عندنا خبر موثّق في القسم ده، هننشره هنا بنفس الطريقة: عنوان، ملخص بثلاث سطور، واسم المصدر ولينكه.</p>' +
+      '<p>بنبني القسم زي باقي الأقسام، بس مش هنكتب خبر من غير ما نتأكد منه ولا نلفّق مادة عشان الصفحة تبان مليانة. أول ما يبقى عندنا خبر موثّق في القسم ده، هننشره هنا بنفس الطريقة: عنوان وملخص بثلاث سطور.</p>' +
       (cfg.note ? '<p>' + esc(cfg.note) + '</p>' : '') +
       '<p class="c-empty__hint">لو عندك مادة أو مصدر في القسم ده، ابعتلنا وهو ينزل هنا.</p></div></div>';
   }
@@ -525,7 +525,7 @@
         '<figcaption>' + esc(g.credit) + '</figcaption></figure>').join('') + '</div>' : '') +
       (s.body ? '<div class="c-story__text">' + s.body.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '') +
       (s.own ? '<p class="c-own">بقلم هيئة تحرير ' + esc(site.name) + '</p>' : foot(s)) +
-      (s.own ? '' : '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة. التفاصيل الكاملة عند المصدر في اللينك فوق.</p>') +
+      (s.own ? '' : '<p class="c-story__note">دي خلاصة الخبر بكلمات المجلة.</p>') +
       (s.refs && s.refs.length ? '<div class="c-refs"><h3 class="c-refs__head">المصادر</h3><ul class="c-refs__list">' +
         s.refs.map((r) => '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></li>').join('') +
         '</ul></div>' : '') +
