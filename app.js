@@ -317,6 +317,25 @@
     '</section>';
   }
 
+  /* «ملخص اليوم في صورة» — الإنفوجرافيك اليومي، صورة واحدة تتبدل كل يوم من data.js */
+  function summaryBand() {
+    const m = D.summary;
+    if (!m || !m.img) return '';
+    return '<section aria-label="' + esc(m.title) + '" style="margin:12px var(--pad) 0;padding:12px;border-radius:var(--radius);border:1px solid rgba(224,27,43,.34);background:radial-gradient(120% 90% at 100% 0%, rgba(224,27,43,.24), transparent 62%),linear-gradient(160deg,var(--surface-2),var(--ink-2));">' +
+      '<div style="display:flex;align-items:center;gap:12px;">' +
+        '<a href="' + esc(m.img) + '" target="_blank" rel="noopener" style="flex:0 0 auto;width:min(46%,236px);display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line-2);">' +
+          '<img src="' + esc(m.img) + '" alt="' + esc(m.alt || m.title) + '" width="1080" height="1350" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">' +
+        '</a>' +
+        '<div style="flex:1 1 0;min-width:0;">' +
+          '<p style="margin:0 0 5px;font-size:10.5px;font-weight:700;color:#ff8b95;">ملخص اليوم في صورة</p>' +
+          '<h2 style="margin:0 0 5px;font-size:15.5px;font-weight:800;line-height:1.45;color:#fff;">' + esc(m.title) + '</h2>' +
+          '<p style="margin:0 0 7px;font-size:11px;color:var(--text-3);">' + esc(m.date) + '</p>' +
+          '<p style="margin:0;font-size:11.5px;line-height:1.75;color:var(--text-2);">' + esc(m.note || '') + '</p>' +
+          '<a href="' + esc(m.img) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--blue-2);text-decoration:none;">افتح الصورة كاملة ‹</a>' +
+        '</div>' +
+      '</div></section>';
+  }
+
   function home() {
     /* one story appears once on the front page: hero, first list and every band
        draw from the same pool through take(), which remembers what already ran. */
@@ -332,7 +351,7 @@
     };
     const top = take(S, 3);
     const rest = take(S.slice(3), 8);
-    return '<div class="mag-stack">' + weatherBand() + hero(top) + rowList(rest) +
+    return '<div class="mag-stack">' + weatherBand() + summaryBand() + hero(top) + rowList(rest) +
       band('أخبار', take(S.filter((s) => s.section === 'أخبار'), 3), '/news') +
       band('أخبار العالم', take(worldStories(), 3), '/world') +
       band('الرئيس', take(S.filter((s) => s.section === 'الرئيس'), 3), '/president') +
