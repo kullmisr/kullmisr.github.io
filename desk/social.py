@@ -4,6 +4,7 @@
 Usage:
   python3 desk/social.py daily  <site-dir> <spec.json>        # 01-<slug>.jpg … NN-summary.jpg
                                                               # KM_STORIES=1 also writes 9:16 versions
+  python3 desk/social.py site   <site-dir> <spec.json>        # 1200x900 4:3 story photos for the site
   python3 desk/social.py og     <site-dir> <spec.json>
   python3 desk/social.py weekly <site-dir> <weekly-spec.json>
 
@@ -153,6 +154,23 @@ def feed_card(site, s, path):
     c.save(path)
 
 
+def site_card(site, s, path):
+    """1200x900 (4:3) — the story photo on the site itself: hero, cards and blocks."""
+    c = Card(1200, 900, M=56)
+    W, M = c.W, c.M
+    c.header(s['sec'], s.get('kick'))
+    c.im.paste(cover(photo(site, s['photo']), (W-2*M, 392)), (M, 196), rounded((W-2*M, 392), 24, (255, 255, 255, 255)))
+    ImageDraw.Draw(c.im).rounded_rectangle([M, 196, W-M, 588], radius=24, outline=(255, 255, 255, 28), width=2)
+    c.pr(W-M, 648, s['h1'], P7(54), WHITE)
+    c.pr(W-M, 704, s['h2'], P7(54), WHITE)
+    if s.get('frac'):
+        c.num(W-M, 800, s['num'], s['frac'], P7(88), GOLD)
+    else:
+        c.pr(W-M, 800, s['num'], P7(88), GOLD)
+    c.footer(836, 868)
+    c.save(path)
+
+
 def story_card(site, s, path):
     """1080x1920 — bottom 250px stays empty for the app's own buttons."""
     c = Card(1080, 1920)
@@ -286,6 +304,12 @@ def main():
                 story_card(site, s, os.path.join(story_dir, 'story-%s.jpg' % s['id']))
             rows_card(sm['title'], sm.get('sub', 'أهم أخبار اليوم في صورة واحدة'), sm['rows'],
                       os.path.join(story_dir, 'story-summary.jpg'), 1080, 1920)
+    elif mode == 'site':
+        # 4:3 versions used as the story photo on the site itself
+        n = 0
+        for s in spec['stories']:
+            n += 1
+            site_card(site, s, os.path.join(social, '%02d-%s-site.jpg' % (n, s['id'])))
     elif mode == 'og':
         for s in spec['stories']:
             og_card(site, s, os.path.join(site, 'og', s['id']+'.jpg'))
