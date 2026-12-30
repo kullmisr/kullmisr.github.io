@@ -187,6 +187,10 @@ for (const r of routes) {
     meta.image = ORIGIN + og;
     body = storyBody(story);
     jsonLd = jsonLdStory(story, meta);
+  } else if (r.indexOf('/video/') === 0) {
+    const v = (D.videos || []).find((x) => x.id === r.slice(7));
+    meta.image = ORIGIN + ogImage(v ? v.id : 'site', v && v.poster);
+    body = '';
   } else if (r === '/') {
     meta.image = ORIGIN + ogImage('site', D.stories[0] && D.stories[0].photo && D.stories[0].photo.src);
     body = listBody(D.site.name + ' — ' + D.site.edition, D.site.tagline, (D.stories || []).slice(0, 20));
