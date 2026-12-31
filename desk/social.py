@@ -147,7 +147,7 @@ def feed_card(site, s, path):
     c.pr(W-M, 866, s['h2'], P7(62), WHITE)
     if s.get('frac'):
         c.num(W-M, 1030, s['num'], s['frac'], P7(140), GOLD)
-    else:
+    elif s.get('num'):
         c.pr(W-M, 1030, s['num'], P7(140), GOLD)
     c.pr(W-M, 1122, s['cap'], P5(34), GREY)
     c.footer(1240, 1290)
@@ -165,7 +165,7 @@ def site_card(site, s, path):
     c.pr(W-M, 704, s['h2'], P7(54), WHITE)
     if s.get('frac'):
         c.num(W-M, 800, s['num'], s['frac'], P7(88), GOLD)
-    else:
+    elif s.get('num'):
         c.pr(W-M, 800, s['num'], P7(88), GOLD)
     c.footer(836, 868)
     c.save(path)
@@ -182,7 +182,7 @@ def story_card(site, s, path):
     c.pr(W-M, 1188, s['h2'], P7(78), WHITE)
     if s.get('frac'):
         c.num(W-M, 1400, s['num'], s['frac'], P7(190), GOLD)
-    else:
+    elif s.get('num'):
         c.pr(W-M, 1400, s['num'], P7(190), GOLD)
     c.pr(W-M, 1520, s['cap'], P5(40), GREY)
     c.footer(1580, 1615)
