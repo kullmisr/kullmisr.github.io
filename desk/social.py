@@ -18,7 +18,7 @@ A spec is JSON:
 
 `num` is drawn as one big gold figure; `frac` (optional) makes it a decimal,
 drawn as int + dot + fraction so Arabic-Indic digits read left to right.
-No sources, no credits anywhere: the only signature is «إعداد: محمد خطاب».
+No sources, no credits anywhere, and no signature on cards: «إعداد: محمد خطاب» is removed from every card, poster and infographic (rule of 31 Dec 2026). Videos keep it.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -124,7 +124,6 @@ class Card:
     def footer(self, y_line, y_text):
         W, M = self.W, self.M
         ImageDraw.Draw(self.im).line([(M, y_line), (W-M, y_line)], fill=(255, 255, 255, 30), width=2)
-        self.pr(W-M, y_text, 'إعداد: محمد خطاب', P4(28), DIM)
         self.pl(M, y_text, 'كل مصر', P6(28), GOLD)
 
     def save(self, path):
@@ -274,7 +273,6 @@ def og_card(site, s, path):
     else:
         pr(W-pw-40, 330, s['num'], P7(96), GOLD)
     pr(W-pw-40, 420, s['cap'], P5(30), GREY)
-    pr(W-pw-40, 570, 'إعداد: محمد خطاب', P4(24), DIM)
     t = ink('كل مصر', P6(24), GOLD)
     im.alpha_composite(t, (M, 570-t.height//2))
     os.makedirs(os.path.dirname(path), exist_ok=True)
