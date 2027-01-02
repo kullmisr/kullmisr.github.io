@@ -11,9 +11,9 @@ const site = {
 // نشرة الطقس اليومية: التحديث اليومي = استبدال video/weather-today.mp4 و video/weather-today-poster.jpg، وتوليد video/weather-today-poster-320.webp منه (320px)، وتعديل السطر ده.
 const weather = {
  label: 'نشرة الطقس',
- title: 'توقعات الجمعة ١ يناير لكل المحافظات',
- date: 'اليوم · الجمعة ١ يناير ٢٠٢٧',
- note: 'الصغرى 6° في 4 محافظات · العظمى 24° في أسوان · أعلى هبات: الفيوم 37 كم/س · 27 محافظة',
+ title: 'توقعات السبت ٢ يناير لكل المحافظات',
+ date: 'اليوم · السبت ٢ يناير ٢٠٢٧',
+ note: 'الصغرى 5° في 3 محافظات · العظمى 26° في أسوان · أعلى هبات: 32 كم/س في 3 محافظات · 27 محافظة',
  src: '/video/weather-today.mp4',
  poster: '/video/weather-today-poster-320.webp',
 };
